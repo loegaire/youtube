@@ -19,3 +19,10 @@
 - assemble --apply: timeline 882.22s, narration.wav 883.22s. Fresh dev server → editor duration [26476] (fresh caches). Render: 882.581s h264+aac.
 - Verified: caption cuts on time (shots 16/50/90/111), speech ends ~879s, silence after — nothing truncated.
 - pkill lesson: `pkill -f vite` kills its own shell (self-match) — use `pkill -f "[v]ite"`.
+
+## Session 4: house-palette recolor + re-render (2026-08-31)
+
+- **Recolor**: sha was the last video on the old bright palette (#6cf265/#000000/#ffb86c/#e6f265/#65daf2/#f26565). Swapped to the shared house palette (bof1/ret2libc/protections/integer_vulns/uaf/heap_over_under_flow): bg #0A0D0B, panel #111713, raised #17201A, rule/grid #26332B, mint #8CCB9A (main), soft mint #B3D8C2 (neutral/output), amber #D8BE73 (important lines), muted #9EA8A0 (annotations), coral #F0786E (bug/danger), ink #F1F3EE (primary text). All colors centralized in Studio.tsx `C` — the 8 standalone components (BitStrip/CodeEditor/DatabaseViewer/HashRound/LoginPanel/MessageSchedule/RegisterBank/TerminalWindow) now import `C` instead of hardcoded hexes; zero hardcoded colors outside Studio.tsx. Panels use C.panel fill (flat, still no transparency/rounding). Captions: ink text, mint stroke.
+- Old→new role mapping: lime→mint, yellow→amber, cyan→soft mint, orange→muted (annotations), red→coral, bg→#0A0D0B.
+- README.md colorscheme bullet updated to document the house palette.
+- **Re-render**: fresh dev server (scene-cache rule), Motion Canvas FFmpeg exporter, include-audio ON → output/project.mp4 882.581s h264+aac (31642316 B), renamed to sha-explainer.mp4. Verified: house colors present in frames at t=45/200/420/650/820 (pixel-sampled, no old-palette pixels), narration present across timeline (volumedetect −18..−21 dB; silence only after ~879s), caption-cut probes at shots 16/50/90/111 land on time. Note: durations.json has no entry (null) for shot 112 — that shot has no narration audio by design.

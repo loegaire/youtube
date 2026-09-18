@@ -2,13 +2,18 @@ import {Layout, Line, Node, NodeProps, Rect, Txt} from '@motion-canvas/2d';
 import {all, createRef, easeInOutCubic, sequence, waitFor} from '@motion-canvas/core';
 
 export const C = {
-  bg: '#000000',
-  lime: '#6cf265',
-  orange: '#ffb86c',
-  yellow: '#e6f265',
-  cyan: '#65daf2',
-  red: '#f26565',
-  grid: '#1f4f21',
+  bg: '#0A0D0B',      // near-black canvas (house style)
+  panel: '#111713',   // panel fill
+  raised: '#17201A',  // raised panel fill
+  rule: '#26332B',    // crisp rule lines
+  lime: '#8CCB9A',    // mint — main accent (normal lines, text, arrows)
+  orange: '#9EA8A0',  // muted — explanatory annotations / callouts
+  yellow: '#D8BE73',  // amber — marks important lines (defs, calls, digests)
+  cyan: '#B3D8C2',    // soft mint — supplementary neutral (files, dirs, glyphs)
+  red: '#F0786E',    // coral — important / bug
+  muted: '#9EA8A0',   // muted text / labels
+  ink: '#F1F3EE',     // primary off-white text
+  grid: '#26332B',    // grid / dividers
 };
 
 export const FONT = 'Google Code Nerd Font, Symbols Nerd Font, monospace';
@@ -29,8 +34,8 @@ export class TechPanel extends Node {
     const {title, icon, w = 620, h = 360, accent = C.lime, ...rest} = props ?? {};
     super(rest);
     this.add(
-      <Rect ref={this.box} width={w} height={h} fill={C.bg} stroke={accent} lineWidth={3} clip>
-        <Rect width={w} height={44} y={-h / 2 + 22} fill={C.bg} stroke={accent} lineWidth={2}>
+      <Rect ref={this.box} width={w} height={h} fill={C.panel} stroke={accent} lineWidth={3} clip>
+        <Rect width={w} height={44} y={-h / 2 + 22} fill={C.panel} stroke={accent} lineWidth={2}>
             <Txt text={`${icon ? `${icon}  ` : ''}${title ?? ''}`} fill={accent} fontFamily={FONT} fontSize={24} x={-w / 2 + 24} width={w - 48} offset={[-1, 0]} textAlign="left" />
         </Rect>
         <Layout ref={this.body} layout direction="column" gap={12} x={-w / 2 + 28} y={-h / 2 + 78} alignItems="start" />
@@ -65,11 +70,11 @@ export function rail(x1: number, y1: number, x2: number, y2: number, color = C.l
 }
 
 export function bytePacket(text: string, color = C.cyan, props: NodeProps = {}) {
-  return <Rect width={94} height={54} fill={C.bg} stroke={color} lineWidth={3} {...props}><Txt text={text} fill={color} fontFamily={FONT} fontSize={27} /></Rect>;
+  return <Rect width={94} height={54} fill={C.panel} stroke={color} lineWidth={3} {...props}><Txt text={text} fill={color} fontFamily={FONT} fontSize={27} /></Rect>;
 }
 
 export function register(name: string, value: string, color = C.lime, props: NodeProps = {}) {
-  return <Rect width={180} height={78} fill={C.bg} stroke={color} lineWidth={3} {...props}><Txt text={name} fill={C.yellow} fontFamily={FONT} fontSize={22} y={-18} /><Txt text={value} fill={color} fontFamily={FONT} fontSize={23} y={16} /></Rect>;
+  return <Rect width={180} height={78} fill={C.panel} stroke={color} lineWidth={3} {...props}><Txt text={name} fill={C.yellow} fontFamily={FONT} fontSize={22} y={-18} /><Txt text={value} fill={color} fontFamily={FONT} fontSize={23} y={16} /></Rect>;
 }
 
 export function* reveal(nodes: Node[], duration = 0.7) {
@@ -87,7 +92,7 @@ export class Caption extends Node {
         ref={this.box}
         width={1700}
         height={112}
-        fill={C.bg}
+        fill={C.panel}
         stroke={C.lime}
         lineWidth={2}
         y={405}
@@ -98,7 +103,7 @@ export class Caption extends Node {
         <Txt
           ref={this.txt}
           text=""
-          fill={C.yellow}
+          fill={C.ink}
           fontFamily={FONT}
           fontSize={22}
           textAlign="center"

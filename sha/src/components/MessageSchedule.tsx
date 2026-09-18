@@ -1,5 +1,6 @@
 import {Node, Rect, Txt, Layout, NodeProps} from '@motion-canvas/2d';
 import {createRef, all, waitFor, easeInOutCubic} from '@motion-canvas/core';
+import {C} from './Studio';
 
 export interface MessageScheduleProps extends NodeProps {}
 
@@ -16,15 +17,15 @@ export class MessageSchedule extends Node {
 
     this.add(
       <Node>
-        <Rect width={1400} height={100} stroke="#6cf265" lineWidth={4} fill="#000000" clip>
+        <Rect width={1400} height={100} stroke={C.lime} lineWidth={4} fill={C.panel} clip>
           <Node ref={this.conveyor} x={600}>
             {/* Generate initial 16 words visually offscreen and moving through */}
             {Array.from({length: 16}).map((_, i) => {
               const t = createRef<Txt>();
               this.words.push(t);
               return (
-                <Rect x={-i * 150} width={120} height={60} stroke="#65daf2" lineWidth={2} fill="#000000" justifyContent="center" alignItems="center">
-                  <Txt ref={t} text={`W${i}`} fill="#e6f265" fontFamily="monospace" fontSize={30} />
+                <Rect x={-i * 150} width={120} height={60} stroke={C.cyan} lineWidth={2} fill={C.panel} justifyContent="center" alignItems="center">
+                  <Txt ref={t} text={`W${i}`} fill={C.yellow} fontFamily="monospace" fontSize={30} />
                 </Rect>
               );
             })}
@@ -37,8 +38,8 @@ export class MessageSchedule extends Node {
   public *addWord(index: number) {
     const t = createRef<Txt>();
     this.conveyor().add(
-      <Rect x={-index * 150} width={120} height={60} stroke="#65daf2" lineWidth={2} fill="#000000" justifyContent="center" alignItems="center" opacity={0} scale={0.5}>
-        <Txt ref={t} text={`W${index}`} fill="#e6f265" fontFamily="monospace" fontSize={30} />
+      <Rect x={-index * 150} width={120} height={60} stroke={C.cyan} lineWidth={2} fill={C.panel} justifyContent="center" alignItems="center" opacity={0} scale={0.5}>
+        <Txt ref={t} text={`W${index}`} fill={C.yellow} fontFamily="monospace" fontSize={30} />
       </Rect>
     );
     this.words.push(t);
@@ -56,8 +57,8 @@ export class MessageSchedule extends Node {
       const t = createRef<Txt>();
 
       this.conveyor().add(
-        <Rect x={-i * 150} width={120} height={60} stroke="#65daf2" lineWidth={2} fill="#000000" justifyContent="center" alignItems="center" opacity={0} scale={0.5}>
-          <Txt ref={t} text={`W${i}`} fill="#e6f265" fontFamily="monospace" fontSize={30} />
+        <Rect x={-i * 150} width={120} height={60} stroke={C.cyan} lineWidth={2} fill={C.panel} justifyContent="center" alignItems="center" opacity={0} scale={0.5}>
+          <Txt ref={t} text={`W${i}`} fill={C.yellow} fontFamily="monospace" fontSize={30} />
         </Rect>
       );
 

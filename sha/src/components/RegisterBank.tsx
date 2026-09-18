@@ -1,5 +1,6 @@
 import {Node, Rect, Txt, Layout, NodeProps} from '@motion-canvas/2d';
 import {createRef, all, waitFor} from '@motion-canvas/core';
+import {C} from './Studio';
 
 export interface RegisterBankProps extends NodeProps {
   initialValues?: string[];
@@ -25,9 +26,9 @@ export class RegisterBank extends Node {
           this.registers.push(t);
           return (
             <Layout direction="row" gap={30} alignItems="center">
-              <Txt text={label} fill="#e6f265" fontFamily="monospace" fontSize={40} width={40} />
-              <Rect width={300} height={50} stroke="#6cf265" lineWidth={2} fill="#000000" padding={10} alignItems="center" justifyContent="center">
-                <Txt ref={t} text={values[i]} fill="#65daf2" fontFamily="monospace" fontSize={30} />
+              <Txt text={label} fill={C.yellow} fontFamily="monospace" fontSize={40} width={40} />
+              <Rect width={300} height={50} stroke={C.lime} lineWidth={2} fill={C.panel} padding={10} alignItems="center" justifyContent="center">
+                <Txt ref={t} text={values[i]} fill={C.cyan} fontFamily="monospace" fontSize={30} />
               </Rect>
             </Layout>
           );

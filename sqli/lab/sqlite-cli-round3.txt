@@ -1,0 +1,8 @@
+┌──────────┬────────────────────────┐
+│ username │        password        │
+├──────────┼────────────────────────┤
+│ admin    │ admin_pass_placeholder │
+└──────────┴────────────────────────┘
+Error: in prepare, near "' AND password='": syntax error
+  ' AND password='123'
+  ^--- error here

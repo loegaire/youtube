@@ -1,4 +1,5 @@
 import {Node, Rect, Txt, Layout, NodeProps, Line} from '@motion-canvas/2d';
+import {C} from './Studio';
 import {createRef, all, waitFor, easeInOutCubic} from '@motion-canvas/core';
 
 export interface HashRoundProps extends NodeProps {}
@@ -16,10 +17,10 @@ export class HashRound extends Node {
       ...props,
     });
 
-    const TEAL = '#6cf265';
-    const YELLOW = '#e6f265';
-    const BG_COLOR = '#000000';
-    const CYAN = '#65daf2';
+    const TEAL = C.lime;
+    const YELLOW = C.yellow;
+    const BG_COLOR = C.bg;
+    const CYAN = C.cyan;
 
     this.add(
       <Node>

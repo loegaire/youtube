@@ -1,5 +1,6 @@
 import {Node, Rect, Txt, Layout} from '@motion-canvas/2d';
 import {createRef, all, waitFor} from '@motion-canvas/core';
+import {C} from './Studio';
 
 import {NodeProps} from '@motion-canvas/2d';
 
@@ -26,8 +27,8 @@ export class TerminalWindow extends Node {
         ref={this.bg}
         width={800}
         height={600}
-        fill="#000000"
-        stroke="#6cf265"
+        fill={C.panel}
+        stroke={C.lime}
         lineWidth={4}
         opacity={props?.opacity ?? 1}
         scale={props?.scale ?? 1}
@@ -46,7 +47,7 @@ export class TerminalWindow extends Node {
       <Txt
         ref={t}
         text=""
-        fill="#65daf2"
+        fill={C.cyan}
         fontFamily="monospace"
         fontSize={30}
         y={lineIndex * 40}
@@ -60,7 +61,7 @@ export class TerminalWindow extends Node {
     yield* waitFor(0.2);
   }
 
-  public addStaticLine(text: string, color: string = '#65daf2') {
+  public addStaticLine(text: string, color: string = C.cyan) {
     const lineIndex = this.textContainer().children().length;
     this.textContainer().add(
       <Txt

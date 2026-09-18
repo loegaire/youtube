@@ -1,5 +1,6 @@
 import {Node, Rect, Txt, Layout, View2D} from '@motion-canvas/2d';
 import {createRef, all, waitFor} from '@motion-canvas/core';
+import {C} from './Studio';
 
 export interface LoginPanelProps {
   opacity?: number;
@@ -25,7 +26,7 @@ export class LoginPanel extends Node {
         ref={this.bg}
         width={1920}
         height={1080}
-        fill="#000000"
+        fill={C.bg}
         opacity={props?.opacity ?? 1}
         scale={props?.scale ?? 1}
       >
@@ -34,16 +35,16 @@ export class LoginPanel extends Node {
             ref={this.usernameField}
             width={600}
             height={80}
-            stroke="#6cf265"
+            stroke={C.lime}
             lineWidth={4}
-            fill="#000000"
+            fill={C.panel}
             radius={0}
             justifyContent="center"
             padding={20}
           >
             <Txt
               text="user"
-              fill="#6cf265"
+              fill={C.lime}
               fontFamily="monospace"
               fontSize={40}
               marginRight={0}
@@ -54,9 +55,9 @@ export class LoginPanel extends Node {
             ref={this.passwordField}
             width={600}
             height={80}
-            stroke="#6cf265"
+            stroke={C.lime}
             lineWidth={4}
-            fill="#000000"
+            fill={C.panel}
             radius={0}
             justifyContent="center"
             padding={20}
@@ -65,7 +66,7 @@ export class LoginPanel extends Node {
               <Txt
                 ref={this.typedTxt}
                 text=""
-                fill="#6cf265"
+                fill={C.lime}
                 fontFamily="monospace"
                 fontSize={40}
               />
@@ -73,7 +74,7 @@ export class LoginPanel extends Node {
                 ref={this.cursor}
                 width={20}
                 height={50}
-                fill="#6cf265"
+                fill={C.lime}
                 marginLeft={10}
                 opacity={0}
               />
@@ -84,16 +85,16 @@ export class LoginPanel extends Node {
             ref={this.enterBtn}
             width={200}
             height={60}
-            stroke="#6cf265"
+            stroke={C.lime}
             lineWidth={4}
-            fill="#000000"
+            fill={C.panel}
             radius={0}
             justifyContent="center"
             alignItems="center"
           >
             <Txt
               text="ENTER"
-              fill="#65daf2"
+              fill={C.cyan}
               fontFamily="monospace"
               fontSize={30}
             />
@@ -101,7 +102,7 @@ export class LoginPanel extends Node {
 
           <Txt
             text="12:00:00"
-            fill="#65daf2"
+            fill={C.cyan}
             fontFamily="monospace"
             fontSize={30}
             marginTop={100}

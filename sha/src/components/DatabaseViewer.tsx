@@ -1,5 +1,6 @@
 import {Node, Rect, Txt, Layout} from '@motion-canvas/2d';
 import {createRef, all, waitFor} from '@motion-canvas/core';
+import {C} from './Studio';
 
 import {NodeProps} from '@motion-canvas/2d';
 
@@ -26,8 +27,8 @@ export class DatabaseViewer extends Node {
         ref={this.bg}
         width={900}
         height={600}
-        fill="#000000"
-        stroke="#6cf265"
+        fill={C.panel}
+        stroke={C.lime}
         lineWidth={4}
         opacity={props?.opacity ?? 1}
         scale={props?.scale ?? 1}
@@ -36,9 +37,9 @@ export class DatabaseViewer extends Node {
         <Layout direction="column" alignItems="stretch" width="100%" padding={20}>
           {/* Header */}
           <Layout direction="row" gap={20} marginBottom={20}>
-            <Txt text="user" fill="#6cf265" fontFamily="monospace" fontSize={30} width={200} />
-            <Txt text="salt" fill="#6cf265" fontFamily="monospace" fontSize={30} width={200} />
-            <Txt text="password_hash" fill="#6cf265" fontFamily="monospace" fontSize={30} width={400} />
+            <Txt text="user" fill={C.lime} fontFamily="monospace" fontSize={30} width={200} />
+            <Txt text="salt" fill={C.lime} fontFamily="monospace" fontSize={30} width={200} />
+            <Txt text="password_hash" fill={C.lime} fontFamily="monospace" fontSize={30} width={400} />
           </Layout>
 
           <Node ref={this.rowsContainer} />
@@ -52,9 +53,9 @@ export class DatabaseViewer extends Node {
 
     this.rowsContainer().add(
       <Layout direction="row" gap={20} y={yOffset}>
-        <Txt text={user} fill="#65daf2" fontFamily="monospace" fontSize={24} width={200} />
-        <Txt text={salt} fill="#e6f265" fontFamily="monospace" fontSize={24} width={200} />
-        <Txt text={hash} fill="#65daf2" fontFamily="monospace" fontSize={24} width={400} />
+        <Txt text={user} fill={C.cyan} fontFamily="monospace" fontSize={24} width={200} />
+        <Txt text={salt} fill={C.yellow} fontFamily="monospace" fontSize={24} width={200} />
+        <Txt text={hash} fill={C.cyan} fontFamily="monospace" fontSize={24} width={400} />
       </Layout>
     );
   }

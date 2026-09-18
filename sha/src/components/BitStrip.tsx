@@ -1,5 +1,6 @@
 import {Node, Rect, Txt, Layout, NodeProps} from '@motion-canvas/2d';
 import {createRef, all, waitFor} from '@motion-canvas/core';
+import {C} from './Studio';
 
 export interface BitStripProps extends NodeProps {
   bits?: string;
@@ -24,8 +25,8 @@ export class BitStrip extends Node {
         ref={this.bg}
         width={800}
         height={150}
-        fill="#000000"
-        stroke="#6cf265"
+        fill={C.panel}
+        stroke={C.lime}
         lineWidth={4}
         justifyContent="center"
         alignItems="center"
@@ -38,7 +39,7 @@ export class BitStrip extends Node {
               <Txt
                 ref={t}
                 text={bit}
-                fill="#65daf2"
+                fill={C.cyan}
                 fontFamily="monospace"
                 fontSize={80}
                 x={(i - 3.5) * 80}
@@ -53,7 +54,7 @@ export class BitStrip extends Node {
   public *highlightBit(index: number) {
     const bitNode = this.bitTexts[index]();
     yield* all(
-      bitNode.fill('#e6f265', 0.2),
+      bitNode.fill(C.yellow, 0.2),
       bitNode.scale(1.25, 0.2).to(1, 0.2),
     );
   }
@@ -64,7 +65,7 @@ export class BitStrip extends Node {
       const bitNode = this.bitTexts[i]();
       if (bitNode.text() === '1') {
         yield* all(
-          bitNode.fill('#e6f265', 0.2),
+          bitNode.fill(C.yellow, 0.2),
           bitNode.scale(1.2, 0.2).to(1, 0.2)
         );
         count++;

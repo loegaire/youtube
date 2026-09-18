@@ -1,5 +1,6 @@
 import {Node, Rect, Txt, Layout} from '@motion-canvas/2d';
 import {createRef, all, waitFor} from '@motion-canvas/core';
+import {C} from './Studio';
 
 export interface CodeEditorProps {
   opacity?: number;
@@ -25,8 +26,8 @@ export class CodeEditor extends Node {
         ref={this.bg}
         width={1000}
         height={600}
-        fill="#000000"
-        stroke="#6cf265"
+        fill={C.panel}
+        stroke={C.lime}
         lineWidth={4}
         opacity={props?.opacity ?? 1}
         scale={props?.scale ?? 1}
@@ -44,7 +45,7 @@ export class CodeEditor extends Node {
       this.codeContainer().add(
         <Txt
           text={line}
-          fill="#65daf2"
+          fill={C.cyan}
           fontFamily="monospace"
           fontSize={30}
           y={i * 40}
