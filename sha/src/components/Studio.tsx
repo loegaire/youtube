@@ -2,16 +2,17 @@ import {Layout, Line, Node, NodeProps, Rect, Txt} from '@motion-canvas/2d';
 import {all, createRef, easeInOutCubic, sequence, waitFor} from '@motion-canvas/core';
 
 export const C = {
-  bg: '#0A0D0B',      // near-black canvas (house style)
-  panel: '#111713',   // panel fill
-  raised: '#17201A',  // raised panel fill
+  bg: '#050B08',      // ROP canvas black-green
+  panel: '#0D1510',   // ROP panel fill
+  raised: '#142019',  // ROP raised panel fill
   rule: '#26332B',    // crisp rule lines
   lime: '#8CCB9A',    // mint — main accent (normal lines, text, arrows)
-  orange: '#9EA8A0',  // muted — explanatory annotations / callouts
-  yellow: '#D8BE73',  // amber — marks important lines (defs, calls, digests)
+  orange: '#C89563',  // ROP orange — explanatory annotations / callouts
+  yellow: '#E4CF82',  // ROP amber — marks important lines (defs, calls, digests)
   cyan: '#B3D8C2',    // soft mint — supplementary neutral (files, dirs, glyphs)
-  red: '#F0786E',    // coral — important / bug
-  muted: '#9EA8A0',   // muted text / labels
+  red: '#C96561',     // ROP red — important / bug
+  purple: '#9B87B4',  // ROP alternate accent
+  muted: '#91A097',   // muted text / labels
   ink: '#F1F3EE',     // primary off-white text
   grid: '#26332B',    // grid / dividers
 };

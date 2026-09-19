@@ -27,6 +27,7 @@ assets/music/
 .chatterbox-models
 .chatterbox-standard
 .chatterbox-standard-models
+.venv-kaggle/
 
 # python & editor cruft
 __pycache__/

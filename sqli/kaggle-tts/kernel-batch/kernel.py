@@ -17,19 +17,7 @@ def sh(cmd):
     return subprocess.run(cmd, check=True)
 
 
-sh(
-    [
-        sys.executable,
-        "-m",
-        "pip",
-        "install",
-        "-q",
-        "-U",
-        "voxcpm",
-        "soundfile",
-        "faster-whisper",
-    ]
-)
+sh([sys.executable, "-m", "pip", "install", "-q", "-U", "voxcpm", "soundfile", "faster-whisper"])
 
 import soundfile as sf
 import torch
@@ -44,24 +32,12 @@ out_dir.mkdir(exist_ok=True)
 voice_m4a = work / "voice.m4a"
 voice_wav = work / "voice_full.wav"
 voice_m4a.write_bytes(base64.b64decode(VOICE_B64))
-sh(
-    [
-        "ffmpeg",
-        "-y",
-        "-v",
-        "error",
-        "-i",
-        str(voice_m4a),
-        "-vn",
-        "-ac",
-        "1",
-        "-ar",
-        "24000",
-        "-c:a",
-        "pcm_s16le",
-        str(voice_wav),
-    ]
-)
+sh([
+    "ffmpeg", "-y", "-v", "error",
+    "-i", str(voice_m4a),
+    "-vn", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le",
+    str(voice_wav),
+])
 
 # VoxCPM2 cloning wants prompt_wav_path + prompt_text (exact transcript of the
 # prompt window) + reference_wav_path. Whisper picks a sentence-aligned ~15s
@@ -69,9 +45,7 @@ sh(
 from faster_whisper import WhisperModel
 
 wm = WhisperModel("small", device="cuda", compute_type="float16")
-wsegs, _ = wm.transcribe(
-    str(voice_wav), language="en", beam_size=5, word_timestamps=True
-)
+wsegs, _ = wm.transcribe(str(voice_wav), language="en", beam_size=5, word_timestamps=True)
 wsegs = list(wsegs)
 print("FULL TRANSCRIPT:", " ".join(s.text.strip() for s in wsegs), flush=True)
 
@@ -94,43 +68,22 @@ if not prompt_text:
     raise RuntimeError("empty whisper transcript of reference audio")
 
 prompt_wav = work / "prompt.wav"
-sh(
-    [
-        "ffmpeg",
-        "-y",
-        "-v",
-        "error",
-        "-ss",
-        f"{p0:.3f}",
-        "-to",
-        f"{p1:.3f}",
-        "-i",
-        str(voice_wav),
-        "-vn",
-        "-ac",
-        "1",
-        "-ar",
-        "24000",
-        "-c:a",
-        "pcm_s16le",
-        str(prompt_wav),
-    ]
-)
+sh([
+    "ffmpeg", "-y", "-v", "error",
+    "-ss", f"{p0:.3f}", "-to", f"{p1:.3f}",
+    "-i", str(voice_wav),
+    "-vn", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le",
+    str(prompt_wav),
+])
 
 try:
     model = VoxCPM.from_pretrained(
-        "openbmb/VoxCPM2",
-        load_denoiser=True,
-        device="cuda",
-        optimize=True,
+        "openbmb/VoxCPM2", load_denoiser=True, device="cuda", optimize=True,
     )
 except Exception as e:
     print("optimize=True load failed, retrying without optimize:", repr(e), flush=True)
     model = VoxCPM.from_pretrained(
-        "openbmb/VoxCPM2",
-        load_denoiser=True,
-        device="cuda",
-        optimize=False,
+        "openbmb/VoxCPM2", load_denoiser=True, device="cuda", optimize=False,
     )
 
 try:
@@ -187,7 +140,4 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_STORED) as z:
         z.write(f, f"audio/{f.name}")
 
 total = sum(v for v in durations.values() if v)
-print(
-    f"DONE segments={len(durations)} failed={len(failed)} total_audio={total:.1f}s",
-    flush=True,
-)
+print(f"DONE segments={len(durations)} failed={len(failed)} total_audio={total:.1f}s", flush=True)
