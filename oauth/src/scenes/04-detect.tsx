@@ -96,8 +96,10 @@ export default makeScene2D(function* (view) {
       yield* dance().build(0.3);
       yield* p.at(0.5);
       yield* dance().highlight(0, C.client, 0.35);
-      yield* p.at(0.72);
+      yield* p.at(0.58);
       yield* say("OAuth delegates permission, never identity");
+      yield* p.at(0.84);
+      yield* say("every OAuth failure lands on one handoff in the dance");
       yield* p.end();
     })(),
     world(),
@@ -114,8 +116,10 @@ export default makeScene2D(function* (view) {
       yield* dance().highlight(2, C.flaw, 0.35);
       yield* p.at(0.46);
       yield* dance().flaw(2, 0.45);
-      yield* p.at(0.68);
+      yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
+      yield* p.at(0.82);
+      yield* say("one broken step is enough for a full takeover");
       yield* p.end();
     })(),
     world(),

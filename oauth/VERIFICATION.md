@@ -62,6 +62,22 @@ house <=3). Fixed by adding a second type step to `cap.set` — cues over ~120 c
 the encodes by counting text bands inside the caption panel: **3 lines** on the three shorts
 that previously showed 4-5 (`oauth-03-redirect`, `oauth-04-fix`, `oauth-05-recap`).
 
+## Pacing, measured on the delivered master
+
+1 fps frame-diff, longest static window per shot, computed with a **global** shot index
+(an earlier scan keyed by each scene's local `D` ids, so scenes overwrote each other and the
+"median 7-8 s" I had been quoting was wrong):
+
+```text
+diagram-led baseline (single statement per shot):   worst 19 s · median 13 s · 83 % quiet
+with a second statement per shot (10 of 15 shots):   worst 19 s · median 10 s · 81 % quiet
+```
+
+So this video is markedly more static than its siblings (`command-injection` median 7,
+`prototype-pollution` median 8), because each shot is one OAuth Dance move plus a text line
+rather than a staged beat. Adding a second statement per shot helps the median (13 -> 10 s)
+without changing the worst case.
+
 ## Known limits
 
 - The thumbnail is a **synthesized title card** (`scripts/make_thumbnail.py`, PIL): masthead,
