@@ -62,34 +62,27 @@ house <=3). Fixed by adding a second type step to `cap.set` — cues over ~120 c
 the encodes by counting text bands inside the caption panel: **3 lines** on the three shorts
 that previously showed 4-5 (`oauth-03-redirect`, `oauth-04-fix`, `oauth-05-recap`).
 
-## Pacing, measured on the delivered master
+## Pacing — aggregate only, per-shot numbers withdrawn
 
-1 fps frame-diff, longest static window per shot, computed with a **global** shot index
-(an earlier scan keyed by each scene's local `D` ids, so scenes overwrote each other and the
-"median 7-8 s" I had been quoting was wrong):
+Measured on the delivered master at 1 fps (frame-diff < 0.15 = a static second):
 
 ```text
-diagram-led baseline (single statement per shot):   worst 19 s · median 13 s · 83 % quiet
-with a second statement per shot (10 of 15 shots):   worst 19 s · median 10 s · 81 % quiet
+whole video:  81 % of seconds static   (siblings: command-injection 74 %, prototype-pollution 72 %)
 ```
 
-A three-step camera ladder (0.6 / 0.72 / 0.84) on `03-redirect`'s two longest shots also
-changed nothing — 17 s and 19 s both before and after. That is the third remedy the metric
-refused to see, and it means the **per-shot attribution itself is not trustworthy**: shots
-whose bodies demonstrably gained three large camera moves report identical windows, so the
-window boundaries being used do not line up with what was edited. Pacing work needs a
-different measurement (per-object state changes, or visual review of contact sheets), not
-this 1 fps diff keyed off cumulative `D`.
+The aggregate is trustworthy — it is a single series over the whole file and needs no shot
+boundaries. **Per-shot figures are withdrawn.** They were produced by keying window
+boundaries off cumulative `D`, and three remedies failed identically in them: a second
+statement per shot, a closing camera push at 78 %, and a three-step camera ladder at
+0.6/0.72/0.84 on the two longest shots. Shots whose bodies demonstrably gained three large
+camera moves reported the same 17 s and 19 s windows before and after, so the boundaries do
+not line up with the edited shots and every per-shot number quoted earlier in this session
+was affected — including the ones I used to revert, and then restore, the staging edits.
 
-An earlier closing camera push at 78 % of each shot was also tried and changed **nothing** (identical
-per-shot windows, 19 / 10 / 81 %): the longest run sits between the panel reveal at 50 % and
-that push, so one extra event late in a 40-50 s shot cannot break it. Beating these shots
-needs a beat every ~5 s, i.e. several panel reveals per shot, not one more of anything.
-
-So this video is markedly more static than its siblings (`command-injection` median 7,
-`prototype-pollution` median 8), because each shot is one OAuth Dance move plus a text line
-rather than a staged beat. Adding a second statement per shot helps the median (13 -> 10 s)
-without changing the worst case.
+Conclusion: this video is more static than its siblings because the scenes are diagram-led
+(one OAuth Dance highlight plus one text line per shot). Fixing that is scene authoring —
+several reveals per shot — and it needs a measurement that keys off the player's real shot
+timeline or per-object state changes, not a cumulative-`D` scan.
 
 ## Known limits
 
