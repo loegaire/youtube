@@ -117,8 +117,8 @@ export default makeScene2D(function* (view) {
       yield* dance().flaw(2, 0.45);
       yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
-      yield* p.at(0.82);
-      yield* say("one broken step is enough for a full takeover");
+      yield* p.at(0.78);
+      yield* all(stage().position([0, 24], 0.6, easeInOutCubic), stage().scale(1.08, 0.6, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -137,8 +137,8 @@ export default makeScene2D(function* (view) {
       yield* dance().flaw(3, 0.45);
       yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
-      yield* p.at(0.82);
-      yield* say("one broken step is enough for a full takeover");
+      yield* p.at(0.78);
+      yield* all(stage().position([0, 24], 0.6, easeInOutCubic), stage().scale(1.08, 0.6, easeInOutCubic));
       yield* p.end();
     })(),
     world(),

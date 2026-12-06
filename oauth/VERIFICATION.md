@@ -73,6 +73,11 @@ diagram-led baseline (single statement per shot):   worst 19 s · median 13 s ·
 with a second statement per shot (10 of 15 shots):   worst 19 s · median 10 s · 81 % quiet
 ```
 
+A closing camera push at 78 % of each shot was tried last and changed **nothing** (identical
+per-shot windows, 19 / 10 / 81 %): the longest run sits between the panel reveal at 50 % and
+that push, so one extra event late in a 40-50 s shot cannot break it. Beating these shots
+needs a beat every ~5 s, i.e. several panel reveals per shot, not one more of anything.
+
 So this video is markedly more static than its siblings (`command-injection` median 7,
 `prototype-pollution` median 8), because each shot is one OAuth Dance move plus a text line
 rather than a staged beat. Adding a second statement per shot helps the median (13 -> 10 s)
