@@ -22,11 +22,11 @@ def sh(cmd):
     return subprocess.run(cmd, check=True)
 
 
-sh([sys.executable, "-m", "pip", "install", "-q", "-U", "voxcpm", "soundfile"])
+sh([sys.executable, "-m", "pip", "install", "-q", "-U", "kittenml", "soundfile"])
 
 import torch  # noqa: E402
 import soundfile as sf  # noqa: E402
-from voxcpm import VoxCPM  # noqa: E402
+from kittenml import KittenTTS  # noqa: E402
 
 print("GPU count:", torch.cuda.device_count())
 for i in range(torch.cuda.device_count()):
@@ -52,39 +52,19 @@ sh([
 ])
 print("ref wav bytes:", ref_wav.stat().st_size)
 
-try:
-    model = VoxCPM.from_pretrained(
-        "openbmb/VoxCPM2",
-        load_denoiser=True,
-        device="cuda",
-        optimize=True,
-    )
-except Exception as e:
-    print("optimize=True load failed, retrying without optimize:", repr(e))
-    model = VoxCPM.from_pretrained(
-        "openbmb/VoxCPM2",
-        load_denoiser=True,
-        device="cuda",
-        optimize=False,
-    )
+model = KittenTTS("KittenML/kitten-tts-2")
 
 print("TEXT:", TEXT)
 
-wav = model.generate(
-    text=TEXT,
-    reference_wav_path=str(ref_wav),
-    cfg_value=2.0,
-    inference_timesteps=20,
-    normalize=True,
-    denoise=True,
-    retry_badcase=True,
-    retry_badcase_max_times=3,
-    retry_badcase_ratio_threshold=6.0,
-)
+# single-shot clone from the reference window (reference_text omitted here: this
+# legacy single-text kernel embeds an opus window without its transcript; the
+# batch builders pass reference_text for maximum similarity)
+wav = model.generate(TEXT, reference=str(ref_wav))
 
-sf.write(str(out_wav), wav, model.tts_model.sample_rate)
+sr = model.sample_rate
+sf.write(str(out_wav), wav, sr)
 print(f"Generated: {out_wav}")
-print(f"Duration: {len(wav) / model.tts_model.sample_rate:.2f}s")
+print(f"Duration: {len(wav) / sr:.2f}s")
 print(f"Size: {out_wav.stat().st_size} bytes")
 '''
 

@@ -5,21 +5,19 @@
 Use the owner's supplied reference at `/home/thinh/proj/youtube/voice.m4a` or a clean,
 project-local WAV derived from it. Keep the reference private and local.
 
-The reusable runtime belongs at:
+**House TTS model (decided 2026-11-26, 20-model bake-off): KittenTTS 2**
+(`KittenML/kitten-tts-2`, 1.7B speech LM, 24 kHz output, `pip install kittenml`).
 
-```text
-/home/thinh/proj/youtube/.chatterbox-venv
-/home/thinh/proj/youtube/.chatterbox-models
-```
-
-Until those paths exist, reuse the already-installed legacy runtime at:
-
-```text
-/home/thinh/proj/youtube/fmstr2/.chatterbox-venv
-/home/thinh/proj/youtube/fmstr2/.chatterbox-models
-```
-
-Never reinstall merely because a new video directory was created.
+- Batch narration runs on Kaggle 2xT4 through the canonical pipeline at
+  `/home/thinh/proj/youtube/tts/` (copy `tts/` to `<video>/kaggle-tts/`, edit `SLUG`,
+  write `manifest/segments.json`, run `./tts.sh`).
+- The reference is ALWAYS a single 5-30 s sentence-aligned window of `voice.m4a`
+  (whisper supplies the exact `reference_text`); no preset voices, no other audio.
+- Keep `reference_text` faithful to the window — the model conditions on the pair.
+- Output is 24 kHz mono; let downstream mixing resample.
+- Do not batch-generate locally: the 1.7B model does not fit reliably in the local
+  6 GB GPU / ~3 GB free RAM. The legacy Chatterbox runtimes
+  (`fmstr2/.chatterbox-venv`, `.chatterbox-models`) are retired — do not extend them.
 
 ## Performance direction
 
@@ -33,16 +31,9 @@ The voice is an informed hacker teaching a friend:
 - short clause pauses and slightly longer section resets;
 - no dramatic trailer voice, sing-song cadence, flat monotone, or robotic over-enunciation.
 
-For Chatterbox-Turbo, use these as pilot defaults, then judge by ear:
-
-```text
-temperature: 0.84
-top_p: 0.95
-top_k: 900
-repetition_penalty: 1.16
-exaggeration: 0.50
-cfg_weight: 0.24
-```
+For KittenTTS 2, generation uses default sampling; if a take sounds off, re-roll that
+segment (the batch kernel already retries each segment 3x). Judge these by ear and
+re-roll rather than tune parameters first.
 
 Do not bulk-generate until three pilots pass:
 

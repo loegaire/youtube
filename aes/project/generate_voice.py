@@ -2,15 +2,18 @@ import re
 from pathlib import Path
 import subprocess
 import torch
-import torchaudio
+import soundfile as sf
 import os
 import sys
 
-# Ensure HF uses local cache
-os.environ.setdefault("HF_HOME", "/home/thinh/proj/youtube/fmstr2/.chatterbox-models")
+# House TTS since the 2026-11-26 bake-off: KittenTTS 2 (see /home/thinh/proj/youtube/tts/README.md)
+os.environ.setdefault("HF_HOME", "/home/thinh/proj/youtube/.kitten-models")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 
-from chatterbox.tts_turbo import ChatterboxTurboTTS
+import subprocess as _sp
+_sp.run([sys.executable, "-m", "pip", "install", "-q", "-U", "kittenml", "soundfile"], check=True)
+
+from kittenml import KittenTTS
 
 scenes = [
     'intro.tsx', 'gfMath.tsx', 'stateMatrix.tsx', 'subBytes.tsx',
@@ -29,14 +32,30 @@ for idx, scene in enumerate(scenes):
         })
 
 REFERENCE = Path('/home/thinh/proj/youtube/voice.m4a')
-OUTPUT_DIR = Path('/home/thinh/proj/youtube/aes/project/audio/chatterbox-clips')
+OUTPUT_DIR = Path('/home/thinh/proj/youtube/aes/project/audio/kitten-clips')
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# KittenTTS 2 clones from a 5-30s sentence-aligned window of voice.m4a; the window
+# below is the whisper-aligned cut from the 2026-11-26 bake-off (prep.json windows_large.w15)
+REF_WAV = Path('/home/thinh/proj/youtube/tts-voice-bakeoff/prep/w15.wav')
+REF_TEXT = ("the quiet hum of the afternoon was interrupted only by the rhythmic "
+            "clicking of the garden gate a sound that seemed to echo through the "
+            "stillness of the valley it is truly fascinating how a simple sequence "
+            "of words can carry such distinct weight")
+if not REF_WAV.exists():
+    REF_WAV = OUTPUT_DIR / "ref_window.wav"
+    _sp.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.17", "-to", "16.09", "-i",
+             str(REFERENCE), "-vn", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le",
+             str(REF_WAV)], check=True)
 
 print("Loading model...")
 torch.set_num_threads(2)
 torch.set_num_interop_threads(1)
-model = ChatterboxTurboTTS.from_pretrained(device="cpu")
-model.prepare_conditionals(str(REFERENCE))
+try:
+    model = KittenTTS("KittenML/kitten-tts-2", backend="torch", device="cuda")
+except Exception as exc:
+    print(f"cuda load failed ({exc!r}); falling back to cpu", file=sys.stderr)
+    model = KittenTTS("KittenML/kitten-tts-2", backend="torch", device="cpu")
 
 concat_file = OUTPUT_DIR / "concat.txt"
 concat_lines = []
@@ -51,14 +70,11 @@ for entry in lines:
     
     print(f"Generating {segment_id}...")
     with torch.inference_mode():
-        wav = model.generate(
-            text,
-            repetition_penalty=1.25,
-            temperature=0.72,
-            top_p=0.92,
-            top_k=700,
-        )
-    torchaudio.save(str(raw), wav, model.sr)
+        try:
+            wav = model.generate(text, reference=str(REF_WAV), reference_text=REF_TEXT)
+        except TypeError:
+            wav = model.generate(text, reference=str(REF_WAV))
+    sf.write(str(raw), wav, model.sample_rate)
     
     res = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(raw)], capture_output=True, text=True, check=True)
     raw_duration = float(res.stdout.strip())

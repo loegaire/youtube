@@ -26,12 +26,12 @@ def sh(cmd):
     return subprocess.run(cmd, check=True)
 
 
-sh([sys.executable, "-m", "pip", "install", "-q", "-U", "voxcpm", "soundfile", "faster-whisper"])
+sh([sys.executable, "-m", "pip", "install", "-q", "-U", "kittenml", "soundfile", "faster-whisper"])
 
 import torch  # noqa: E402
 import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
-from voxcpm import VoxCPM  # noqa: E402
+from kittenml import KittenTTS  # noqa: E402
 
 print("GPU count:", torch.cuda.device_count(), flush=True)
 
@@ -73,10 +73,10 @@ def f0_of(path, sr=24000):
     return float(np.median(f0s)) if f0s else 0.0
 
 
-# VoxCPM2 voice cloning requires prompt_wav_path AND prompt_text (exact
-# transcript of the prompt wav) together, plus reference_wav_path for max
-# similarity. Cut a sentence-aligned ~15s window from the reference audio
-# using whisper word timestamps so prompt_text matches the audio exactly.
+# KittenTTS 2 voice cloning requires a 5-30s reference wav AND reference_text
+# (exact transcript of the prompt wav) together. Cut a sentence-aligned ~15s
+# window from the reference audio using whisper word timestamps so
+# reference_text matches the audio exactly.
 from faster_whisper import WhisperModel  # noqa: E402
 
 wm = WhisperModel("small", device="cuda", compute_type="float16")
@@ -112,18 +112,10 @@ sh([
 ])
 print(f"F0 prompt: {f0_of(str(prompt_wav)):.1f} Hz", flush=True)
 
-try:
-    model = VoxCPM.from_pretrained(
-        "openbmb/VoxCPM2", load_denoiser=True, device="cuda", optimize=True,
-    )
-except Exception as e:
-    print("optimize=True load failed, retrying without optimize:", repr(e), flush=True)
-    model = VoxCPM.from_pretrained(
-        "openbmb/VoxCPM2", load_denoiser=True, device="cuda", optimize=False,
-    )
+model = KittenTTS("KittenML/kitten-tts-2")
 
 segments = json.loads(SEGMENTS_JSON)
-sr = model.tts_model.sample_rate
+sr = model.sample_rate
 durations = {}
 failed = []
 
@@ -137,19 +129,14 @@ for i, seg in enumerate(segments):
     ok = False
     for attempt in range(3):
         try:
-            wav = model.generate(
-                text=text,
-                prompt_wav_path=str(prompt_wav),
-                prompt_text=prompt_text,
-                reference_wav_path=str(prompt_wav),
-                cfg_value=2.0,
-                inference_timesteps=20,
-                normalize=True,
-                denoise=True,
-                retry_badcase=True,
-                retry_badcase_max_times=3,
-                retry_badcase_ratio_threshold=6.0,
-            )
+            try:
+                wav = model.generate(
+                    text=text,
+                    reference=str(prompt_wav),
+                    reference_text=prompt_text,
+                )
+            except TypeError:
+                wav = model.generate(text, reference=str(prompt_wav))
             sf.write(str(out_dir / f"seg_{sid}.wav"), wav, sr)
             durations[sid] = round(len(wav) / sr, 3)
             print(f"[{i + 1}/{len(segments)}] seg_{sid}: {durations[sid]:.2f}s", flush=True)

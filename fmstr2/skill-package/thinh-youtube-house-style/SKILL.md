@@ -62,17 +62,33 @@ The load-bearing rules are:
 Read [references/voice-and-captions.md](references/voice-and-captions.md) before narration
 generation.
 
-- Use the local owner-voice clone through Chatterbox. Never substitute a hosted generic
-  voice unless the user explicitly asks.
-- Reuse the shared environment and model cache under `/home/thinh/proj/youtube`; do not
-  reinstall Chatterbox per project. The legacy runtime under
-  `/home/thinh/proj/youtube/fmstr2` may be used until it is promoted.
+- Use the house KittenTTS 2 owner-voice clone (KittenML/kitten-tts-2) via
+  `~/proj/youtube/tts/` on Kaggle GPU: copy `tts/` into the video as
+  `kaggle-tts/`, set SLUG, write `manifest/segments.json`, run `./tts.sh`. The
+  reference is ALWAYS a 5-30 s whisper-aligned window of `voice.m4a` (w15); the
+  legacy Chatterbox runtime under `/home/thinh/proj/youtube/fmstr2` is
+  superseded — do not reintroduce it. Never substitute a preset or hosted
+  generic voice unless the user explicitly asks.
 - Delivery should sound confident, conversational, energetic, and emotionally responsive
   to the lesson. Avoid slow, flat, over-enunciated, or robotic delivery.
 - Target about 155-170 spoken words per minute. Adjust scene timing or script density before
   applying aggressive time-stretching.
 - Generate three pilot sections first and validate pronunciation, pace, expression, and
   ASR intelligibility before bulk synthesis.
+
+## Thumbnail (default)
+
+- The default thumbnail is the FULLY-BUILT cold-open title card — not frame 0.
+  Frame 0 is the bare masthead (95% empty) and reads as broken on YouTube; the
+  house thumbnails in the wild (jwt/xxe/ssti/xss) all show the built card:
+  masthead, huge title, coloured underline, subtitle, topic chips, no captions.
+- Every video opens with a ~4 s silent title-card shot 0. Extract the built
+  moment from the finished master (~55-70% through that shot, before the exit
+  fade), save `output/thumbnail.png`, and verify at 1920x1080 and 320x180.
+- If a project has no title card, synthesize one in the same flat style (PIL is
+  fine): canvas + faint column grid, masthead (mint tick + tag left,
+  `SERIES / NN` right, rule), huge title in JetBrainsMono NF ExtraBold,
+  tri-colour underline (coral/mint/amber), subtitle, topic line.
 
 ## Captions are mandatory
 
@@ -106,13 +122,14 @@ Do not call the video complete until the project contains:
 - a verified captioned master MP4;
 - an editable source-correct SRT;
 - the styled caption source (DOM timing data or ASS);
-- a dedicated caption-free thumbnail PNG;
+- a dedicated caption-free thumbnail PNG (frame 0 of the cold-open title card,
+  JWT-style masthead — see "First-frame thumbnail");
 - reusable narration/caption scripts and timing data;
 - a short media verification receipt.
 
-Create the thumbnail with `scripts/extract_thumbnail.sh`. Choose a designed hero moment
-with one clear idea and no captions, not an arbitrary frame. Inspect it at full size and
-at small YouTube-card scale.
+Create the thumbnail by extracting frame 0 of the master with
+`ffmpeg -ss 0 -frames:v 1`. Inspect it at full size and at small YouTube-card
+scale.
 
 ## Release gate
 

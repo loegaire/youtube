@@ -9,7 +9,7 @@ import base64, json, os, subprocess as sh, wave
 os.makedirs("/kaggle/working", exist_ok=True)
 work = __import__("pathlib").Path("/kaggle/working")
 
-sh.run(["pip", "install", "-q", "voxcpm", "soundfile", "faster-whisper"], check=True)
+sh.run(["pip", "install", "-q", "kittenml", "soundfile", "faster-whisper"], check=True)
 
 REF_B64 = __REF_B64__
 m4a = work / "voice.m4a"
@@ -71,12 +71,8 @@ sh.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{p0:.3f}", "-to", f"{p1:.3f}", "
 f0_ref = f0_of(str(prompt_wav))
 print(f"F0 reference: {f0_ref:.1f} Hz", flush=True)
 
-from voxcpm import VoxCPM
-try:
-    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=True, device="cuda", optimize=True)
-except Exception as e:
-    print("optimize=True failed, retrying:", repr(e), flush=True)
-    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=True, device="cuda", optimize=False)
+from kittenml import KittenTTS
+model = KittenTTS("KittenML/kitten-tts-2")
 
 tests = json.loads('[["A", "First, SHA-256 computes T one from H, the sigma function of E, the Choose function, a round constant, and the current message word. Then T two is computed from the sigma function of A and the Majority function."], ["B", "This gives us a fixed output size of two hundred fifty-six bits, no matter how large the input is."], ["C", "Let\\u2019s hash the text A, B, C and watch every byte move."]]')
 
@@ -88,23 +84,14 @@ def norm_words(t):
 
 report = {"prompt_window": [p0, p1], "prompt_text": prompt_text, "f0_ref": f0_ref, "clones": {}}
 for name, text in tests:
-    wav = model.generate(
-        text=text,
-        prompt_wav_path=str(prompt_wav),
-        prompt_text=prompt_text,
-        reference_wav_path=str(prompt_wav),
-        cfg_value=2.0,
-        inference_timesteps=20,
-        normalize=True,
-        denoise=True,
-        retry_badcase=True,
-        retry_badcase_max_times=3,
-        retry_badcase_ratio_threshold=6.0,
-    )
+    try:
+        wav = model.generate(text, reference=str(prompt_wav), reference_text=prompt_text)
+    except TypeError:
+        wav = model.generate(text, reference=str(prompt_wav))
     out = work / f"clone_{name}.wav"
-    sf.write(str(out), wav, model.tts_model.sample_rate)
-    dur = len(wav)/model.tts_model.sample_rate
-    f0 = f0_of(wav, model.tts_model.sample_rate)
+    sf.write(str(out), wav, model.sample_rate)
+    dur = len(wav)/model.sample_rate
+    f0 = f0_of(wav, model.sample_rate)
     csegs, _ = wm.transcribe(str(out), language="en", beam_size=5)
     ct = " ".join(s.text.strip() for s in csegs).strip()
     tw, cw = norm_words(text), norm_words(ct)

@@ -96,8 +96,10 @@ export default makeScene2D(function* (view) {
       yield* dance().build(0.3);
       yield* p.at(0.5);
       yield* dance().highlight(0, C.client, 0.35);
-      yield* p.at(0.72);
+      yield* p.at(0.58);
       yield* say("OAuth delegates permission, never identity");
+      yield* p.at(0.84);
+      yield* say("every OAuth failure lands on one handoff in the dance");
       yield* p.end();
     })(),
     world(),
