@@ -1,0 +1,12 @@
+oauth-explainer — build complete 2026-12-06 14:12
+
+master      output/oauth-explained.mp4   657.767 s, h264 1920x1080@30 + aac
+            verify_master.py: PASS (sync +0.000, clean decode, no flash)
+narration   narration-real.wav  657.767 s, -14.9 dB mean / -3.7 dB max (15/15 segments,
+            produced via a live 2xT4 session after the batch kernel stalled QUEUED)
+shots       15 across 6 scenes · OAuthDance primitive
+captions    captions.srt        128 cues, ends 10:57.767
+thumbnail   thumbnail.png       (+card320, synthesized title card)
+shorts      ~/proj/youtube/shorts/oauth-0{1..5}-*/output/*.mp4
+            141.100 / 137.333 / 173.200 / 91.233 / 24.133 s · peak -2.8..-5.3 dB · edge 0
+receipt     VERIFICATION.md

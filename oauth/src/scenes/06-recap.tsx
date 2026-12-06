@@ -1,0 +1,105 @@
+// Scene 06 — Recap
+import { Node, Rect, Txt, makeScene2D } from "@motion-canvas/2d";
+import {
+  all,
+  createRef,
+  createSignal,
+  easeInOutCubic,
+  easeOutBack,
+  easeOutCubic,
+  waitFor,
+  type ThreadGenerator,
+} from "@motion-canvas/core";
+import {
+  Backdrop,
+  C,
+  CaptionRail,
+  Chip,
+  FA,
+  MONO,
+  OAuthDance,
+  ShotRunner,
+  Snippet,
+  Stamp,
+  pacer,
+  typeText,
+} from "../components";
+
+const D: Record<string, number> = { "0": 24.133333333333333 };
+
+const CAPS: Record<string, string> = {
+  "0": "Hold The OAuth Dance in mind and every OAuth flaw lands on one broken handoff. Remember OAuth is a valet key for permission, not an identity card. Enforce Authorization Code with PKCE and session-bound state, match redirect URIs byte for byte with clean DNS, and verify issuer and audience on OpenID Connect tokens keyed to immutable subject IDs."
+};
+
+const BEATS: Record<string, string[]> = {
+
+};
+
+export default makeScene2D(function* (view) {
+  const clock = createSignal(0);
+  const cap = new CaptionRail();
+  const stage = createRef<Node>();
+
+  view.add(
+    <>
+      <Backdrop tag="Recap" index="06" series="OAUTH EXPLAINED" />
+      <Node ref={stage} />
+      {cap}
+    </>,
+  );
+
+  const shots = new ShotRunner(cap, clock, D, CAPS);
+  const shot = (id: string, body: ThreadGenerator, world?: Node) => shots.run(id, body, world);
+  const resetCamera = () => {
+    stage().position([0, 0]);
+    stage().scale(1);
+    stage().rotation(0);
+  };
+
+  const world = createRef<Node>();
+  const dance = createRef<OAuthDance>();
+  const line = createRef<Node>();
+  const lineTxt = createRef<Txt>();
+  const stamp = createRef<Node>();
+
+  stage().add(
+    <Node ref={world} opacity={0}>
+      <OAuthDance ref={dance} y={-300} />
+      <Node ref={line} y={40} opacity={0}>
+        <Rect width={1400} height={120} fill={C.panel} stroke={C.rule} lineWidth={2}>
+          <Txt ref={lineTxt} text="" fill={C.ink} fontFamily={MONO} fontSize={22} width={1320} textAlign="center" />
+        </Rect>
+      </Node>
+      <Node ref={stamp} y={230} opacity={0}>
+        <Stamp text="BROKEN HANDOFF" color={C.flaw} size={26} rotate={-6} />
+      </Node>
+    </Node>,
+  );
+
+  const worldOn = function* (): ThreadGenerator {
+    yield* world().opacity(1, 0.45, easeOutCubic);
+  };
+
+  const say = function* (text: string): ThreadGenerator {
+    lineTxt().text(text);
+    yield* line().opacity(1, 0.36, easeOutCubic);
+  };
+
+  yield* shot(
+    "0",
+    (function* (): ThreadGenerator {
+      const p = pacer(clock, D["0"]);
+      resetCamera();
+      yield* worldOn();
+      yield* p.at(0.06);
+      yield* dance().build(0.3);
+      yield* p.at(0.5);
+      yield* dance().highlight(0, C.client, 0.35);
+      yield* p.at(0.72);
+      yield* say("OAuth delegates permission, never identity");
+      yield* p.end();
+    })(),
+    world(),
+  );
+
+});

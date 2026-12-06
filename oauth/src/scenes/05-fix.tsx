@@ -1,0 +1,124 @@
+// Scene 05 — The fix
+import { Node, Rect, Txt, makeScene2D } from "@motion-canvas/2d";
+import {
+  all,
+  createRef,
+  createSignal,
+  easeInOutCubic,
+  easeOutBack,
+  easeOutCubic,
+  waitFor,
+  type ThreadGenerator,
+} from "@motion-canvas/core";
+import {
+  Backdrop,
+  C,
+  CaptionRail,
+  Chip,
+  FA,
+  MONO,
+  OAuthDance,
+  ShotRunner,
+  Snippet,
+  Stamp,
+  pacer,
+  typeText,
+} from "../components";
+
+const D: Record<string, number> = { "0": 57.46666666666667, "1": 33.766666666666666 };
+
+const CAPS: Record<string, string> = {
+  "0": "Fixing OAuth means locking every handoff in The OAuth Dance. Retire the implicit flow and enforce Authorization Code with SHA two-fifty-six PKCE plus a cryptographic state token bound to the user's session on both login and profile linking, alongside Referrer-Policy no-referrer on callbacks. Match redirect URIs byte for byte against a static allowlist with zero wildcards, no path-prefix rules, and clean DNS hygiene, while blocking internal IPs on provider URL fetches. Finally, never treat OAuth alone as authentication: verify OpenID Connect signed ID tokens for exact issuer and audience claims, key accounts on immutable issuer-plus-subject pairs instead of email, and require password re-authentication before linking accounts.",
+  "1": "Final check. A team enforces Code with PKCE, exact redirect URI matching, session-bound state, and strict issuer and audience checks, then looks up local users by idToken dot email from a multi-tenant provider with unverified emails. Is login safe? Take six seconds. Option two wins: signatures prove the provider issued the claim, not inbox ownership. Key users on issuer plus subject."
+};
+
+const BEATS: Record<string, string[]> = {
+
+};
+
+export default makeScene2D(function* (view) {
+  const clock = createSignal(0);
+  const cap = new CaptionRail();
+  const stage = createRef<Node>();
+
+  view.add(
+    <>
+      <Backdrop tag="The fix" index="05" series="OAUTH EXPLAINED" />
+      <Node ref={stage} />
+      {cap}
+    </>,
+  );
+
+  const shots = new ShotRunner(cap, clock, D, CAPS);
+  const shot = (id: string, body: ThreadGenerator, world?: Node) => shots.run(id, body, world);
+  const resetCamera = () => {
+    stage().position([0, 0]);
+    stage().scale(1);
+    stage().rotation(0);
+  };
+
+  const world = createRef<Node>();
+  const dance = createRef<OAuthDance>();
+  const line = createRef<Node>();
+  const lineTxt = createRef<Txt>();
+  const stamp = createRef<Node>();
+
+  stage().add(
+    <Node ref={world} opacity={0}>
+      <OAuthDance ref={dance} y={-300} />
+      <Node ref={line} y={40} opacity={0}>
+        <Rect width={1400} height={120} fill={C.panel} stroke={C.rule} lineWidth={2}>
+          <Txt ref={lineTxt} text="" fill={C.ink} fontFamily={MONO} fontSize={22} width={1320} textAlign="center" />
+        </Rect>
+      </Node>
+      <Node ref={stamp} y={230} opacity={0}>
+        <Stamp text="BROKEN HANDOFF" color={C.flaw} size={26} rotate={-6} />
+      </Node>
+    </Node>,
+  );
+
+  const worldOn = function* (): ThreadGenerator {
+    yield* world().opacity(1, 0.45, easeOutCubic);
+  };
+
+  const say = function* (text: string): ThreadGenerator {
+    lineTxt().text(text);
+    yield* line().opacity(1, 0.36, easeOutCubic);
+  };
+
+  yield* shot(
+    "0",
+    (function* (): ThreadGenerator {
+      const p = pacer(clock, D["0"]);
+      resetCamera();
+      yield* worldOn();
+      yield* p.at(0.06);
+      yield* dance().build(0.3);
+      yield* p.at(0.5);
+      yield* dance().highlight(0, C.client, 0.35);
+      yield* p.at(0.72);
+      yield* say("OAuth delegates permission, never identity");
+      yield* p.end();
+    })(),
+    world(),
+  );
+
+  yield* shot(
+    "1",
+    (function* (): ThreadGenerator {
+      const p = pacer(clock, D["1"]);
+      resetCamera();
+      yield* p.at(0.06);
+      yield* worldOn();
+      yield* p.at(0.12);
+      yield* dance().highlight(2, C.flaw, 0.35);
+      yield* p.at(0.46);
+      yield* dance().flaw(2, 0.45);
+      yield* p.at(0.68);
+      yield* say("each handoff is a trust boundary: check it or lose the account");
+      yield* p.end();
+    })(),
+    world(),
+  );
+
+});
