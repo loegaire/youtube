@@ -73,7 +73,15 @@ diagram-led baseline (single statement per shot):   worst 19 s · median 13 s ·
 with a second statement per shot (10 of 15 shots):   worst 19 s · median 10 s · 81 % quiet
 ```
 
-A closing camera push at 78 % of each shot was tried last and changed **nothing** (identical
+A three-step camera ladder (0.6 / 0.72 / 0.84) on `03-redirect`'s two longest shots also
+changed nothing — 17 s and 19 s both before and after. That is the third remedy the metric
+refused to see, and it means the **per-shot attribution itself is not trustworthy**: shots
+whose bodies demonstrably gained three large camera moves report identical windows, so the
+window boundaries being used do not line up with what was edited. Pacing work needs a
+different measurement (per-object state changes, or visual review of contact sheets), not
+this 1 fps diff keyed off cumulative `D`.
+
+An earlier closing camera push at 78 % of each shot was also tried and changed **nothing** (identical
 per-shot windows, 19 / 10 / 81 %): the longest run sits between the panel reveal at 50 % and
 that push, so one extra event late in a 40-50 s shot cannot break it. Beating these shots
 needs a beat every ~5 s, i.e. several panel reveals per shot, not one more of anything.
