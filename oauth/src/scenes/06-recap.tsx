@@ -62,6 +62,7 @@ export default makeScene2D(function* (view) {
   const lineTxt = createRef<Txt>();
   const stamp = createRef<Node>();
   const snippetPanel = createRef<Node>();
+  const panelB = createRef<Node>();
 
   stage().add(
     <Node ref={world} opacity={0}>
@@ -79,6 +80,17 @@ export default makeScene2D(function* (view) {
           lines={[
             { t: "retire implicit \u00b7 PKCE \u00b7 exact URI \u00b7 verify issuer", c: C.mintSoft },
             { t: "lock every handoff in the dance", c: C.muted },
+          ]}
+        />
+      </Node>
+      <Node ref={panelB} x={0} y={-118} opacity={0}>
+        <Snippet
+          w={940}
+          h={96}
+          accent={C.mint}
+          lines={[
+            { t: "implicit retired  ·  PKCE  ·  exact redirect URI  ·  bound state", c: C.mintSoft },
+            { t: "verify issuer and audience before trusting any claim", c: C.muted },
           ]}
         />
       </Node>
@@ -109,6 +121,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([0, -14], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.38);
       yield* snippetPanel().opacity(1, 0.42, easeOutCubic);
+      yield* p.at(0.58);
+      yield* panelB().opacity(1, 0.42, easeOutCubic);
       yield* p.at(0.5);
       yield* dance().highlight(0, C.client, 0.35);
       yield* p.at(0.72);
