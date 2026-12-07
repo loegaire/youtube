@@ -69,7 +69,7 @@ that previously showed 4-5 (`oauth-03-redirect`, `oauth-04-fix`, `oauth-05-recap
 ```text
 session start:   worst 19 s · median 10 s · 81 % of seconds static
 after gap-fixing: worst 13 s · median  8 s · 77 % static
-final:           worst 11 s · median  8 s · 75 % static  (siblings: 74 %, 72 %)
+final:           worst 11 s · median  8 s · 74 % static  (siblings: 74 %, 72 %)
 ```
 
 The earlier "median 7-8 s" claim was wrong (a scan that keyed windows by each scene's *local*
