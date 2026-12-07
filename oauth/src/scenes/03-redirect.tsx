@@ -119,6 +119,8 @@ export default makeScene2D(function* (view) {
       yield* worldOn();
       yield* p.at(0.12);
       yield* dance().highlight(2, C.flaw, 0.35);
+      yield* p.at(0.22);
+      yield* all(stage().position([12, -10], 0.5, easeInOutCubic), stage().scale(1.03, 0.5, easeInOutCubic));
       yield* p.at(0.3);
       yield* all(stage().position([0, -16], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.46);
@@ -145,6 +147,8 @@ export default makeScene2D(function* (view) {
       yield* worldOn();
       yield* p.at(0.12);
       yield* dance().highlight(3, C.flaw, 0.35);
+      yield* p.at(0.22);
+      yield* all(stage().position([12, -10], 0.5, easeInOutCubic), stage().scale(1.03, 0.5, easeInOutCubic));
       yield* p.at(0.3);
       yield* all(stage().position([0, -16], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.46);
