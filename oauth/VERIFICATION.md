@@ -110,7 +110,7 @@ prefix match  ->  evil.com/allowed.example wins
 
 revealed at 34 % of the scene's first shot. Verified in the **encode** (frame at 394 s:
 1150 lit pixels inside the panel band, panel visible together with the Dance and the flaw X).
-Render PASS, pacing unchanged at 11 s / 8 s / 75 % — this pass adds evidence and composition
+Render PASS, pacing unchanged at 11 s / 8 s / 75 % (re-measured later: 74 %) — this pass adds evidence and composition
 variety, not density.
 
 All six scenes are now staged (verified in the encode, one frame per scene):
@@ -125,7 +125,7 @@ All six scenes are now staged (verified in the encode, one frame per scene):
 ```
 
 So no shot is a bare diagram plus one line any more; each scene carries the code or request
-that its narration is about. Pacing stays at 11 s / 8 s / 75 % — this pass bought evidence
+that its narration is about. Pacing stays at 11 s / 8 s / 75 % (re-measured: 74 %) — this pass bought evidence
 and composition variety, not density.
 
 ## Known limits
