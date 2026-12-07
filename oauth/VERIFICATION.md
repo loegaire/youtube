@@ -85,6 +85,15 @@ Three remedies that were tried and **measurably did nothing**: a second statemen
 (text swaps are below the pixel threshold), a single closing push at 78 %, and a ladder in
 shots whose hole was elsewhere. Each is recorded so the next video doesn't repeat them.
 
+## Encode QA on the final master
+
+Six frames pulled from the finished H.264 (t = 70 / 230 / 380 / 500 / 600 / 650 s, one per
+scene): every frame is populated — OAuth Dance with its five hops, the coral flaw X on the
+hop that shot is about, the statement panel, and the caption rail. No blank or empty-world
+frames, no clipped panels, no caption collision. Checked after the final re-render, because
+this session produced one such defect earlier elsewhere (a shot that never faded its world
+in) and only a frame pulled from the encode catches it.
+
 ## Known limits
 
 - The thumbnail is a **synthesized title card** (`scripts/make_thumbnail.py`, PIL): masthead,
