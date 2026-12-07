@@ -66,6 +66,7 @@ export default makeScene2D(function* (view) {
   const stamp = createRef<Node>();
   const snippetPanel = createRef<Node>();
   const panelB = createRef<Node>();
+  const panelC = createRef<Node>();
 
   stage().add(
     <Node ref={world} opacity={0}>
@@ -94,6 +95,17 @@ export default makeScene2D(function* (view) {
           lines={[
             { t: "/userinfo  ->  {\"email\":\"carlos@carlos-montoya.net\"}", c: C.mintSoft },
             { t: "the token was minted for wiener; nobody checked", c: C.muted },
+          ]}
+        />
+      </Node>
+      <Node ref={panelC} x={0} y={-214} opacity={0}>
+        <Snippet
+          w={940}
+          h={88}
+          accent={C.provider}
+          lines={[
+            { t: "POST /authenticate  ->  302 Set-Cookie: session=carlos", c: C.mintSoft },
+            { t: "the backend trusts the token, never its owner", c: C.muted },
           ]}
         />
       </Node>
@@ -176,6 +188,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([0, -16], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.46);
       yield* dance().flaw(3, 0.45);
+      yield* p.at(0.44);
+      yield* panelC().opacity(1, 0.42, easeOutCubic);
       yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
       yield* p.at(0.62);
