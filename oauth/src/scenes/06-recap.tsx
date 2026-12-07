@@ -63,6 +63,7 @@ export default makeScene2D(function* (view) {
   const stamp = createRef<Node>();
   const snippetPanel = createRef<Node>();
   const panelB = createRef<Node>();
+  const panelC = createRef<Node>();
 
   stage().add(
     <Node ref={world} opacity={0}>
@@ -91,6 +92,17 @@ export default makeScene2D(function* (view) {
           lines={[
             { t: "implicit retired  ·  PKCE  ·  exact redirect URI  ·  bound state", c: C.mintSoft },
             { t: "verify issuer and audience before trusting any claim", c: C.muted },
+          ]}
+        />
+      </Node>
+      <Node ref={panelC} x={0} y={-214} opacity={0}>
+        <Snippet
+          w={940}
+          h={88}
+          accent={C.provider}
+          lines={[
+            { t: "state mismatch -> reject, log, never resume", c: C.mintSoft },
+            { t: "the handoff is the unit of trust", c: C.muted },
           ]}
         />
       </Node>
@@ -126,6 +138,7 @@ export default makeScene2D(function* (view) {
       yield* p.at(0.5);
       yield* dance().highlight(0, C.client, 0.35);
       yield* p.at(0.72);
+      yield* panelC().opacity(1, 0.42, easeOutCubic);
       yield* say("OAuth delegates permission, never identity");
       yield* p.end();
     })(),
