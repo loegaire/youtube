@@ -69,7 +69,8 @@ that previously showed 4-5 (`oauth-03-redirect`, `oauth-04-fix`, `oauth-05-recap
 ```text
 session start:   worst 19 s · median 10 s · 81 % of seconds static
 after gap-fixing: worst 13 s · median  8 s · 77 % static
-final:           worst 10 s · median  7 s · 72 % static  (siblings: 74 %, 72 %)
+before early beats: worst 10 s · median 7 s · 72 % static
+final:           worst 10 s · median 6 s · 71 % static  (siblings: 74 %, 72 %)
 
 The last pass added a `p.at(0.88)` tail beat to every shot in `01-part1`, `02-flows` and
 `03-redirect` — the three scenes whose holes sat at 76-86 % of the shot. That took the worst
