@@ -5,3 +5,4 @@ export * from "./dance";
 export * from "./parts";
 export * from "./shot";
 export * from "./choreography";
+export * from "./snippet";

@@ -94,6 +94,27 @@ frames, no clipped panels, no caption collision. Checked after the final re-rend
 this session produced one such defect earlier elsewhere (a shot that never faded its world
 in) and only a frame pulled from the encode catches it.
 
+## Per-shot staging (started)
+
+The scenes were diagram-plus-one-line for every shot. The missing primitive was `Snippet` —
+this project pruned `chain.tsx` when it was copied from command-injection, so a staging
+attempt failed on `"Snippet" is not exported by src/components/index.ts`. Restored as
+`src/components/snippet.tsx` (copied from the command-injection kit, exports re-exported).
+
+`03-redirect` is now staged: a code panel shows the vulnerable check and its consequence —
+
+```text
+if (redirect_uri.startsWith(ALLOWED_PREFIX)) issueCode();
+prefix match  ->  evil.com/allowed.example wins
+```
+
+revealed at 34 % of the scene's first shot. Verified in the **encode** (frame at 394 s:
+1150 lit pixels inside the panel band, panel visible together with the Dance and the flaw X).
+Render PASS, pacing unchanged at 11 s / 8 s / 75 % — this pass adds evidence and composition
+variety, not density.
+
+Remaining: the other five scenes still need their own staged panels; the same pattern applies.
+
 ## Known limits
 
 - The thumbnail is a **synthesized title card** (`scripts/make_thumbnail.py`, PIL): masthead,
