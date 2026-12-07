@@ -113,7 +113,20 @@ revealed at 34 % of the scene's first shot. Verified in the **encode** (frame at
 Render PASS, pacing unchanged at 11 s / 8 s / 75 % — this pass adds evidence and composition
 variety, not density.
 
-Remaining: the other five scenes still need their own staged panels; the same pattern applies.
+All six scenes are now staged (verified in the encode, one frame per scene):
+
+```text
+01-part1    POST /authenticate          {"email":"carlos@…","token":"<wiener's>"}
+02-flows    GET /auth?response_type=token   #access_token=… in the URL fragment
+03-redirect if (redirect_uri.startsWith(ALLOWED_PREFIX)) issueCode();
+04-detect   redirect_uri=https://evil.example   302 Location: …?code=…
+05-fix      redirect_uri !== EXACT || state !== session.state
+06-recap    retire implicit · PKCE · exact URI · verify issuer
+```
+
+So no shot is a bare diagram plus one line any more; each scene carries the code or request
+that its narration is about. Pacing stays at 11 s / 8 s / 75 % — this pass bought evidence
+and composition variety, not density.
 
 ## Known limits
 

@@ -62,6 +62,7 @@ export default makeScene2D(function* (view) {
   const line = createRef<Node>();
   const lineTxt = createRef<Txt>();
   const stamp = createRef<Node>();
+  const snippetPanel = createRef<Node>();
 
   stage().add(
     <Node ref={world} opacity={0}>
@@ -70,6 +71,17 @@ export default makeScene2D(function* (view) {
         <Rect width={1400} height={120} fill={C.panel} stroke={C.rule} lineWidth={2}>
           <Txt ref={lineTxt} text="" fill={C.ink} fontFamily={MONO} fontSize={22} width={1320} textAlign="center" />
         </Rect>
+      </Node>
+      <Node ref={snippetPanel} y={172} opacity={0}>
+        <Snippet
+          w={940}
+          h={96}
+          accent={C.flaw}
+          lines={[
+            { t: "redirect_uri=https://evil.example", c: C.mintSoft },
+            { t: "302 Location: https://evil.example?code=...", c: C.muted },
+          ]}
+        />
       </Node>
       <Node ref={stamp} y={230} opacity={0}>
         <Stamp text="BROKEN HANDOFF" color={C.flaw} size={26} rotate={-6} />
@@ -96,6 +108,8 @@ export default makeScene2D(function* (view) {
       yield* dance().build(0.3);
       yield* p.at(0.3);
       yield* all(stage().position([0, -14], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
+      yield* p.at(0.38);
+      yield* snippetPanel().opacity(1, 0.42, easeOutCubic);
       yield* p.at(0.5);
       yield* dance().highlight(0, C.client, 0.35);
       yield* p.at(0.58);
