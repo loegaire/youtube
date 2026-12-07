@@ -141,6 +141,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([-20, 12], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.at(0.86);
       yield* all(stage().position([16, 24], 0.5, easeInOutCubic), stage().scale(1.10, 0.5, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -173,6 +175,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([16, 26], 0.5, easeInOutCubic), stage().scale(1.11, 0.5, easeInOutCubic));
       yield* p.at(0.84);
       yield* all(stage().position([0, 18], 0.5, easeInOutCubic), stage().scale(1.06, 0.5, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -203,6 +207,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([16, 26], 0.5, easeInOutCubic), stage().scale(1.11, 0.5, easeInOutCubic));
       yield* p.at(0.84);
       yield* all(stage().position([0, 18], 0.5, easeInOutCubic), stage().scale(1.06, 0.5, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),

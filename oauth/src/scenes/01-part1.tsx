@@ -140,6 +140,8 @@ export default makeScene2D(function* (view) {
       yield* dance().highlight(0, C.client, 0.35);
       yield* p.at(0.72);
       yield* say("OAuth delegates permission, never identity");
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -168,6 +170,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([-18, 14], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.at(0.76);
       yield* all(stage().position([14, 24], 0.5, easeInOutCubic), stage().scale(1.10, 0.5, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -196,6 +200,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([-18, 14], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.at(0.76);
       yield* all(stage().position([14, 24], 0.5, easeInOutCubic), stage().scale(1.10, 0.5, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -222,6 +228,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([-18, 14], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.at(0.76);
       yield* all(stage().position([14, 24], 0.5, easeInOutCubic), stage().scale(1.10, 0.5, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),

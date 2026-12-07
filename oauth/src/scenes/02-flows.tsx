@@ -143,6 +143,8 @@ export default makeScene2D(function* (view) {
       yield* say("OAuth delegates permission, never identity");
       yield* p.at(0.86);
       yield* all(stage().position([14, 20], 0.5, easeInOutCubic), stage().scale(1.08, 0.5, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -167,6 +169,8 @@ export default makeScene2D(function* (view) {
       yield* say("each handoff is a trust boundary: check it or lose the account");
       yield* p.at(0.78);
       yield* all(stage().position([0, 24], 0.6, easeInOutCubic), stage().scale(1.08, 0.6, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -191,6 +195,8 @@ export default makeScene2D(function* (view) {
       yield* say("each handoff is a trust boundary: check it or lose the account");
       yield* p.at(0.78);
       yield* all(stage().position([0, 24], 0.6, easeInOutCubic), stage().scale(1.08, 0.6, easeInOutCubic));
+      yield* p.at(0.88);
+      yield* all(stage().position([-10, 16], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
