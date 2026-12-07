@@ -95,10 +95,16 @@ export default makeScene2D(function* (view) {
       yield* worldOn();
       yield* p.at(0.06);
       yield* dance().build(0.3);
+      yield* p.at(0.3);
+      yield* all(stage().position([0, -14], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.5);
       yield* dance().highlight(0, C.client, 0.35);
+      yield* p.at(0.6);
+      yield* all(stage().position([-18, 12], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
       yield* p.at(0.72);
       yield* say("OAuth delegates permission, never identity");
+      yield* p.at(0.86);
+      yield* all(stage().position([14, 20], 0.5, easeInOutCubic), stage().scale(1.08, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),

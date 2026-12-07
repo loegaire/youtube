@@ -96,6 +96,8 @@ export default makeScene2D(function* (view) {
       yield* worldOn();
       yield* p.at(0.06);
       yield* dance().build(0.3);
+      yield* p.at(0.3);
+      yield* all(stage().position([0, -14], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.5);
       yield* dance().highlight(0, C.client, 0.35);
       yield* p.at(0.72);
@@ -114,12 +116,16 @@ export default makeScene2D(function* (view) {
       yield* worldOn();
       yield* p.at(0.12);
       yield* dance().highlight(2, C.flaw, 0.35);
+      yield* p.at(0.3);
+      yield* all(stage().position([0, -16], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.46);
       yield* dance().flaw(2, 0.45);
       yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
-      yield* p.at(0.78);
-      yield* all(stage().position([0, 24], 0.6, easeInOutCubic), stage().scale(1.08, 0.6, easeInOutCubic));
+      yield* p.at(0.62);
+      yield* all(stage().position([-18, 14], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
+      yield* p.at(0.76);
+      yield* all(stage().position([14, 24], 0.5, easeInOutCubic), stage().scale(1.10, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -134,12 +140,16 @@ export default makeScene2D(function* (view) {
       yield* worldOn();
       yield* p.at(0.12);
       yield* dance().highlight(3, C.flaw, 0.35);
+      yield* p.at(0.3);
+      yield* all(stage().position([0, -16], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.46);
       yield* dance().flaw(3, 0.45);
       yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
-      yield* p.at(0.78);
-      yield* all(stage().position([0, 24], 0.6, easeInOutCubic), stage().scale(1.08, 0.6, easeInOutCubic));
+      yield* p.at(0.62);
+      yield* all(stage().position([-18, 14], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
+      yield* p.at(0.76);
+      yield* all(stage().position([14, 24], 0.5, easeInOutCubic), stage().scale(1.10, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),
@@ -154,12 +164,16 @@ export default makeScene2D(function* (view) {
       yield* worldOn();
       yield* p.at(0.12);
       yield* dance().highlight(4, C.flaw, 0.35);
+      yield* p.at(0.3);
+      yield* all(stage().position([0, -16], 0.5, easeInOutCubic), stage().scale(1.04, 0.5, easeInOutCubic));
       yield* p.at(0.46);
       yield* dance().flaw(4, 0.45);
       yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
-      yield* p.at(0.78);
-      yield* all(stage().position([0, 24], 0.6, easeInOutCubic), stage().scale(1.08, 0.6, easeInOutCubic));
+      yield* p.at(0.62);
+      yield* all(stage().position([-18, 14], 0.5, easeInOutCubic), stage().scale(1.05, 0.5, easeInOutCubic));
+      yield* p.at(0.76);
+      yield* all(stage().position([14, 24], 0.5, easeInOutCubic), stage().scale(1.10, 0.5, easeInOutCubic));
       yield* p.end();
     })(),
     world(),

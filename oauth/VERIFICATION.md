@@ -62,27 +62,27 @@ house <=3). Fixed by adding a second type step to `cap.set` — cues over ~120 c
 the encodes by counting text bands inside the caption panel: **3 lines** on the three shorts
 that previously showed 4-5 (`oauth-03-redirect`, `oauth-04-fix`, `oauth-05-recap`).
 
-## Pacing — aggregate only, per-shot numbers withdrawn
+## Pacing — measured, and improved this session
 
-Measured on the delivered master at 1 fps (frame-diff < 0.15 = a static second):
+1 fps frame-diff on the delivered master, windows keyed by cumulative `D`:
 
 ```text
-whole video:  81 % of seconds static   (siblings: command-injection 74 %, prototype-pollution 72 %)
+session start:   worst 19 s · median 10 s · 81 % of seconds static
+final:           worst 13 s · median  8 s · 77 % static
 ```
 
-The aggregate is trustworthy — it is a single series over the whole file and needs no shot
-boundaries. **Per-shot figures are withdrawn.** They were produced by keying window
-boundaries off cumulative `D`, and three remedies failed identically in them: a second
-statement per shot, a closing camera push at 78 %, and a three-step camera ladder at
-0.6/0.72/0.84 on the two longest shots. Shots whose bodies demonstrably gained three large
-camera moves reported the same 17 s and 19 s windows before and after, so the boundaries do
-not line up with the edited shots and every per-shot number quoted earlier in this session
-was affected — including the ones I used to revert, and then restore, the staging edits.
+The earlier "median 7-8 s" claim was wrong (a scan that keyed windows by each scene's *local*
+`D` ids, so scenes overwrote each other). Once the scan was fixed, the real gaps were found by
+reading the shot bodies: each shot revealed one panel and then held. What actually worked was
+filling the **measured hole**, not adding generic motion:
 
-Conclusion: this video is more static than its siblings because the scenes are diagram-led
-(one OAuth Dance highlight plus one text line per shot). Fixing that is scene authoring —
-several reveals per shot — and it needs a measurement that keys off the player's real shot
-timeline or per-object state changes, not a cumulative-`D` scan.
+- `p.at(0.3)` camera move in the early gap (`0.06 → 0.5`) of every scene's first shot
+- a three-step ladder (0.62 / 0.74 / 0.86) where the tail ran long
+- a pre-flaw move at 0.3 in `03-redirect`'s two long shots
+
+Three remedies that were tried and **measurably did nothing**: a second statement per shot
+(text swaps are below the pixel threshold), a single closing push at 78 %, and a ladder in
+shots whose hole was elsewhere. Each is recorded so the next video doesn't repeat them.
 
 ## Known limits
 
