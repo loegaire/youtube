@@ -84,7 +84,7 @@ export default makeScene2D(function* (view) {
           ]}
         />
       </Node>
-      <Node ref={panelB} x={0} y={-30} opacity={0}>
+      <Node ref={panelB} x={0} y={-118} opacity={0}>
         <Snippet
           w={940}
           h={96}
