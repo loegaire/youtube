@@ -65,6 +65,7 @@ export default makeScene2D(function* (view) {
   const stamp = createRef<Node>();
   const snippetPanel = createRef<Node>();
   const panelB = createRef<Node>();
+  const panelC = createRef<Node>();
 
   stage().add(
     <Node ref={world} opacity={0}>
@@ -93,6 +94,17 @@ export default makeScene2D(function* (view) {
           lines={[
             { t: "state=8f2c... on /authorize", c: C.mintSoft },
             { t: "on callback: mismatch  ->  reject, never resume", c: C.muted },
+          ]}
+        />
+      </Node>
+      <Node ref={panelC} x={0} y={-214} opacity={0}>
+        <Snippet
+          w={940}
+          h={88}
+          accent={C.provider}
+          lines={[
+            { t: "code_challenge = S256(code_verifier)", c: C.mintSoft },
+            { t: "back channel only: POST /token with the raw verifier", c: C.muted },
           ]}
         />
       </Node>
@@ -173,6 +185,8 @@ export default makeScene2D(function* (view) {
       yield* all(stage().position([12, -10], 0.5, easeInOutCubic), stage().scale(1.03, 0.5, easeInOutCubic));
       yield* p.at(0.46);
       yield* dance().flaw(3, 0.45);
+      yield* p.at(0.44);
+      yield* panelC().opacity(1, 0.42, easeOutCubic);
       yield* p.at(0.5);
       yield* say("each handoff is a trust boundary: check it or lose the account");
       yield* p.at(0.78);
