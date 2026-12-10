@@ -1,0 +1,74 @@
+[
+  {
+    "id": "001",
+    "text": "Your account holds fifty dollars in credit, while this leather jacket costs thirteen hundred thirty-seven dollars. Apply the single-use code promo twenty once, and it drops to one thousand sixty-nine dollars. Apply it again, and the server says coupon already applied. Now remove that code and fire twenty identical coupon requests at the same millisecond. Sixteen succeed before the flag updates, dropping the jacket to thirty-seven dollars."
+  },
+  {
+    "id": "002",
+    "text": "Concurrency bugs drain real ledgers and break authentication at scale. In March two thousand fourteen, simultaneous Bitcoin withdrawals on the Poloniex exchange passed balance checks before any debit completed, draining twelve point three percent of the platform's total Bitcoin reserves. In May two thousand fifteen, Egor Homakov showed parallel transfers across Starbucks gift cards copied a five-dollar balance repeatedly before zeroing the source card. And in August two thousand twenty-three, PortSwigger's James Kettle published Smashing the State Machine, using H.T.T.P. two synchronization to misroute email verification tokens in GitLab under C.V.E. two thousand twenty-two forty thirty-seven."
+  },
+  {
+    "id": "003",
+    "text": "A race condition happens when concurrent requests interleave across shared data where the app assumed one request would finish before the next began. Picture two travelers tapping two airport kiosks together: both read seat twelve A as available, and both print a boarding pass before either writes occupied. Engineers call that gap a time-of-check to time-of-use window, or T.O.C.T.O.U. Whenever checking a rule and writing the update are separate steps, a race window opens."
+  },
+  {
+    "id": "004",
+    "text": "That explains why normal Q.A. tests and sequential vulnerability scanners miss PortSwigger's six race condition labs. Send one request, wait for the response, and send the next, and every check works as designed. The flaw appears only when threads collide mid-flight."
+  },
+  {
+    "id": "005",
+    "text": "The classic family is the limit overrun, where an app enforces a ceiling, one gift card redemption, one vote per user, one promo code per order, by checking a flag and updating it moments later. If ten requests read redeemed equals false before the first write commits true, all ten succeed. Security controls fail the same way. In PortSwigger's Bypassing rate limits via race conditions lab, three bad logins lock an account, yet thirty parallel password guesses all pass the lockout check before the counter updates."
+  },
+  {
+    "id": "006",
+    "text": "For years, testers dismissed tiny remote windows because of network jitter, the random millisecond delays packets pick up across routers. Mailing twenty letters across town never puts them through one mail slot together. Over H.T.T.P. one point one, last-byte sync opened twenty sockets, sent everything except each final byte, then released those final bytes together. James Kettle's H.T.T.P. two single-packet technique goes further: multiplex twenty to thirty streams on one T.L.S. connection, pre-send headers and bodies minus the final frame, then pack all twenty final bytes into one T.C.P. packet. Like twenty sprinters waiting for one starter pistol, the server unpacks them inside one millisecond."
+  },
+  {
+    "id": "007",
+    "text": "Let's solve PortSwigger's Limit overrun race conditions lab. Sign in as wiener with password peter, holding fifty dollars of credit against the thirteen hundred thirty-seven dollar leather jacket. Add the jacket to your cart, test promo twenty once to record post slash cart slash coupon in proxy history, then remove it. Send post slash cart slash coupon to Burp Repeater, duplicate it twenty times in a tab group, and run send group in parallel. Over a dozen tabs return two hundred O.K., compounding twenty percent off below fifty dollars, and checkout solves the lab."
+  },
+  {
+    "id": "008",
+    "text": "Quick check. A remote endpoint has a two-millisecond race window over H.T.T.P. two. A standard async request loop fails every time, while single-packet synchronization hits immediately. Why?"
+  },
+  {
+    "id": "009",
+    "text": "Take six seconds. Option two is right. Pre-loading the streams and packing every final frame into one T.C.P. packet removes hop-by-hop network jitter."
+  },
+  {
+    "id": "010",
+    "text": "Limit overruns send identical requests, yet race conditions go deeper when targeting substates. A substate is a brief, hidden intermediate state a record enters mid-request before the handler finishes, invisible to sequential traffic. In PortSwigger's Single-endpoint race conditions lab, two different values hit post slash my-account slash change-email in parallel: your exploit-server address and carlos at ginandjuice dot shop. Internally, the handler writes the pending email to shared storage before calling its mailer. When request B overwrites that substate mid-flight, request A mails a confirmation link for Carlos's admin-invited address straight to your inbox."
+  },
+  {
+    "id": "011",
+    "text": "Multi-endpoint race conditions collide two different U.R.L.s touching one record. Picture a cashier counting ten dollars for a gift card while a friend drops a luxury jacket into your bag right before the receipt prints. In PortSwigger's Multi-endpoint race conditions lab, post slash cart slash checkout checks that credit covers a cheap cart, pauses during payment processing, then ships whatever sits in the cart table. Firing post slash cart in parallel slips the thirteen hundred thirty-seven dollar jacket into that validated substate. Because endpoints execute at different speeds, prepending a get slash warm-up request wakes the worker thread so both requests hit the window together."
+  },
+  {
+    "id": "012",
+    "text": "PortSwigger's final two labs show two subtler timing traps. In Partial construction race conditions, registration inserts the user row first and populates the confirmation token in a second query, opening a tiny substate where token is temporarily uninitialized and matches an empty array parameter on slash confirm. And in Exploiting time-sensitive vulnerabilities, sending parallel password resets for wiener and carlos across two separate sessions lands both requests on the exact same clock tick, generating identical timestamp based reset tokens."
+  },
+  {
+    "id": "013",
+    "text": "PortSwigger maps race detection into three phases: predict, probe, and prove. First, predict collision points where security-critical routes share state: redemptions, transfers, rate limits, email edits, and checkouts. Second, probe with twenty to thirty parallel requests in Burp Repeater. Watch for session-layer locking: frameworks like P.H.P. serialize concurrent requests sharing one session cookie, so test with separate session cookies too. Third, prove by diffing parallel runs against a sequential baseline for extra two hundred responses, stepped timings, or duplicate emails and ledger rows."
+  },
+  {
+    "id": "014",
+    "text": "Before filing a report, run four verification checks. One, capture a sequential baseline first to confirm the rule holds under single-threaded traffic. Two, test both shared-session and separate-session groups so framework session locks do not mask a database race. Three, confirm authoritative server state changes, like stacked credits or misrouted tokens, rather than trusting status codes alone. Four, cap batches at ten to thirty requests on owned test accounts to protect live availability."
+  },
+  {
+    "id": "015",
+    "text": "Fix race conditions by closing the check-to-write gap inside the data store, never with sleep timers or local memory flags that fail across multiple workers. First, use atomic database statements, one indivisible operation like update wallets set balance equals balance minus amount where balance is at least amount, checking affected rows. Second, when workflows span multiple queries, lock parent rows with select for update or serializable isolation, backed by database unique constraints on user id plus coupon id. Third, insert records fully initialized in one query with cryptographic random tokens to eliminate partial substates and clock collisions, and enforce client idempotency keys so retried or parallel mutations execute once."
+  },
+  {
+    "id": "016",
+    "text": "Final check. A developer wraps select count from redemptions followed by insert into redemptions inside a default read committed transaction, with no unique index and no for update lock. Does that stop a single-packet race?"
+  },
+  {
+    "id": "017",
+    "text": "Take six seconds. Option two wins. Under read committed, parallel transactions read zero simultaneously before either commits. Add a unique constraint or row lock."
+  },
+  {
+    "id": "018",
+    "text": "Picture The Dual-Lane State Box whenever code checks a rule before writing state. H.T.T.P. two single-packet sync removes network jitter, exposing sub-millisecond limit overruns and hidden substates across single and multi-endpoint flows. Close the gap at the root with atomic queries, row locks, unique constraints, single-step record creation, and idempotency keys."
+  }
+]

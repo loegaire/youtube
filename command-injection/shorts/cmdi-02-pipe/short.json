@@ -1,0 +1,15 @@
+{
+  "name": "cmdi-02-pipe",
+  "master": "/home/thinh/proj/youtube/command-injection",
+  "scene": "01-part1",
+  "shots": [
+    "0"
+  ],
+  "scene_start": 0.0,
+  "scene_dur": 152.9,
+  "span_start": 0.0,
+  "span_dur": 24.867,
+  "trim_offset": 0.0,
+  "scale": 1.0,
+  "port": 9081
+}

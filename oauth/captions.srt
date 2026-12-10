@@ -1,546 +1,357 @@
 1
-00:00:00,000 --> 00:00:06,437
+00:00:00,000 --> 00:00:05,627
 Watch what happens after clicking Log in with social media on this blog.
 
 2
-00:00:06,437 --> 00:00:14,360
+00:00:05,627 --> 00:00:12,553
 Sign in legitimately as wiener and pause the browser's POST slash authenticate
 request in a proxy.
 
 3
-00:00:14,360 --> 00:00:19,312
+00:00:12,553 --> 00:00:16,881
 The JSON holds your email, username, and valid OAuth token.
 
 4
-00:00:19,312 --> 00:00:25,749
+00:00:16,881 --> 00:00:23,807
 Leave that token untouched, change only email to carlos at carlos-montoya dot net,
-
-5
-00:00:25,749 --> 00:00:27,234
 and forward it.
 
-6
-00:00:27,234 --> 00:00:29,215
+5
+00:00:23,807 --> 00:00:25,538
 Carlos's account opens immediately.
 
-7
-00:00:29,215 --> 00:00:34,167
+6
+00:00:25,538 --> 00:00:29,867
 No stolen password, just an app confusing permission with identity.
 
-8
-00:00:34,467 --> 00:00:37,505
+7
+00:00:30,167 --> 00:00:32,754
 Broken social login compromises massive platforms.
 
+8
+00:00:32,754 --> 00:00:47,418
+In March two thousand twenty-three, Salt Labs disclosed an OAuth chain on Booking
+dot com where manipulating the redirect URI path into an internal open redirect
+leaked live authorization codes for full account takeover.
+
 9
-00:00:37,505 --> 00:00:40,038
-In March two thousand twenty-three,
+00:00:47,418 --> 00:01:00,788
+In June two thousand twenty-three, Descope documented nOAuth across Microsoft Azure
+AD multi-tenant apps: attackers edited an unverified contact email in their own
+tenant and hijacked victim accounts matched by email.
 
 10
-00:00:40,038 --> 00:00:54,725
-Salt Labs disclosed an OAuth chain on Booking dot com where manipulating the
-redirect URI path into an internal open redirect leaked live authorization codes for
-full account takeover.
+00:01:00,788 --> 00:01:12,433
+And in October two thousand twenty-three, Salt Labs showed Grammarly, Vidio, and
+Bukalapak accepted valid OAuth tokens minted for unrelated apps, exposing hundreds
+of millions of accounts.
 
 11
-00:00:54,725 --> 00:00:57,257
-In June two thousand twenty-three,
-
-12
-00:00:57,257 --> 00:01:01,816
-Descope documented nOAuth across Microsoft Azure AD multi-tenant apps:
-
-13
-00:01:01,816 --> 00:01:10,426
-attackers edited an unverified contact email in their own tenant and hijacked victim
-accounts matched by email.
-
-14
-00:01:10,426 --> 00:01:15,997
-And in October two thousand twenty-three, Salt Labs showed Grammarly, Vidio,
-
-15
-00:01:15,997 --> 00:01:21,061
-and Bukalapak accepted valid OAuth tokens minted for unrelated apps,
-
-16
-00:01:21,061 --> 00:01:24,100
-exposing hundreds of millions of accounts.
-
-17
-00:01:24,400 --> 00:01:30,253
+00:01:12,733 --> 00:01:19,751
 To see why, start with what OAuth two point zero, RFC sixty-seven forty-nine,
-
-18
-00:01:30,253 --> 00:01:32,504
 actually delegates: authorization, never authentication.
 
-19
-00:01:32,504 --> 00:01:36,106
+12
+00:01:19,751 --> 00:01:22,870
 Think of OAuth as a hotel valet key.
 
-20
-00:01:36,106 --> 00:01:42,410
+13
+00:01:22,870 --> 00:01:39,633
 Instead of handing a calendar site your email password, you walk The OAuth Dance:
+click the client app, bounce to the OAuth provider, approve scoped consent, issue a
+limited access token, and let the client use that token to read only approved data.
 
-21
-00:01:42,410 --> 00:01:47,813
-click the client app, bounce to the OAuth provider, approve scoped consent,
-
-22
-00:01:47,813 --> 00:01:50,064
-issue a limited access token,
-
-23
-00:01:50,064 --> 00:01:55,467
-and let the client use that token to read only approved data.
-
-24
-00:01:55,767 --> 00:02:00,675
+14
+00:01:39,933 --> 00:01:44,227
 Here is the root flaw behind PortSwigger's six OAuth labs.
 
-25
-00:02:00,675 --> 00:02:06,075
+15
+00:01:44,227 --> 00:01:48,951
 Authorization asks what a key unlocks; authentication proves who holds it.
 
-26
-00:02:06,075 --> 00:02:11,474
+16
+00:01:48,951 --> 00:01:53,675
 A raw access token never proves identity to the client app.
 
-27
-00:02:11,474 --> 00:02:18,837
+17
+00:01:53,675 --> 00:02:01,833
 When teams bolt Log in with onto plain OAuth without OpenID Connect's signed ID
-tokens,
+tokens, custom login glue breaks.
 
-28
-00:02:18,837 --> 00:02:20,800
-custom login glue breaks.
-
-29
-00:02:21,100 --> 00:02:24,481
+18
+00:02:02,133 --> 00:02:04,810
 OAuth delivers tokens through two main flows.
 
-30
-00:02:24,481 --> 00:02:30,277
+19
+00:02:04,810 --> 00:02:18,194
 Older single-page apps used the implicit flow, response underscore type equals
-token,
+token, dropping the live access token right into the browser URL fragment after the
+hash symbol, where JavaScript reads it alongside scripts and redirects.
 
-31
-00:02:30,277 --> 00:02:37,523
-dropping the live access token right into the browser URL fragment after the hash
-symbol,
-
-32
-00:02:37,523 --> 00:02:41,387
-where JavaScript reads it alongside scripts and redirects.
-
-33
-00:02:41,387 --> 00:02:47,183
+20
+00:02:18,194 --> 00:02:22,783
 Modern apps use Authorization Code with PKCE, Proof Key for Code Exchange.
 
-34
-00:02:47,183 --> 00:02:51,531
+21
+00:02:22,783 --> 00:02:26,225
 Picture a coat-check ticket paired with a secret PIN.
 
-35
-00:02:51,531 --> 00:02:52,497
-Up front,
+22
+00:02:26,225 --> 00:02:32,344
+Up front, the client creates a random code verifier and sends only its SHA
+two-fifty-six hash.
 
-36
-00:02:52,497 --> 00:02:59,259
-the client creates a random code verifier and sends only its SHA two-fifty-six hash.
+23
+00:02:32,344 --> 00:02:43,433
+The browser carries back just a one-time code, and the server trades that code plus
+the raw verifier over a private back channel, rendering a stolen ticket useless
+alone.
 
-37
-00:02:59,259 --> 00:03:03,123
-The browser carries back just a one-time code,
-
-38
-00:03:03,123 --> 00:03:10,369
-and the server trades that code plus the raw verifier over a private back channel,
-
-39
-00:03:10,369 --> 00:03:13,267
-rendering a stolen ticket useless alone.
-
-40
-00:03:13,567 --> 00:03:19,784
+24
+00:02:43,733 --> 00:02:49,133
 Let's run PortSwigger's Authentication bypass via OAuth implicit flow lab, our cold
 open.
 
-41
-00:03:19,784 --> 00:03:26,957
+25
+00:02:49,133 --> 00:02:55,362
 Step one: open My account, start social login, and sign in with wiener and peter.
 
-42
-00:03:26,957 --> 00:03:30,305
+26
+00:02:55,362 --> 00:02:58,270
 Step two: inspect Burp Proxy HTTP history.
 
-43
-00:03:30,305 --> 00:03:34,609
+27
+00:02:58,270 --> 00:03:02,008
 GET slash auth requests response underscore type equals token.
 
-44
-00:03:34,609 --> 00:03:39,391
-Callback JavaScript reads the access token from the URL fragment,
+28
+00:03:02,008 --> 00:03:15,713
+Callback JavaScript reads the access token from the URL fragment, calls slash me on
+the OAuth provider, and sends POST slash authenticate to the blog backend with JSON
+holding email, username, and token.
 
-45
-00:03:39,391 --> 00:03:42,738
-calls slash me on the OAuth provider,
-
-46
-00:03:42,738 --> 00:03:49,434
-and sends POST slash authenticate to the blog backend with JSON holding email,
-username,
-
-47
-00:03:49,434 --> 00:03:50,390
-and token.
-
-48
-00:03:50,390 --> 00:03:56,607
+29
+00:03:15,713 --> 00:03:25,266
 Step three: send POST slash authenticate to Burp Repeater, keep wiener's valid
-token,
+token, change email to carlos at carlos-montoya dot net, and send.
 
-49
-00:03:56,607 --> 00:04:01,389
-change email to carlos at carlos-montoya dot net, and send.
+30
+00:03:25,266 --> 00:03:35,233
+Because the backend checks only that the token is valid, never its owner, three zero
+two issues Carlos's session cookie and solves the lab.
 
-50
-00:04:01,389 --> 00:04:07,606
-Because the backend checks only that the token is valid, never its owner,
-
-51
-00:04:07,606 --> 00:04:12,867
-three zero two issues Carlos's session cookie and solves the lab.
-
-52
-00:04:13,167 --> 00:04:13,999
+31
+00:03:35,533 --> 00:03:36,283
 Quick check.
 
-53
-00:04:13,999 --> 00:04:19,408
+32
+00:03:36,283 --> 00:03:41,158
 A backend takes only the browser's access token, queries the provider's userinfo
 A.P.I.
 
-54
-00:04:19,408 --> 00:04:19,824
-directly,
+33
+00:03:41,158 --> 00:03:47,533
+directly, and logs in the returned email without checking which client ID the token
+was minted for.
 
-55
-00:04:19,824 --> 00:04:26,482
-and logs in the returned email without checking which client ID the token was minted
-for.
-
-56
-00:04:26,482 --> 00:04:29,395
+34
+00:03:47,533 --> 00:03:50,158
 How can an attacker still hijack accounts?
 
-57
-00:04:29,395 --> 00:04:30,643
+35
+00:03:50,158 --> 00:03:51,283
 Take six seconds.
 
-58
-00:04:30,643 --> 00:04:33,140
-Option two wins, the Grammarly flaw:
+36
+00:03:51,283 --> 00:03:58,033
+Option two wins, the Grammarly flaw: collect a real victim token on an attacker app
+and replay it.
 
-59
-00:04:33,140 --> 00:04:38,133
-collect a real victim token on an attacker app and replay it.
+37
+00:03:58,333 --> 00:04:05,525
+Now look at nodes two and five on The OAuth Dance: redirect URI validation and token
+delivery.
 
-60
-00:04:38,433 --> 00:04:43,743
-Now look at nodes two and five on The OAuth Dance:
+38
+00:04:05,525 --> 00:04:16,102
+In PortSwigger's OAuth account hijacking via redirect URI lab, the provider accepts
+any external redirect URI, sending a victim's code straight to an exploit server.
 
-61
-00:04:43,743 --> 00:04:46,639
-redirect URI validation and token delivery.
+39
+00:04:16,102 --> 00:04:24,140
+Even when filtered, loose prefix checks fall to client dot app dot attacker dot test
+or dot-dot-slash path traversal.
 
-62
-00:04:46,639 --> 00:04:50,984
-In PortSwigger's OAuth account hijacking via redirect URI lab,
-
-63
-00:04:50,984 --> 00:04:54,363
-the provider accepts any external redirect URI,
-
-64
-00:04:54,363 --> 00:04:58,707
-sending a victim's code straight to an exploit server.
-
-65
-00:04:58,707 --> 00:05:00,155
-Even when filtered,
-
-66
-00:05:00,155 --> 00:05:07,878
-loose prefix checks fall to client dot app dot attacker dot test or dot-dot-slash
-path traversal.
-
-67
-00:05:07,878 --> 00:05:15,119
+40
+00:04:24,140 --> 00:04:36,409
 And if a valid callback page loads external assets or links before clearing its URL,
-
-68
-00:05:15,119 --> 00:05:21,877
 browsers leak question-mark code in the Referer header and save it in browser
 history.
 
-69
-00:05:21,877 --> 00:05:28,152
+41
+00:04:36,409 --> 00:04:54,600
 Implicit hash tokens hit two subtler traps in PortSwigger's open-redirect and
-proxy-page labs:
+proxy-page labs: browsers preserve hash fragments across three zero two open
+redirects where attacker scripts read location dot hash, while sibling pages with
+wildcard postMessage broadcast location dot href to an iframe.
 
-70
-00:05:28,152 --> 00:05:36,358
-browsers preserve hash fragments across three zero two open redirects where attacker
-scripts read location dot hash,
-
-71
-00:05:36,358 --> 00:05:42,633
-while sibling pages with wildcard postMessage broadcast location dot href to an
-iframe.
-
-72
-00:05:42,933 --> 00:05:47,066
+42
+00:04:54,900 --> 00:04:58,243
 Three account-takeover patterns appear constantly in real assessments.
 
-73
-00:05:47,066 --> 00:05:50,165
-First, subdomain takeover of redirect URI:
-
-74
-00:05:50,165 --> 00:06:00,495
-when an allowlist trusts wildcard subdomains or a retired promo subdomain whose DNS
-CNAME points to an unclaimed cloud service,
-
-75
-00:06:00,495 --> 00:06:07,727
-claiming that abandoned cloud resource turns a trusted callback into an
+43
+00:04:58,243 --> 00:05:14,960
+First, subdomain takeover of redirect URI: when an allowlist trusts wildcard
+subdomains or a retired promo subdomain whose DNS CNAME points to an unclaimed cloud
+service, claiming that abandoned cloud resource turns a trusted callback into an
 attacker-controlled code catcher.
 
-76
-00:06:07,727 --> 00:06:11,859
-Second, trusting the email claim without verifying ownership:
+44
+00:05:14,960 --> 00:05:32,512
+Second, trusting the email claim without verifying ownership: if a provider lets
+users set an unverified email, and the client auto-merges logins into matching local
+password accounts instead of keying on immutable issuer and subject IDs, one login
+hijacks the victim's account.
 
-77
-00:06:11,859 --> 00:06:16,508
-if a provider lets users set an unverified email,
-
-78
-00:06:16,508 --> 00:06:26,322
-and the client auto-merges logins into matching local password accounts instead of
-keying on immutable issuer and subject IDs,
-
-79
-00:06:26,322 --> 00:06:29,421
-one login hijacks the victim's account.
-
-80
-00:06:29,421 --> 00:06:32,004
+45
+00:05:32,512 --> 00:05:34,601
 Third, missing state enables CSRF.
 
-81
-00:06:32,004 --> 00:06:35,619
-In PortSwigger's Forced OAuth profile linking lab,
+46
+00:05:34,601 --> 00:05:45,467
+In PortSwigger's Forced OAuth profile linking lab, dropping your own slash
+oauth-linking code into an admin's hidden iframe binds your social login to their
+administrator account.
 
-82
-00:06:35,619 --> 00:06:45,433
-dropping your own slash oauth-linking code into an admin's hidden iframe binds your
-social login to their administrator account.
-
-83
-00:06:45,733 --> 00:06:50,738
+47
+00:05:45,767 --> 00:05:49,787
 Remember the OAuth provider is an attack surface too.
 
-84
-00:06:50,738 --> 00:06:59,080
+48
+00:05:49,787 --> 00:05:56,489
 OpenID Connect supports dynamic client registration under RFC seventy-five
 ninety-one so apps register via JSON.
 
-85
-00:06:59,080 --> 00:07:04,641
-In PortSwigger's sixth lab, SSRF via OpenID dynamic client registration,
-
-86
-00:07:04,641 --> 00:07:11,870
-dot well-known slash openid-configuration exposes a slash reg endpoint taking logo
+49
+00:05:56,489 --> 00:06:06,764
+In PortSwigger's sixth lab, SSRF via OpenID dynamic client registration, dot
+well-known slash openid-configuration exposes a slash reg endpoint taking logo
 underscore uri.
 
-87
-00:07:11,870 --> 00:07:31,333
+50
+00:06:06,764 --> 00:06:22,400
 Setting logo underscore uri to one six nine dot two five four dot one six nine dot
 two five four tricks the provider into fetching its own cloud IAM credentials when
 serving the client logo.
 
-88
-00:07:31,633 --> 00:07:37,343
+51
+00:06:22,700 --> 00:06:27,483
 Audit OAuth integrations across four passes along The OAuth Dance.
 
-89
-00:07:37,343 --> 00:07:37,914
-First,
+52
+00:06:27,483 --> 00:06:39,440
+First, inspect slash auth and dot well-known slash openid-configuration for implicit
+response types, missing state or PKCE code underscore challenge, and open slash reg
+endpoints.
 
-90
-00:07:37,914 --> 00:07:44,765
-inspect slash auth and dot well-known slash openid-configuration for implicit
-response types,
+53
+00:06:39,440 --> 00:06:49,006
+Second, test redirect URI parsing with external hosts, subdomain suffixes, and
+dot-dot-slash traversal toward client open redirects or postMessage scripts.
 
-91
-00:07:44,765 --> 00:07:51,616
-missing state or PKCE code underscore challenge, and open slash reg endpoints.
+54
+00:06:49,006 --> 00:07:00,007
+Third, test the callback: strip state, watch outbound Referer headers, edit backend
+identity fields, and replay a valid token from a second app.
 
-92
-00:07:51,616 --> 00:07:57,325
-Second, test redirect URI parsing with external hosts, subdomain suffixes,
-
-93
-00:07:57,325 --> 00:08:03,034
-and dot-dot-slash traversal toward client open redirects or postMessage scripts.
-
-94
-00:08:03,034 --> 00:08:08,744
-Third, test the callback: strip state, watch outbound Referer headers,
-
-95
-00:08:08,744 --> 00:08:16,166
-edit backend identity fields, and replay a valid token from a second app.
-
-96
-00:08:16,166 --> 00:08:20,733
+55
+00:07:00,007 --> 00:07:03,833
 Fourth, test unverified email collisions and profile linking.
 
-97
-00:08:21,033 --> 00:08:25,473
+56
+00:07:04,133 --> 00:07:08,011
 Before submitting a report, run four verification checks.
 
-98
-00:08:25,473 --> 00:08:26,028
-One,
-
-99
-00:08:26,028 --> 00:08:33,797
-record a baseline login across two owned test accounts so session swaps are
+57
+00:07:08,011 --> 00:07:15,281
+One, record a baseline login across two owned test accounts so session swaps are
 unmistakable.
 
-100
-00:08:33,797 --> 00:08:36,572
-Two, point redirect URI, open-redirect,
+58
+00:07:15,281 --> 00:07:24,005
+Two, point redirect URI, open-redirect, and dangling-DNS probes strictly at
+controlled listeners so live tokens never leak externally.
 
-101
-00:08:36,572 --> 00:08:43,786
-and dangling-DNS probes strictly at controlled listeners so live tokens never leak
-externally.
+59
+00:07:24,005 --> 00:07:32,730
+Three, verify server-side audience, issuer, and email-verified checks rather than
+stopping at a two hundred response from userinfo.
 
-102
-00:08:43,786 --> 00:08:46,561
-Three, verify server-side audience, issuer,
-
-103
-00:08:46,561 --> 00:08:53,776
-and email-verified checks rather than stopping at a two hundred response from
-userinfo.
-
-104
-00:08:53,776 --> 00:08:54,331
-Four,
-
-105
-00:08:54,331 --> 00:09:02,100
-confirm state-missing CSRF or account-merge bugs across isolated test profiles
+60
+00:07:32,730 --> 00:07:40,000
+Four, confirm state-missing CSRF or account-merge bugs across isolated test profiles
 without touching real users.
 
-106
-00:09:02,400 --> 00:09:07,793
+61
+00:07:40,300 --> 00:07:44,835
 Fixing OAuth means locking every handoff in The OAuth Dance.
 
-107
-00:09:07,793 --> 00:09:22,894
+62
+00:07:44,835 --> 00:07:59,799
 Retire the implicit flow and enforce Authorization Code with SHA two-fifty-six PKCE
 plus a cryptographic state token bound to the user's session on both login and
-profile linking,
+profile linking, alongside Referrer-Policy no-referrer on callbacks.
 
-108
-00:09:22,894 --> 00:09:25,590
-alongside Referrer-Policy no-referrer on callbacks.
+63
+00:07:59,799 --> 00:08:12,496
+Match redirect URIs byte for byte against a static allowlist with zero wildcards, no
+path-prefix rules, and clean DNS hygiene, while blocking internal IPs on provider
+URL fetches.
 
-109
-00:09:25,590 --> 00:09:32,601
-Match redirect URIs byte for byte against a static allowlist with zero wildcards,
+64
+00:08:12,496 --> 00:08:28,367
+Finally, never treat OAuth alone as authentication: verify OpenID Connect signed ID
+tokens for exact issuer and audience claims, key accounts on immutable
+issuer-plus-subject pairs instead of email, and require password re-authentication
+before linking accounts.
 
-110
-00:09:32,601 --> 00:09:36,376
-no path-prefix rules, and clean DNS hygiene,
-
-111
-00:09:36,376 --> 00:09:40,691
-while blocking internal IPs on provider URL fetches.
-
-112
-00:09:40,691 --> 00:09:44,466
-Finally, never treat OAuth alone as authentication:
-
-113
-00:09:44,466 --> 00:09:50,938
-verify OpenID Connect signed ID tokens for exact issuer and audience claims,
-
-114
-00:09:50,938 --> 00:09:55,792
-key accounts on immutable issuer-plus-subject pairs instead of email,
-
-115
-00:09:55,792 --> 00:09:59,567
-and require password re-authentication before linking accounts.
-
-116
-00:09:59,867 --> 00:10:00,964
+65
+00:08:28,667 --> 00:08:29,608
 Final check.
 
-117
-00:10:00,964 --> 00:10:07,548
+66
+00:08:29,608 --> 00:08:45,604
 A team enforces Code with PKCE, exact redirect URI matching, session-bound state,
+and strict issuer and audience checks, then looks up local users by idToken dot
+email from a multi-tenant provider with unverified emails.
 
-118
-00:10:07,548 --> 00:10:10,839
-and strict issuer and audience checks,
-
-119
-00:10:10,839 --> 00:10:19,617
-then looks up local users by idToken dot email from a multi-tenant provider with
-unverified emails.
-
-120
-00:10:19,617 --> 00:10:21,263
+67
+00:08:45,604 --> 00:08:47,016
 Is login safe?
 
-121
-00:10:21,263 --> 00:10:22,909
+68
+00:08:47,016 --> 00:08:48,427
 Take six seconds.
 
-122
-00:10:22,909 --> 00:10:30,042
+69
+00:08:48,427 --> 00:08:54,544
 Option two wins: signatures prove the provider issued the claim, not inbox
 ownership.
 
-123
-00:10:30,042 --> 00:10:33,333
+70
+00:08:54,544 --> 00:08:57,367
 Key users on issuer plus subject.
 
-124
-00:10:33,633 --> 00:10:39,797
+71
+00:08:57,667 --> 00:09:04,106
 Hold The OAuth Dance in mind and every OAuth flaw lands on one broken handoff.
 
-125
-00:10:39,797 --> 00:10:44,728
+72
+00:09:04,106 --> 00:09:09,258
 Remember OAuth is a valet key for permission, not an identity card.
 
-126
-00:10:44,728 --> 00:10:48,016
-Enforce Authorization Code with PKCE and session-bound state,
-
-127
-00:10:48,016 --> 00:10:51,714
-match redirect URIs byte for byte with clean DNS,
-
-128
-00:10:51,714 --> 00:10:57,467
-and verify issuer and audience on OpenID Connect tokens keyed to immutable subject
-IDs.
+73
+00:09:09,258 --> 00:09:22,567
+Enforce Authorization Code with PKCE and session-bound state, match redirect URIs
+byte for byte with clean DNS, and verify issuer and audience on OpenID Connect
+tokens keyed to immutable subject IDs.

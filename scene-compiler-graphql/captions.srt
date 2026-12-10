@@ -1,0 +1,422 @@
+1
+00:00:00,000 --> 00:00:04,802
+One HTTP request opens this login form one hundred times.
+
+2
+00:00:04,802 --> 00:00:16,328
+The body is a single GraphQL mutation with aliases, bruteforce zero through
+ninety-nine, each trying a different password for carlos from PortSwigger's
+authentication wordlist.
+
+3
+00:00:16,328 --> 00:00:21,130
+The response lists every attempt, and one returns success true.
+
+4
+00:00:21,130 --> 00:00:26,413
+No rate limiter fired, because the limiter counted requests, not operations.
+
+5
+00:00:26,413 --> 00:00:30,735
+That is PortSwigger's Bypassing GraphQL brute force protections lab.
+
+6
+00:00:31,033 --> 00:00:33,633
+Three disclosures trace the same arc.
+
+7
+00:00:33,633 --> 00:00:48,367
+In November two thousand seventeen, HackerOne published report twenty-nine one five
+three one, where introspection on hackerone dot com slash graphql exposed fields
+like first underscore response underscore time that ordinary queries never returned.
+
+8
+00:00:48,367 --> 00:01:03,100
+In November two thousand eighteen, report four three five zero six six hit
+HackerOne's own endpoint: a GraphQL parameter reached a PostgreSQL SET SESSION
+statement, and a pg sleep payload proved injection in production.
+
+9
+00:01:03,100 --> 00:01:09,600
+HackerOne rated it critical, fixed it the same day, then confirmed it was not
+exploited.
+
+10
+00:01:09,600 --> 00:01:21,733
+In July two thousand twenty-four, CVE two thousand twenty-four, four zero zero nine
+four showed graphql-java before twenty-one point five could be knocked over by deep
+introspection queries.
+
+11
+00:01:22,033 --> 00:01:27,185
+GraphQL replaces dozens of REST routes with one endpoint and one typed schema.
+
+12
+00:01:27,185 --> 00:01:35,508
+Each request carries a query string, optional variables, and an operation name, and
+queries and mutations go to the same URL.
+
+13
+00:01:35,508 --> 00:01:41,452
+The server parses it, validates it against the schema, then calls resolvers that
+fetch data.
+
+14
+00:01:41,452 --> 00:01:48,189
+Picture a restaurant with no fixed menu: you write your own order and the kitchen
+assembles it.
+
+15
+00:01:48,189 --> 00:01:51,756
+That flexibility is the feature and the attack surface.
+
+16
+00:01:52,050 --> 00:01:54,204
+Three properties change the game.
+
+17
+00:01:54,204 --> 00:02:03,683
+The API is usually one URL, the schema describes every field and argument, and a
+single HTTP request can carry many operations.
+
+18
+00:02:03,683 --> 00:02:06,268
+Each property maps to a lab.
+
+19
+00:02:06,567 --> 00:02:09,031
+Finding the endpoint is step one.
+
+20
+00:02:09,031 --> 00:02:20,534
+Send a universal query, query open brace underscore underscore typename close brace,
+to common paths: slash graphql, slash api, slash graphql slash v one, slash api
+slash graphql.
+
+21
+00:02:20,534 --> 00:02:26,696
+The universal query asks only for the type name, so it needs no schema knowledge.
+
+22
+00:02:26,696 --> 00:02:30,393
+A JSON reply with data and typename means GraphQL.
+
+23
+00:02:30,393 --> 00:02:37,376
+Then try POST with application slash json, GET with the query in the URL, and form
+encoding.
+
+24
+00:02:37,376 --> 00:02:43,128
+A four hundred saying Query not present is a hint, not a dead end.
+
+25
+00:02:43,433 --> 00:02:46,887
+Lab three is Finding a hidden GraphQL endpoint.
+
+26
+00:02:46,887 --> 00:02:58,974
+GET slash api answers Query not present, so append question mark query equals query
+open brace underscore underscore typename close brace and the reply confirms a
+GraphQL endpoint.
+
+27
+00:02:58,974 --> 00:03:04,155
+Introspection is blocked by a regex matching underscore underscore schema open
+brace.
+
+28
+00:03:04,155 --> 00:03:12,357
+Insert a newline after the schema keyword, before the opening brace, and the regex
+misses while GraphQL ignores it.
+
+29
+00:03:12,357 --> 00:03:21,854
+With the schema recovered, send the deleteOrganizationUser mutation with id three,
+the numeric user id straight from that dump, to remove carlos.
+
+30
+00:03:22,150 --> 00:03:25,004
+Lab one is Accessing private GraphQL posts.
+
+31
+00:03:25,004 --> 00:03:30,304
+The blog query returns posts with sequential ids, and id three is missing.
+
+32
+00:03:30,304 --> 00:03:39,273
+Send the request to Repeater, run introspection, and the BlogPost type has a field
+called postPassword that the front end never requests.
+
+33
+00:03:39,273 --> 00:03:46,204
+Query post id three with that field added, and the response hands you the hidden
+post's password.
+
+34
+00:03:46,204 --> 00:03:49,873
+The schema advertised a field the interface never used.
+
+35
+00:03:50,167 --> 00:03:51,029
+Quick check.
+
+36
+00:03:51,029 --> 00:03:56,204
+Introspection is disabled, but the server still returns Did you mean suggestions.
+
+37
+00:03:56,204 --> 00:03:58,360
+What can an attacker recover?
+
+38
+00:03:58,360 --> 00:04:00,948
+One, nothing, because suggestions are cosmetic.
+
+39
+00:04:00,948 --> 00:04:05,692
+Two, field and type names, which rebuild most of the schema.
+
+40
+00:04:05,692 --> 00:04:07,417
+Three, the database password.
+
+41
+00:04:07,417 --> 00:04:08,279
+Six seconds.
+
+42
+00:04:14,279 --> 00:04:20,001
+Option two, and Clairvoyance automates it.
+
+43
+00:04:20,300 --> 00:04:22,536
+Introspection is GraphQL describing itself.
+
+44
+00:04:22,536 --> 00:04:32,824
+The probe query open brace underscore underscore schema open brace queryType open
+brace name close brace close brace close brace lists root queries.
+
+45
+00:04:32,824 --> 00:04:36,850
+The full IntrospectionQuery walks types, fields, arguments, and deprecations.
+
+46
+00:04:36,850 --> 00:04:44,006
+Descriptions and deprecation reasons come back too, and often explain business rules
+better than field names.
+
+47
+00:04:44,006 --> 00:04:51,610
+Burp inserts the query from the right-click menu, and the site map saves every query
+it finds.
+
+48
+00:04:51,610 --> 00:04:58,319
+On a public API that map is documentation; on an internal one it is reconnaissance.
+
+49
+00:04:58,617 --> 00:05:02,186
+Lab two is Accidental exposure of private GraphQL fields.
+
+50
+00:05:02,186 --> 00:05:05,755
+Login is a GraphQL mutation carrying username and password.
+
+51
+00:05:05,755 --> 00:05:10,514
+Run introspection, save the queries to Burp's site map, and read them.
+
+52
+00:05:10,514 --> 00:05:16,066
+A getUser query returns a user's username and password and takes a direct id.
+
+53
+00:05:16,066 --> 00:05:24,791
+Send it with id zero, then id one, a small integer the resolver never guarded, the
+same weakness as the private-post lab.
+
+54
+00:05:24,791 --> 00:05:27,171
+The response is the administrator's credentials.
+
+55
+00:05:27,171 --> 00:05:29,154
+Log in and delete carlos.
+
+56
+00:05:29,154 --> 00:05:31,533
+The resolver had no field-level authorization.
+
+57
+00:05:31,833 --> 00:05:36,760
+Suggestions appear when a query names a field that does not exist.
+
+58
+00:05:36,760 --> 00:05:42,508
+Apollo answers with Did you mean, and the correction leaks a real field name.
+
+59
+00:05:42,508 --> 00:05:46,614
+That is how you walk a schema with introspection off.
+
+60
+00:05:46,614 --> 00:05:52,773
+PortSwigger's fix is to disable suggestions, and in Apollo Server four and later set
+hideSchemaDetailsFromClientErrors.
+
+61
+00:05:53,067 --> 00:05:56,310
+Lab four is Bypassing GraphQL brute force protections.
+
+62
+00:05:56,310 --> 00:05:59,148
+The login mutation returns token and success.
+
+63
+00:05:59,148 --> 00:06:03,607
+After a few wrong passwords the API rate limits your origin.
+
+64
+00:06:03,607 --> 00:06:12,120
+Instead, send one mutation holding one hundred aliases, each calling login for
+carlos with a different password from the authentication wordlist.
+
+65
+00:06:12,120 --> 00:06:18,201
+Delete the variables block and the operation name first, or the batch will not
+parse.
+
+66
+00:06:18,201 --> 00:06:20,228
+The limiter sees one request.
+
+67
+00:06:20,228 --> 00:06:26,309
+The response holds one hundred results; search for true and that alias carries the
+token.
+
+68
+00:06:26,617 --> 00:06:29,142
+Aliases are not the only route.
+
+69
+00:06:29,142 --> 00:06:33,772
+Some servers accept a JSON array of operations in one POST.
+
+70
+00:06:33,772 --> 00:06:43,452
+Imperva and Checkmarx both document this as a rate-limit bypass, and Imperva notes
+the same trick slips past WAFs that count HTTP requests.
+
+71
+00:06:43,452 --> 00:06:50,186
+Against a one-time password it turns a six digit code into one request carrying
+every guess.
+
+72
+00:06:50,483 --> 00:06:51,367
+Second check.
+
+73
+00:06:51,367 --> 00:06:58,435
+An endpoint accepts only POST with application slash json, validates the header, and
+rejects form bodies.
+
+74
+00:06:58,435 --> 00:07:00,202
+Which statement is true?
+
+75
+00:07:00,202 --> 00:07:04,620
+One, a cross-site HTML form can still forge the mutation.
+
+76
+00:07:04,620 --> 00:07:13,013
+Two, a browser cannot send that content type cross-origin without a CORS preflight,
+so the CSRF path is closed.
+
+77
+00:07:13,013 --> 00:07:15,664
+Three, renaming the mutation closes it.
+
+78
+00:07:15,664 --> 00:07:16,548
+Six seconds.
+
+79
+00:07:22,548 --> 00:07:31,286
+Option two.
+
+80
+00:07:31,583 --> 00:07:35,042
+Lab five is Performing CSRF exploits over GraphQL.
+
+81
+00:07:35,042 --> 00:07:48,445
+The email change is a mutation, and the endpoint also accepts content type x dash w
+w w dash form dash urlencoded, which a browser can send cross-site without a
+preflight.
+
+82
+00:07:48,445 --> 00:07:59,687
+Build an HTML form posting to slash graphql with query, operationName changeEmail,
+and variables holding the new email, then auto submit it from the exploit server.
+
+83
+00:07:59,687 --> 00:08:07,469
+The victim's cookie rides along, their email changes, and the response echoes the
+new address inside their session.
+
+84
+00:08:07,767 --> 00:08:10,711
+Arguments are where GraphQL meets the database.
+
+85
+00:08:10,711 --> 00:08:19,124
+PortSwigger's unsanitized arguments section starts testing at query arguments,
+because any argument that reaches a backend query can change it.
+
+86
+00:08:19,124 --> 00:08:38,052
+HackerOne's report four three five zero six six is the canonical case: the embedded
+underscore submission underscore form underscore uuid parameter was concatenated
+into SET SESSION statements in Ruby, and a payload ending in SELECT pg underscore
+sleep five delayed the reply by five seconds.
+
+87
+00:08:38,350 --> 00:08:48,324
+The real fix is an allowlist for the key and a bound parameter for the value, and
+any resolver that interpolates either one has the same bug.
+
+88
+00:08:48,324 --> 00:08:55,343
+The five PortSwigger labs here cover schema exposure, access control, batching, and
+CSRF, not injection, but the lesson transfers.
+
+89
+00:08:55,650 --> 00:09:09,242
+Verify four things before you report: the endpoint with a universal query, the
+schema through introspection or suggestions, the field list through error text, and
+a hundred aliased attempts against the limiter.
+
+90
+00:09:09,242 --> 00:09:23,259
+Then fix configuration and resolvers together: JSON POST only with a validated
+content type, introspection and suggestions off, depth and alias caps, per-operation
+rate limits, and authorization plus parameterized queries in every resolver.
+
+91
+00:09:23,567 --> 00:09:27,617
+GraphQL hands the client a menu and one door.
+
+92
+00:09:27,617 --> 00:09:37,069
+Introspection maps the menu, aliases multiply the order, form encoding opens the
+door to CSRF, and resolver arguments reach the database.
+
+93
+00:09:37,069 --> 00:09:45,621
+Hide the schema, accept one content type, cap operations, and authorize every field,
+and these five labs stop working.

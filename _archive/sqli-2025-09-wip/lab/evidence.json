@@ -1,0 +1,266 @@
+[
+  {
+    "round": 0,
+    "attempt": "normal",
+    "username": "admin",
+    "password": "wrong_password",
+    "filter": [],
+    "verdict": "PASSED",
+    "blocked_words": [],
+    "final_query": "SELECT * FROM users WHERE username='admin' AND password='wrong_password'",
+    "status": "ok",
+    "driver_note": "",
+    "rows": [],
+    "login_success": false
+  },
+  {
+    "round": 0,
+    "attempt": "solution",
+    "username": "' or 1=1 --",
+    "password": "",
+    "filter": [],
+    "verdict": "PASSED",
+    "blocked_words": [],
+    "final_query": "SELECT * FROM users WHERE username='' or 1=1 --' AND password=''",
+    "status": "ok",
+    "driver_note": "",
+    "rows": [
+      [
+        "admin",
+        "admin_pass_placeholder"
+      ]
+    ],
+    "login_success": true
+  },
+  {
+    "round": 1,
+    "attempt": "normal",
+    "username": "admin",
+    "password": "wrong_password",
+    "filter": [
+      "or"
+    ],
+    "verdict": "BLOCKED",
+    "blocked_words": [
+      "or"
+    ]
+  },
+  {
+    "round": 1,
+    "attempt": "solution",
+    "username": "admin' --",
+    "password": "123",
+    "filter": [
+      "or"
+    ],
+    "verdict": "PASSED",
+    "blocked_words": [],
+    "final_query": "SELECT * FROM users WHERE username='admin' --' AND password='123'",
+    "status": "ok",
+    "driver_note": "",
+    "rows": [
+      [
+        "admin",
+        "admin_pass_placeholder"
+      ]
+    ],
+    "login_success": true
+  },
+  {
+    "round": 2,
+    "attempt": "normal",
+    "username": "admin",
+    "password": "wrong_password",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      "--"
+    ],
+    "verdict": "BLOCKED",
+    "blocked_words": [
+      "or"
+    ]
+  },
+  {
+    "round": 2,
+    "attempt": "solution",
+    "username": "admin' union select * from users where '1",
+    "password": "123",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      "--"
+    ],
+    "verdict": "PASSED",
+    "blocked_words": [],
+    "final_query": "SELECT * FROM users WHERE username='admin' union select * from users where '1' AND password='123'",
+    "status": "ok",
+    "driver_note": "",
+    "rows": [
+      [
+        "admin",
+        "admin_pass_placeholder"
+      ]
+    ],
+    "login_success": true
+  },
+  {
+    "round": 3,
+    "attempt": "normal",
+    "username": "admin",
+    "password": "wrong_password",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      ">",
+      "<",
+      "--"
+    ],
+    "verdict": "BLOCKED",
+    "blocked_words": [
+      "or"
+    ]
+  },
+  {
+    "round": 3,
+    "attempt": "solution",
+    "username": "admin';",
+    "password": "123",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      ">",
+      "<",
+      "--"
+    ],
+    "verdict": "PASSED",
+    "blocked_words": [],
+    "final_query": "SELECT * FROM users WHERE username='admin';' AND password='123'",
+    "status": "ok (first statement only)",
+    "driver_note": "driver ran only the first statement; trailing text ignored after ';' (documented PDO/SQLite behavior)",
+    "rows": [
+      [
+        "admin",
+        "admin_pass_placeholder"
+      ]
+    ],
+    "login_success": true
+  },
+  {
+    "round": 4,
+    "attempt": "normal",
+    "username": "admin",
+    "password": "wrong_password",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      ">",
+      "<",
+      "--",
+      "admin"
+    ],
+    "verdict": "BLOCKED",
+    "blocked_words": [
+      "or",
+      "admin"
+    ]
+  },
+  {
+    "round": 4,
+    "attempt": "solution",
+    "username": "ad'||'min';",
+    "password": "123",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      ">",
+      "<",
+      "--",
+      "admin"
+    ],
+    "verdict": "PASSED",
+    "blocked_words": [],
+    "final_query": "SELECT * FROM users WHERE username='ad'||'min';' AND password='123'",
+    "status": "ok (first statement only)",
+    "driver_note": "driver ran only the first statement; trailing text ignored after ';' (documented PDO/SQLite behavior)",
+    "rows": [
+      [
+        "admin",
+        "admin_pass_placeholder"
+      ]
+    ],
+    "login_success": true
+  },
+  {
+    "round": 5,
+    "attempt": "normal",
+    "username": "admin",
+    "password": "wrong_password",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      ">",
+      "<",
+      "--",
+      "union",
+      "admin"
+    ],
+    "verdict": "BLOCKED",
+    "blocked_words": [
+      "or",
+      "admin"
+    ]
+  },
+  {
+    "round": 5,
+    "attempt": "solution",
+    "username": "ad'||'min';",
+    "password": "123",
+    "filter": [
+      "or",
+      "and",
+      "=",
+      "like",
+      ">",
+      "<",
+      "--",
+      "union",
+      "admin"
+    ],
+    "verdict": "PASSED",
+    "blocked_words": [],
+    "final_query": "SELECT * FROM users WHERE username='ad'||'min';' AND password='123'",
+    "status": "ok (first statement only)",
+    "driver_note": "driver ran only the first statement; trailing text ignored after ';' (documented PDO/SQLite behavior)",
+    "rows": [
+      [
+        "admin",
+        "admin_pass_placeholder"
+      ]
+    ],
+    "login_success": true
+  },
+  {
+    "control": "parameterized-query fix",
+    "username": "admin' --",
+    "password": "123",
+    "final_query": "SELECT * FROM users WHERE username=? AND password=?",
+    "status": "ok",
+    "rows": [],
+    "login_success": false
+  }
+]

@@ -1,0 +1,334 @@
+1
+00:00:00,000 --> 00:00:03,888
+Here is an ordinary customer account page.
+
+2
+00:00:03,888 --> 00:00:07,220
+No admin links, no secret URLs.
+
+3
+00:00:07,220 --> 00:00:12,774
+Open browser storage, grab the session cookie, and Base64-decode it.
+
+4
+00:00:12,774 --> 00:00:18,327
+Inside sits plain text reading User, username wiener, admin zero.
+
+5
+00:00:18,327 --> 00:00:24,992
+Flip that single zero to a one, re-encode the cookie, and refresh.
+
+6
+00:00:24,992 --> 00:00:28,324
+The full administrator panel opens immediately.
+
+7
+00:00:28,324 --> 00:00:31,656
+No password cracked, no database injected.
+
+8
+00:00:31,656 --> 00:00:34,433
+That bug is insecure deserialization.
+
+9
+00:00:34,733 --> 00:00:45,159
+This flaw goes far beyond privilege flags, straight to unauthenticated remote code
+execution.
+
+10
+00:00:45,159 --> 00:01:12,427
+In January 2015 Chris Frohoff and Gabriel Lawrence showed that standard Java
+libraries like Apache Commons Collections could be chained during deserialization to
+run server commands, sparking takeovers across WebLogic, WebSphere, JBoss, and
+Jenkins.
+
+11
+00:01:12,427 --> 00:01:28,467
+In February 2023, CVE-2023-0669 in Fortra GoAnywhere MFT hit over 130 organizations,
+exposing health data for roughly one million patients.
+
+12
+00:01:28,767 --> 00:01:35,739
+To see why, separate how programs live in memory from how networks move data.
+
+13
+00:01:35,739 --> 00:01:43,708
+In RAM an object is like assembled furniture: fields, types, and class methods wired
+across pointers.
+
+14
+00:01:43,708 --> 00:01:48,688
+You cannot ship live memory pointers inside an HTTP cookie.
+
+15
+00:01:48,688 --> 00:01:54,665
+Serialization unbolts that object into a flat blob of bytes or text.
+
+16
+00:01:54,665 --> 00:02:02,633
+Deserialization reverses the trip, rebuilding a live object wired to its class
+methods and lifecycle hooks.
+
+17
+00:02:02,933 --> 00:02:12,066
+Developers often serialize user state into cookies so the server does not have to
+store sessions itself.
+
+18
+00:02:12,066 --> 00:02:25,497
+PHP's serialize writes readable text, Java's ObjectInputStream and Ruby's Marshal
+write compact binary streams, and Python's pickle writes stack instructions for a
+tiny virtual machine.
+
+19
+00:02:25,497 --> 00:02:35,167
+Insecure deserialization begins the moment a server feeds a user-controlled blob
+back into any of those native deserializers.
+
+20
+00:02:35,467 --> 00:02:49,668
+Let's walk through PortSwigger's Modifying serialized objects lab, the first of ten
+in this track.
+
+21
+00:02:49,668 --> 00:03:02,923
+Sign in as wiener with password peter and send GET /my-account to Burp Repeater.
+
+22
+00:03:02,923 --> 00:03:13,338
+URL-decode and Base64-decode the session cookie to read PHP's text format.
+
+23
+00:03:13,338 --> 00:03:29,433
+Capital O, colon, four, colon, User marks an object of the four-letter User class
+with two fields.
+
+24
+00:03:29,733 --> 00:03:37,838
+What if admin checks a secret token instead of a boolean flag?
+
+25
+00:03:37,838 --> 00:03:45,268
+PortSwigger's Modifying serialized data types lab shows why types matter too.
+
+26
+00:03:45,268 --> 00:03:54,048
+Change username to administrator and update its byte counter from s:6 to s:13.
+
+27
+00:03:54,048 --> 00:03:59,451
+Then replace the string token with integer i:0.
+
+28
+00:03:59,451 --> 00:04:10,933
+Under PHP's loose double-equals check, PHP 7 coerces non-numeric strings to zero so
+zero matches the secret.
+
+29
+00:04:11,233 --> 00:04:17,428
+Even without login bypasses, normal features become dangerous when they trust
+deserialized fields.
+
+30
+00:04:17,428 --> 00:04:28,387
+In PortSwigger's third lab, clicking delete account cleans up the profile picture by
+deleting the path stored in avatar_link inside the serialized cookie.
+
+31
+00:04:28,387 --> 00:04:40,300
+Point that attribute at another file on disk, fix the byte count, trigger delete
+account, and the server's own cleanup code deletes your target file.
+
+32
+00:04:40,600 --> 00:04:41,550
+Quick check.
+
+33
+00:04:41,550 --> 00:04:51,522
+You change wiener to administrator inside this PHP cookie, re-encode it, and send it
+back, yet the server rejects your session.
+
+34
+00:04:51,522 --> 00:04:52,471
+What broke?
+
+35
+00:04:52,471 --> 00:04:53,896
+Take six seconds.
+
+36
+00:04:53,896 --> 00:04:56,270
+The answer is option 2.
+
+37
+00:04:56,270 --> 00:05:00,069
+PHP's serializer reads by byte count, not quotes.
+
+38
+00:05:00,069 --> 00:05:07,667
+Leaving s:6 reads six letters, admini, hits the seventh letter instead of a quote,
+and aborts.
+
+39
+00:05:07,967 --> 00:05:17,244
+So far we only edited fields on User.
+
+40
+00:05:17,244 --> 00:05:38,119
+The deeper trap is arbitrary object injection: native deserializers instantiate
+whichever loaded class name sits inside the blob.
+
+41
+00:05:38,119 --> 00:06:03,633
+Many classes define magic methods, lifecycle hooks the runtime calls automatically,
+like flat-pack boxes with spring-loaded latches that snap open during unpacking.
+
+42
+00:06:03,933 --> 00:06:12,727
+Magic methods rarely call dangerous functions directly, so attackers build gadget
+chains.
+
+43
+00:06:12,727 --> 00:06:22,987
+A gadget is an ordinary method already loaded in the app or its libraries.
+
+44
+00:06:22,987 --> 00:06:36,910
+You cannot ship new code inside a blob, so you line up dominoes already standing on
+the server's shelves.
+
+45
+00:06:36,910 --> 00:06:51,567
+Nested objects pass controlled fields from an entry hook across existing helper
+methods until a command or file sink fires.
+
+46
+00:06:51,867 --> 00:07:03,804
+Even apps that never call unserialize on cookies can still fall to PHAR
+deserialization, PortSwigger's tenth lab.
+
+47
+00:07:03,804 --> 00:07:17,849
+PHP Archive files store serialized metadata in their manifest, and a valid PHAR
+archive can hide inside an uploaded JPEG.
+
+48
+00:07:17,849 --> 00:07:34,000
+In PHP 7, passing a phar:// path to ordinary file checks like file_exists or fopen
+automatically deserializes that metadata and triggers magic methods.
+
+49
+00:07:34,300 --> 00:07:47,625
+To spot serialized data in traffic, look beneath URL and Base64 layers for format
+prefixes.
+
+50
+00:07:47,625 --> 00:08:00,949
+PHP blobs start with a:2: for arrays, Base64 YToy, or O: for objects, Base64 Tz.
+
+51
+00:08:00,949 --> 00:08:16,050
+Java streams start with hex ac ed 00 05, or rO0AB in Base64, and H4sIA when gzipped.
+
+52
+00:08:16,050 --> 00:08:24,933
+Ruby Marshal starts with BAh, and Python pickle with gASV.
+
+53
+00:08:25,233 --> 00:08:28,830
+Before reporting, run four verification checks.
+
+54
+00:08:28,830 --> 00:08:37,822
+One, peel URL, Base64, and gzip layers and check whether a signature guards the
+blob.
+
+55
+00:08:37,822 --> 00:08:48,613
+Two, confirm active deserialization by pairing a broken byte that triggers an error
+against a repaired valid blob.
+
+56
+00:08:48,613 --> 00:08:55,207
+Three, identify exact framework and library versions before testing gadget chains.
+
+57
+00:08:55,207 --> 00:09:03,600
+Four, prove execution safely with a DNS lookup or time delay, never destructive
+actions.
+
+58
+00:09:03,900 --> 00:09:12,963
+The real fix is simple: never deserialize untrusted input with native object
+serializers.
+
+59
+00:09:12,963 --> 00:09:23,421
+Keep session state server-side in Redis or a database behind a random opaque cookie
+ID.
+
+60
+00:09:23,421 --> 00:09:36,667
+When structured data crosses a trust boundary, parse data-only formats like JSON or
+Protocol Buffers with strict schema checks.
+
+61
+00:09:36,967 --> 00:09:40,813
+What about HMAC or digital signatures?
+
+62
+00:09:40,813 --> 00:09:46,584
+Treat signing as a mitigation, not a root fix.
+
+63
+00:09:46,584 --> 00:10:01,330
+It must run strictly before one byte enters the deserializer, and it fails instantly
+if signing keys leak or internal services skip verification.
+
+64
+00:10:01,330 --> 00:10:07,100
+On legacy systems, pair pre-checks with strict class allowlists.
+
+65
+00:10:07,400 --> 00:10:08,719
+Second check.
+
+66
+00:10:08,719 --> 00:10:25,202
+A developer unpacks a cookie with Java's readObject, and verifies its HMAC signature
+on the very next line, throwing a security exception on any mismatch.
+
+67
+00:10:25,202 --> 00:10:28,499
+Does that stop gadget chains?
+
+68
+00:10:28,499 --> 00:10:30,477
+Take six seconds.
+
+69
+00:10:30,477 --> 00:10:33,773
+The answer is option 2.
+
+70
+00:10:33,773 --> 00:10:40,367
+Gadget chains fire inside readObject while bytes are still unpacking.
+
+71
+00:10:40,667 --> 00:10:46,925
+Hold the Serialization Loop in mind and every variant connects.
+
+72
+00:10:46,925 --> 00:10:56,312
+Native PHP, Java, Ruby Marshal, and Python pickle blobs rebuild live objects, not
+passive text.
+
+73
+00:10:56,312 --> 00:11:10,705
+Unsigned state invites field and type tampering, while magic hooks like __wakeup,
+__destruct, and readObject launch library gadget chains, even via phar paths.
+
+74
+00:11:10,705 --> 00:11:19,467
+Keep state server-side, parse schema-checked JSON, and untrusted bytes never wake up
+as code.

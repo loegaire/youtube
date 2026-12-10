@@ -1,0 +1,114 @@
+[
+ {
+  "id": "001",
+  "text": "Look at this storefront. Your account holds one hundred dollars in credit, while that leather jacket costs thirteen hundred thirty-seven dollars."
+ },
+ {
+  "id": "002",
+  "text": "Click add to cart and pause the request in a proxy: product I.D. one, quantity one, price one hundred thirty-three thousand seven hundred cents. Change price to one, forward it, and place the order. You bought the jacket for one cent. No S.Q.L. quotes, no script tags, no server crash."
+ },
+ {
+  "id": "003",
+  "text": "Broken workflows drain real money at massive scale. On January seventeenth, two thousand twenty-two, attackers bypassed two-factor validation in Crypto dot com's withdrawal flow, draining four thousand eight hundred thirty-six E.T.H. and four hundred forty-three B.T.C., roughly thirty-four million dollars across four hundred eighty-three accounts, because backend payouts executed without requiring a verified second factor."
+ },
+ {
+  "id": "004",
+  "text": "Public bug bounty disclosures show the commerce side too: Upserve's ordering A.P.I. let negative item quantities subtract money off restaurant checkouts, and a two thousand twenty-three Stripe report showed one twenty-thousand-dollar fee credit accepted thirty times for six hundred thousand dollars in fee-free volume."
+ },
+ {
+  "id": "005",
+  "text": "Business logic is the set of custom domain rules an application enforces, like pricing, inventory, approvals, and account upgrades. Engineers often say a logic flaw is where the app does exactly what the developer intended, and that is the bug."
+ },
+ {
+  "id": "006",
+  "text": "Picture a self-checkout lane wired to trust whatever price sticker a shopper prints at home. The scanner, math, and database commit all run exactly as written. What failed was the developer's assumption about how a user would behave."
+ },
+ {
+  "id": "007",
+  "text": "That is why automated vulnerability scanners almost always miss PortSwigger's eleven business logic labs. Scanners look for broken parsers, stack traces, and five-hundred errors. A business logic exploit sends clean integers and valid routes, gets back status two hundred, and quietly breaks a rule only a human understands."
+ },
+ {
+  "id": "008",
+  "text": "Let's walk through PortSwigger's Excessive trust in client-side controls lab, the opening lab in this eleven-lab track. Sign in as wiener with password peter, giving us one hundred dollars of store credit, and open the Lightweight leet leather jacket priced at thirteen hundred thirty-seven dollars."
+ },
+ {
+  "id": "009",
+  "text": "Inspecting the product form reveals a hidden input field holding price equals one hundred thirty-three thousand seven hundred. Browsers hide that field from casual shoppers, not from H.T.T.P. proxies. Click add to cart with Burp Proxy intercept on, edit price in post slash cart down to one, and forward it."
+ },
+ {
+  "id": "010",
+  "text": "Refreshing slash cart shows a one-cent total. Click place order, post slash cart slash checkout deducts one cent, and the lab is solved."
+ },
+ {
+  "id": "011",
+  "text": "Even after developers delete the price field and look prices up in the database, they often still trust quantity. Imagine returning minus thirteen cheaper jackets at the cash register to cancel almost the entire cost of one luxury jacket. In PortSwigger's High-level logic vulnerability lab, checkout blocks totals below zero, yet adding one jacket plus a negative quantity of another item lands the net total neatly between zero and your one-hundred-dollar limit."
+ },
+ {
+  "id": "012",
+  "text": "And if negative inputs are blocked, PortSwigger's Low-level logic flaw lab shows thirty-two-bit signed integers wrapping past two billion one hundred forty-seven million cents straight into negative territory."
+ },
+ {
+  "id": "013",
+  "text": "High-privilege actions hide behind parameter checks too. In PortSwigger's Weak isolation on dual-use endpoint lab, post slash my-account slash change-password serves normal users and administrators in one handler. Sending an empty current-password fails validation, yet deleting the current-password parameter key altogether triggers the admin code branch and resets administrator without knowing the old password."
+ },
+ {
+  "id": "014",
+  "text": "Quick check. A store fetches prices server-side and checks that cart total sits above zero and at most one hundred dollars, while post slash cart still accepts negative quantities. How do you buy the thirteen-hundred-thirty-seven-dollar jacket? Take six seconds."
+ },
+ {
+  "id": "015",
+  "text": "Option two wins. One jacket plus minus twenty-five of a fifty-dollar item brings the total to eighty-seven dollars, passing both bounds."
+ },
+ {
+  "id": "016",
+  "text": "Now zoom out from single requests to multi-step workflows. Picture a movie theater where the box office sells tickets out front, and the auditorium usher assumes anyone walking up the hallway already paid. If a side door opens into that hallway, you watch for free. PortSwigger's Insufficient workflow validation lab works the exact same way. Buy a cheap one-dollar item first and watch proxy history: post slash cart slash checkout validates credit, then redirects to get slash cart slash order-confirmation with order-confirmed equals true."
+ },
+ {
+  "id": "017",
+  "text": "Next, put the leather jacket in your cart, skip checkout completely, and request that order-confirmation U.R.L. directly. Because the commit handler never checks payment state, it ships the unpaid cart."
+ },
+ {
+  "id": "018",
+  "text": "Behind every workflow sits a state machine, the server's map of valid stages and allowed transitions. In PortSwigger's Authentication bypass via flawed state machine lab, login briefly assigns default admin rights before redirecting to slash role-selector to step you down. Drop slash role-selector in Burp Proxy, open slash admin, and keep full privileges."
+ },
+ {
+  "id": "019",
+  "text": "Rules break across sister routes too: switching your email to at dontwannacry dot com after signup unlocks admin without inbox checks; alternating two single-use coupons defeats a check on only the last code; and buying discounted ten-dollar gift cards to redeem at full value loops infinite store credit."
+ },
+ {
+  "id": "020",
+  "text": "What if the server actually runs every step in order and checks your balance or single-use coupon right before commit? Look at the wire between step two and commit. That narrow pause is a time-of-check to time-of-use window, the home of race conditions. Send twenty coupon redemptions in parallel, and all twenty pass step two before the first commit marks the coupon used, just like that Stripe report. Sequential logic bugs skip or bend steps; race conditions, which get their own episode in this series, attack the clock between them."
+ },
+ {
+  "id": "021",
+  "text": "Because scanners cannot guess a company's business rules, finding logic bugs relies on disciplined curiosity. Assume nothing is validated on the server until proven otherwise. First, walk every multi-step feature normally and record the full request chain in Burp Proxy. Second, test domain boundaries one field at a time: negative numbers, zero, thirty-two-bit integer limits, and unexpected email domains. Third, delete parameters completely instead of just leaving them blank to uncover dual-use branches. Fourth, test steps out of sequence: skip ahead, drop redirects, replay discounts, or swap cart items mid-checkout."
+ },
+ {
+  "id": "022",
+  "text": "Before filing a report, run four verification checks. One, record a clean baseline flow on your own test accounts so every state diff is undeniable. Two, prove the server actually committed the invalid state, because a glitched cart total in JavaScript means nothing if checkout recalculates it. Three, test removing parameters completely alongside empty values so you catch hidden conditional branches. Four, stop at non-destructive proof and cancel or notify immediately before physical goods ship or live ledgers move."
+ },
+ {
+  "id": "023",
+  "text": "Fixing business logic means enforcing invariants on the server at every single step. Never accept prices, discount percentages, or privilege flags from client requests; send only identifiers and look up canonical values server-side, paired with strict domain bounds like positive integer quantities capped at stock limits."
+ },
+ {
+  "id": "024",
+  "text": "Build workflows as explicit deny-by-default state machines: start sessions at zero privilege until role selection completes, and make every commit endpoint verify in server storage that every required prior step succeeded."
+ },
+ {
+  "id": "025",
+  "text": "Document every assumption across microservices so validation stays consistent, and split user and admin actions into separate endpoints instead of branching on missing parameters. Finally, enforce idempotency, meaning a repeated request token applies a state change at most once, inside atomic database transactions so neither replays nor parallel races double-spend."
+ },
+ {
+  "id": "026",
+  "text": "Final check. Developers strip price from post slash cart and verify credit in post slash cart slash checkout, which redirects to get slash cart slash order-confirmation with order-confirmed equals true to ship session dot cart. Is checkout safe? Take six seconds."
+ },
+ {
+  "id": "027",
+  "text": "The answer is option two. Trusting a query flag instead of server-side paid state lets anyone jump straight to order-confirmation and ship unpaid goods."
+ },
+ {
+  "id": "028",
+  "text": "Keep the trusted flow in mind whenever you build or test an application. Never trust client-sent prices, roles, or unbounded quantities. Isolate sensitive routes instead of branching on missing fields. Enforce deny-by-default server state at every step so nobody skips straight to commit, and wrap financial updates in atomic, idempotent transactions."
+ }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "001",
+    "text": "One H.T.T.P. request opens this login form one hundred times. The body is a single Graph Q L mutation with aliases, brute force zero through ninety nine, each trying a different password for Carlos from PortSwigger's authentication wordlist. The response lists every attempt, and one returns success true. No rate limiter fired, because the limiter counted requests, not operations. That is PortSwigger's Bypassing Graph Q L brute force protections lab."
+  },
+  {
+    "id": "002",
+    "text": "Three disclosures trace the same arc. In November two thousand seventeen, Hacker One published report twenty nine one five three one, where introspection on Hacker One dot com slash Graph Q L exposed fields like first underscore response underscore time that ordinary queries never returned. In November two thousand eighteen, report four three five zero six six hit Hacker One's own endpoint: a Graph Q L parameter reached a Postgres Q L SET SESSION statement, and a P G sleep payload proved injection in production. Hacker One rated it critical, fixed it the same day, then confirmed it was not exploited. In July two thousand twenty four, C.V.E. two thousand twenty four, four zero zero nine four showed Graph Q L Java before twenty one point five could be knocked over by deep introspection queries."
+  },
+  {
+    "id": "003",
+    "text": "Graph Q L replaces dozens of R.E.S.T. routes with one endpoint and one typed schema. Each request carries a query string, optional variables, and an operation name, and queries and mutations go to the same U.R.L. The server parses it, validates it against the schema, then calls resolvers that fetch data. Picture a restaurant with no fixed menu: you write your own order and the kitchen assembles it. That flexibility is the feature and the attack surface."
+  },
+  {
+    "id": "004",
+    "text": "Three properties change the game. The A.P.I. is usually one U.R.L., the schema describes every field and argument, and a single H.T.T.P. request can carry many operations. Each property maps to a lab."
+  },
+  {
+    "id": "005",
+    "text": "Finding the endpoint is step one. Send a universal query, query open brace underscore underscore type name close brace, to common paths: slash Graph Q L, slash A.P.I., slash Graph Q L slash V one, slash A.P.I. slash Graph Q L. The universal query asks only for the type name, so it needs no schema knowledge. A J.S.O.N. reply with data and type name means Graph Q L. Then try POST with application slash J.S.O.N., GET with the query in the U.R.L., and form encoding. A four hundred saying Query not present is a hint, not a dead end."
+  },
+  {
+    "id": "006",
+    "text": "Lab three is Finding a hidden Graph Q L endpoint. GET slash A.P.I. answers Query not present, so append question mark query equals query open brace underscore underscore type name close brace and the reply confirms a Graph Q L endpoint. Introspection is blocked by a regex matching underscore underscore schema open brace. Insert a newline after the schema keyword, before the opening brace, and the regex misses while Graph Q L ignores it. With the schema recovered, send the delete Organization User mutation with I.D. three, the numeric user I.D. straight from that dump, to remove Carlos."
+  },
+  {
+    "id": "007",
+    "text": "Lab one is Accessing private Graph Q L posts. The blog query returns posts with sequential I.D.s, and I.D. three is missing. Send the request to Repeater, run introspection, and the Blog Post type has a field called post Password that the front end never requests. Query post I.D. three with that field added, and the response hands you the hidden post's password. The schema advertised a field the interface never used."
+  },
+  {
+    "id": "008",
+    "text": "Quick check. Introspection is disabled, but the server still returns Did you mean suggestions. What can an attacker recover? One, nothing, because suggestions are cosmetic. Two, field and type names, which rebuild most of the schema. Three, the database password."
+  },
+  {
+    "id": "009",
+    "text": "Take six seconds. Option two is right. Clairvoyance automates it, rebuilding the schema field by field."
+  },
+  {
+    "id": "010",
+    "text": "Introspection is Graph Q L describing itself. The probe query open brace underscore underscore schema open brace query Type open brace name close brace close brace close brace lists root queries. The full Introspection Query walks types, fields, arguments, and deprecations. Descriptions and deprecation reasons come back too, and often explain business rules better than field names. Burp inserts the query from the right click menu, and the site map saves every query it finds. On a public A.P.I. that map is documentation; on an internal one it is reconnaissance."
+  },
+  {
+    "id": "011",
+    "text": "Lab two is Accidental exposure of private Graph Q L fields. Login is a Graph Q L mutation carrying username and password. Run introspection, save the queries to Burp's site map, and read them. A get User query returns a user's username and password and takes a direct I.D. Send it with I.D. zero, then I.D. one, a small integer the resolver never guarded, the same weakness as the private post lab. The response is the administrator's credentials. Log in and delete Carlos. The resolver had no field level authorization."
+  },
+  {
+    "id": "012",
+    "text": "Suggestions appear when a query names a field that does not exist. Apollo answers with Did you mean, and the correction leaks a real field name. That is how you walk a schema with introspection off. PortSwigger's fix is to disable suggestions, and in Apollo Server four and later set hide Schema Details From Client Errors."
+  },
+  {
+    "id": "013",
+    "text": "Lab four is Bypassing Graph Q L brute force protections. The login mutation returns token and success. After a few wrong passwords the A.P.I. rate limits your origin. Instead, send one mutation holding one hundred aliases, each calling login for Carlos with a different password from the authentication wordlist. Delete the variables block and the operation name first, or the batch will not parse. The limiter sees one request. The response holds one hundred results; search for true and that alias carries the token."
+  },
+  {
+    "id": "014",
+    "text": "Aliases are not the only route. Some servers accept a J.S.O.N. array of operations in one POST. Imperva and Checkmarx both document this as a rate limit bypass, and Imperva notes the same trick slips past W.A.F.s that count H.T.T.P. requests. Against a one time password it turns a six digit code into one request carrying every guess."
+  },
+  {
+    "id": "015",
+    "text": "Second check. An endpoint accepts only POST with application slash J.S.O.N., validates the header, and rejects form bodies. Which statement is true? One, a cross site H.T.M.L. form can still forge the mutation. Two, a browser cannot send that content type cross origin without a C.O.R.S. preflight, so the C.S.R.F. path is closed. Three, renaming the mutation closes it."
+  },
+  {
+    "id": "016",
+    "text": "Take six seconds. Option two is right. Without a preflight the browser cannot send application slash J.S.O.N. cross origin, so the forged form never leaves the page."
+  },
+  {
+    "id": "017",
+    "text": "Lab five is Performing C.S.R.F. exploits over Graph Q L. The email change is a mutation, and the endpoint also accepts content type x dash W W W dash form dash urlencoded, which a browser can send cross site without a preflight. Build an H.T.M.L. form posting to slash Graph Q L with query, operation Name change Email, and variables holding the new email, then auto submit it from the exploit server. The victim's cookie rides along, their email changes, and the response echoes the new address inside their session."
+  },
+  {
+    "id": "018",
+    "text": "Arguments are where Graph Q L meets the database. PortSwigger's unsanitized arguments section starts testing at query arguments, because any argument that reaches a backend query can change it. Hacker One's report four three five zero six six is the canonical case: the embedded underscore submission underscore form underscore U U I D parameter was concatenated into SET SESSION statements in Ruby, and a payload ending in SELECT P G sleep five delayed the reply by five seconds."
+  },
+  {
+    "id": "019",
+    "text": "The real fix is an allowlist for the key and a bound parameter for the value, and any resolver that interpolates either one has the same bug. The five PortSwigger labs here cover schema exposure, access control, batching, and C.S.R.F., not injection, but the lesson transfers."
+  },
+  {
+    "id": "020",
+    "text": "Verify four things before you report: the endpoint with a universal query, the schema through introspection or suggestions, the field list through error text, and a hundred aliased attempts against the limiter. Then fix configuration and resolvers together: J.S.O.N. POST only with a validated content type, introspection and suggestions off, depth and alias caps, per operation rate limits, and authorization plus parameterized queries in every resolver."
+  },
+  {
+    "id": "021",
+    "text": "Graph Q L hands the client a menu and one door. Introspection maps the menu, aliases multiply the order, form encoding opens the door to C.S.R.F., and resolver arguments reach the database. Hide the schema, accept one content type, cap operations, and authorize every field, and these five labs stop working."
+  }
+]

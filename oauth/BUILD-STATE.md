@@ -260,3 +260,25 @@ verify_master output/oauth-explained.mp4 -> PASS
 So the package is exactly as delivered; the lint findings are cosmetic and stay. Lesson: esbuild
 does not type-check, so "compiles" is not "runs" — the duration probe is the check that matters,
 and it must read the hash-matched bundle.
+
+## 2026-12-07 — coverage gate blockers (measured, not yet fixed)
+
+The ABSOLUTE gate `qa_coverage.py` cannot run on this host: `tesseract` is **not installed**
+(`which tesseract` → not found), so the script emits nothing and exits without a verdict.
+Every earlier "coverage" claim in this repo is a manual frame inspection, not this gate.
+
+Narration rate measured from the master: 1300 words / 657.767 s = **118.6 WPM** — below the
+gate's 128-152 floor. (Raw `narration-real.wav` is now 704.8 s = 110.7 WPM, i.e. it is the
+*un-tempoed* concat; the D records in `src/scenes/*.tsx` were retimed against the 657.767 s
+timeline, so the two files are out of sync with each other.)
+
+`kaggle-tts/build_kernel.py` already carries the `atempo=1.25` step (line 241) — the patch is
+present, the tempoed audio just isn't what the current master was retimed from.
+
+Fix order (do not re-render before step 3):
+1. Rebuild the concat from the atempoed segments (704.8/1.25 = 563.8 s → 138.3 WPM, in range),
+   or re-tempo the existing wav in place with `atempo=1.25`.
+2. Re-run retime.py against that wav, verify ΣD == audio, re-key D to local shot indices.
+3. Then render → verify_master → and only then retry the gate.
+4. Install OCR first (`apt-get install -y tesseract-ocr` as root, or a static build on PATH),
+   otherwise the gate still cannot report a verdict.

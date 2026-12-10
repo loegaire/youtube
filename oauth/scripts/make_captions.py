@@ -63,12 +63,14 @@ def sentences(text: str):
 
 cues = []
 t = 0.0
-shot_id = 0
 for stem in SCENES:
     ds, caps = parse_scene(stem)
+    # CAPS are keyed by the scene's LOCAL shot id: looking them up with a
+    # global counter silently drops every scene after the first (only 01's
+    # local ids 0..3 coincide with global 0..3), leaving ~15 cues instead of
+    # one cue per sentence across all six scenes.
     for i, d in enumerate(ds):
-        sid = str(shot_id)
-        shot_id += 1
+        sid = str(i)
         text = caps.get(sid, "")
         if not text:
             t += d

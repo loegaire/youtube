@@ -1,0 +1,107 @@
+[
+  {
+    "id": "00-hook",
+    "title": "0:00\u20130:38 \u2014 Cold open: a name that is not a name",
+    "words": 89,
+    "est_seconds": 31.8,
+    "text": "Hello again, hackers. Here is a login form. I never typed a password. I never typed a real username. The database still opened its doors and called me admin. On the stack, we watched bytes become a return address. In the format string video, we watched keyboard bytes become a print-eff recipe. Today the text never touches machine code at all, and it still takes control. The trick is older than most of the machines running it. Let's build the mental model, then beat five locked doors with it."
+  },
+  {
+    "id": "01-lanes",
+    "title": "0:38\u20131:25 \u2014 The mental machine: two lanes",
+    "words": 112,
+    "est_seconds": 40.0,
+    "text": "Here is the machine we will exploit today. It is not a CPU. It is a language interpreter. The program writes a recipe in SQL: select rows from users where the username and password match. Into that recipe it pours ingredients: the values you typed. The database is a blind chef. It does not know who typed the ingredient or what it was supposed to mean. It reads the finished recipe, obeys it exactly, and hands back rows. So far the two lanes never touch. The program owns the recipe. You only own the ingredients. Keep that picture: today's entire bug, and its entire fix, is about whether those lanes can cross."
+  },
+  {
+    "id": "02-crime",
+    "title": "1:25\u20132:10 \u2014 The crime scene: one concatenation",
+    "words": 104,
+    "est_seconds": 37.1,
+    "text": "Here is the crime scene, and it is almost embarrassingly small. The program does not send the database a recipe plus separate ingredients. It glues your input directly into the recipe text, then hands the database one finished string. The database has no way to know which characters came from the programmer and which came from you. After the glue, there is no amber lane and mint lane. There is only the recipe. The fix for this bug is one line, we'll do it at the end, and it will be almost insulting. First we need to learn the grammar we're about to abuse."
+  },
+  {
+    "id": "03-quote",
+    "title": "2:10\u20132:55 \u2014 One character crosses the lane: the quote",
+    "words": 100,
+    "est_seconds": 35.7,
+    "text": "Every language in this series had one character that mattered more than the rest. For SQL, it is the single quote. The program opens a string literal for you: quote, your name, quote. If your name contains a quote of its own, you just closed that literal early. Everything you type after it is no longer data. The database will parse it as part of the recipe. You didn't break anything, you asked politely to write recipe text, and the machine said yes. Remember print-eff: one wrong argument made it an interpreter. Here, one quote makes you a recipe co-author."
+  },
+  {
+    "id": "04-tautology",
+    "title": "2:55\u20133:50 \u2014 The textbook tautology: `' or 1=1 --`",
+    "words": 144,
+    "est_seconds": 51.4,
+    "text": "The classic payload is three moves, and each one is grammar, not magic. A quote closes the username string, leaving it empty. The word or gives the database a second chance: first condition false, or one equals one. One always equals one, so the whole WHERE clause is true, for every row in the table. Then two dashes start a comment. Everything the program was about to say, including the entire password check, is amputated before the database ever reads it. The query returns every row. The app only asks \"did we get rows?\" The answer is yes. Login granted. We didn't read the password. We didn't break the lock. We made the machine's own decision flip, using its grammar, in its language. That is the whole game, now let's play it for real, against a challenge that knows every one of these tricks."
+  },
+  {
+    "id": "05-gauntlet",
+    "title": "3:50\u20134:20 \u2014 The gauntlet: five honest doors",
+    "words": 110,
+    "est_seconds": 39.3,
+    "text": "Our series anchor is picoCTF's Web Gauntlet. Five rounds. Log in as admin in each one, and the gauntlet opens. The delightful twist: the challenge plays fair. A filter page shows you exactly which words and symbols are banned in each round. No guessing, no blind spraying. Round one bans or, the engine of our tautology. And a substring ban, so admin is fine, but anything containing or dies at the door. This is not an obstacle. This is a puzzle about the SQL language: each round removes verbs from our vocabulary, and we have to login using only what remains. Watch how each payload is forced to become stranger."
+  },
+  {
+    "id": "06-round1",
+    "title": "4:20\u20135:05 \u2014 Round 1: no `or` \u2014 just don't check the password",
+    "words": 85,
+    "est_seconds": 30.4,
+    "text": "Round one bans or, and the fix is to simply not need it. Close the username string after a perfectly honest admin. Then comment out everything else. The password check still exists in the program, it just gets amputated before the database reads it. WHERE username='admin' matches the admin row on its own. Note what the filter never could block: the quote and the dashes are grammar, not keywords. Banning or is like banning the word \"or\" in English, people can still stop talking mid-sentence."
+  },
+  {
+    "id": "07-round2",
+    "title": "5:05\u20135:55 \u2014 Round 2: no `or`, `and`, `=`, `like`, `--` \u2014 union",
+    "words": 128,
+    "est_seconds": 45.7,
+    "text": "Round two bans the comment, so we can't amputate the password check anymore. It also bans and, equals, and or. Four weapons gone. New weapon: union. It staples a second query onto the first, and its results get merged into what the app sees. We only need that second query to be grammatically valid, the admin row already comes from the first arm, which is just username='admin'. The elegant part is the trailing quote. The program appends ' AND password='123' to whatever we type. Our payload ends with a lone quote, so the program's own opening quote closes our string symbol. We used the program's glue against itself: its fixed text became part of our recipe's grammar. The banned words never appear. The grammar does all the work."
+  },
+  {
+    "id": "08-round3",
+    "title": "5:55\u20136:50 \u2014 Round 3: the semicolon and the honest engine",
+    "words": 147,
+    "est_seconds": 52.5,
+    "text": "Round three bans the comparison operators too, and we answer with the bluntest payload of the series: one quote and a semicolon. The semicolon ends a statement. Everything after it, the program's own password check, is now trailing text the driver never executes. In the challenge's PHP and SQLite stack, the first statement's rows are already in the app's hands before the trailing garbage is rejected. Our local rebuild mirrors exactly that, and the real sqlite3 command line shows the same behavior: it prints the admin row, then complains about what it never ran. Two honest notes for the record: this is a driver behavior, not a SQL standard promise, do not build real software this way. And the point of the payload is not elegance. It is this: when the filter banned our words, we stopped arguing with the grammar and started ending the conversation early."
+  },
+  {
+    "id": "09-round45",
+    "title": "6:50\u20137:45 \u2014 Rounds 4 and 5: `admin` is now contraband \u2014 concatenate",
+    "words": 126,
+    "est_seconds": 45.0,
+    "text": "Round four bans the word admin itself. Now even the honest username is contraband. SQL has a concatenate operator: two pipes glue strings together. We ship the name in two halves, ad, pipes, min, and the filter never sees the word it was paid to guard. The database reassembles admin on its side of the wall, where the filter has no jurisdiction. Round five also bans union. We don't need it. The same payload walks through untouched. Stop and look at what the challenge just proved for us. Five rounds of banning words, and the winning payload contained none of the banned ones. The language is too big, the grammar too deep, the data lane too close to the code lane. This is why blocklists lose."
+  },
+  {
+    "id": "10-blocklists",
+    "title": "7:45\u20138:20 \u2014 Why blocklists lose",
+    "words": 85,
+    "est_seconds": 30.4,
+    "text": "Every blocklist is a bet that the attacker's vocabulary is smaller than the language. It never is. There is always another way to spell the word, split the word, comment inside the word, or skip the word entirely, we just used a string-gluing operator as a smuggler. The filter guards what crosses the door. The vulnerability is upstream, where the program glues your bytes into its recipe. Banning scary words fights the symptom. The disease is the lane crossing, and there is a real cure."
+  },
+  {
+    "id": "11-fix",
+    "title": "8:20\u20139:00 \u2014 The fix: separate the lanes again",
+    "words": 123,
+    "est_seconds": 43.9,
+    "text": "And the fix, almost insulting, as usual. Parameterized queries. The recipe keeps its two empty slots. Your input travels in a separate lane and is poured into those slots as pure data by the database itself. The quote you donate closes nothing. The dashes comment out nothing. There is no grammar for your bytes to hijack, because your bytes are never parsed as grammar. We replayed the exact round-one payload against the parameterized version, for real, in the lab. Zero rows. Login refused. Same payload, same database, same grammar, one lane wall. One caveat, honestly: parameterization protects the query's structure. Each app still owns its other rules, authorization, validation, stored procedures. But for this entire bug class, the lanes-stay-separated pattern is the cure."
+  },
+  {
+    "id": "12-moral",
+    "title": "9:00\u20139:40 \u2014 Moral: the database followed the recipe",
+    "words": 109,
+    "est_seconds": 38.9,
+    "text": "The database did not get hacked. It followed the recipe it was given, exactly and obediently, every single round. The bug was letting the user write the recipe. Same sentence as the format string video, and it will still be true for the next machine we attack. Data became output. Unsafe glue let data become recipe, recipe become grammar, and grammar become a decision the program never made: let this person in as admin. Stack, heap, print-eff, and now a query language, every one of them the same blind chef. And every fix the same shape: keep the code lane and the data lane separated, all the way down."
+  },
+  {
+    "id": "13-checklist",
+    "title": "9:40\u201310:20 \u2014 Boring checklist for the next SQLi door",
+    "words": 115,
+    "est_seconds": 41.1,
+    "text": "Before we leave, replay it as a checklist you can run on the next door. Find the call site: any place a string gets glued into a query. Probe with a single quote and watch what breaks, errors and strange results are maps, not noise. If there is a filter, read it; half the time it tells you exactly what it fears. Choose the bypass your surviving grammar allows: comment, union, semicolon, or concatenation. Let the app's own success signal be your oracle. And when you fix it, fix the lane, not the word, then replay your first payload as the test. Recipes, lanes, quotes, grammar, decisions. That is SQL injection, all the way down."
+  },
+  {
+    "id": "14-outro",
+    "title": "10:20\u201310:30 \u2014 Outro",
+    "words": 7,
+    "est_seconds": 2.5,
+    "text": "See you in the next one, hackers."
+  }
+]

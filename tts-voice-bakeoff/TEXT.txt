@@ -1,0 +1,1 @@
+Hello again, hackers. This short paragraph is a stress test for twenty different voice models. Listen for the number 47, the word hexadecimal, and whether the ending trails off naturally instead of snapping shut. If the timbre drifts, that is the model, not the microphone.

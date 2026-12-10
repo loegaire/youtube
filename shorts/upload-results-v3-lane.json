@@ -1,0 +1,50 @@
+{
+  "bl-01-one-cent": {
+    "video_id": "6hWkxsX7-q4",
+    "title": "The jacket that cost one cent",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/business-logic/shorts/bl-01-one-cent/output/bl-01-one-cent.mp4",
+    "thumb_at": 2.5
+  },
+  "bl-02-scanner": {
+    "video_id": "f60Zhoy1lOE",
+    "title": "The scanner never sees this bug",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/business-logic/shorts/bl-02-scanner/output/bl-02-scanner.mp4",
+    "thumb_at": 3.0
+  },
+  "bl-04-skip-step": {
+    "video_id": "n5YBnF_SjiU",
+    "title": "Skip one step, ship for free",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/business-logic/shorts/bl-04-skip-step/output/bl-04-skip-step.mp4",
+    "thumb_at": 20.0
+  },
+  "bl-03-negative-qty": {
+    "video_id": "P9B5y9hpPX4",
+    "title": "Negative quantities drain real money",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/business-logic/shorts/bl-03-negative-qty/output/bl-03-negative-qty.mp4",
+    "thumb_at": 38.0
+  },
+  "ds-01-one-byte": {
+    "video_id": "hEugHqO-nMk",
+    "title": "One byte turns you into admin",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/deserialization/shorts/ds-01-one-byte/output/ds-01-one-byte.mp4",
+    "thumb_at": 10.0
+  },
+  "ds-04-signatures-late": {
+    "video_id": "q214boh32MU",
+    "title": "Signatures placed too late",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/deserialization/shorts/ds-04-signatures-late/output/ds-04-signatures-late.mp4",
+    "thumb_at": 38.0
+  }
+}

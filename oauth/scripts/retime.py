@@ -31,18 +31,24 @@ MIN_D = 1.5
 SR = 24000
 FPS = 30
 # quiz shots: card + 4 options enter (~2.1 s), ring 5 s, reveal, note
-MIN_QUIZ = {"6": 10.4, "13": 10.4}
+# no minimum hold is needed: each quiz ring (6 s) fits inside its own speech
+# span, so D = speech + 0.3 already covers card + options + ring + verdict.
+MIN_QUIZ: dict[str, float] = {}
 TICK_AT = 2.4
 RING_SECONDS = 6
 
 # scene file -> (ordered shot ids, segment ids per shot)
+# shot ids are LOCAL per scene (the bodies index D["0"], D["1"], ...); the
+# segment ids are the global 001..015 of the manifest. Writing global keys here
+# makes every scene after the first read D[id] === undefined -> its shots
+# collapse to ~0 frames while the audio plan still sums correctly.
 SCENES = [
     ("src/scenes/01-part1.tsx", ["0", "1", "2", "3"], ["001", "002", "003", "004"]),
-    ("src/scenes/02-flows.tsx", ["4", "5", "6"], ["005", "006", "007"]),
-    ("src/scenes/03-redirect.tsx", ["7", "8", "9"], ["008", "009", "010"]),
-    ("src/scenes/04-detect.tsx", ["10", "11"], ["011", "012"]),
-    ("src/scenes/05-fix.tsx", ["12", "13"], ["013", "014"]),
-    ("src/scenes/06-recap.tsx", ["14"], ["015"]),
+    ("src/scenes/02-flows.tsx", ["0", "1", "2"], ["005", "006", "007"]),
+    ("src/scenes/03-redirect.tsx", ["0", "1", "2"], ["008", "009", "010"]),
+    ("src/scenes/04-detect.tsx", ["0", "1"], ["011", "012"]),
+    ("src/scenes/05-fix.tsx", ["0", "1"], ["013", "014"]),
+    ("src/scenes/06-recap.tsx", ["0"], ["015"]),
 ]
 
 D_RE = r"const D: Record<string, number> = \{([^\}]*)\};"
@@ -306,6 +312,11 @@ ev("20", "whoosh", 0.86)
 plan = []
 shot_pos = {}
 shot_len = {}
+# SFX_EVENTS / SFX_AT are keyed by GLOBAL shot index (0..14), while the D
+# records and bodies use LOCAL per-scene ids, so keep a second mapping.
+sfx_pos = {}
+sfx_len = {}
+global_i = 0
 cursor = 0.0
 for fname, shots, segs in SCENES:
     p = ROOT / fname
@@ -326,6 +337,9 @@ for fname, shots, segs in SCENES:
         plan.append(("seg", AUDIO / f"{seg}.wav"))
         plan.append(("silence", new[shot] - d))
         shot_len[shot] = new[shot]
+        sfx_pos[str(global_i)] = cursor
+        sfx_len[str(global_i)] = new[shot]
+        global_i += 1
         cursor += new[shot]
     src = replace_record(src, "D", new)
     p.write_text(src)
@@ -356,17 +370,17 @@ for kind, val in plan:
 
 n_sfx = 0
 for shot, events in SFX_EVENTS.items():
-    base = shot_pos.get(shot)
+    base = sfx_pos.get(shot)
     if base is None:
         continue  # event table copied from an older project; ignore unknown shots
-    d = shot_len[shot]
+    d = sfx_len[shot]
     for kind, frac in events:
         at = base + frac * d
         if at < total:
             mix.append((at, SFX_SAMPLES[kind]))
             n_sfx += 1
 for shot, events in SFX_AT.items():
-    base = shot_pos.get(shot)
+    base = sfx_pos.get(shot)
     if base is None:
         continue
     for kind, sec in events:

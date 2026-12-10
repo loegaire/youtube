@@ -1,0 +1,383 @@
+1
+00:00:07,200 --> 00:00:09,689
+Open this URL in a browser.
+
+2
+00:00:09,689 --> 00:00:13,839
+Everything after the hash symbol stays on the user's machine.
+
+3
+00:00:13,839 --> 00:00:18,403
+The server gets a request for slash search and nothing else.
+
+4
+00:00:18,403 --> 00:00:22,967
+The firewall sees a normal request and logs a 200 OK.
+
+5
+00:00:23,267 --> 00:00:26,678
+The server returns a page with a small script.
+
+6
+00:00:26,678 --> 00:00:32,362
+The script reads the hash from the address bar and writes it into the page.
+
+7
+00:00:32,362 --> 00:00:35,015
+The payload runs inside the visitor's browser.
+
+8
+00:00:35,015 --> 00:00:40,700
+The server never saw it, so the logs and the firewall have nothing to show.
+
+9
+00:00:41,000 --> 00:00:43,611
+This is a DOM-based vulnerability.
+
+10
+00:00:43,611 --> 00:00:50,400
+The flaw is in client-side JavaScript, not in the server's templates or database.
+
+11
+00:00:50,700 --> 00:00:53,154
+Early web pages were static documents.
+
+12
+00:00:53,154 --> 00:01:02,150
+Click a tab, sort a table, or leave a form field blank, and the browser could not update the page by itself.
+
+13
+00:01:02,150 --> 00:01:07,467
+Every interaction was a request to the server and a full page reload.
+
+14
+00:01:10,967 --> 00:01:13,818
+The Document Object Model fixed that.
+
+15
+00:01:13,818 --> 00:01:20,471
+When HTML arrives, the browser parses it into a tree of objects in memory.
+
+16
+00:01:20,471 --> 00:01:28,549
+JavaScript can read and write that tree: change text, add elements, read the URL, redirect the window.
+
+17
+00:01:28,549 --> 00:01:31,400
+None of it needs the server.
+
+18
+00:01:31,700 --> 00:01:34,938
+That write access is the attack surface.
+
+19
+00:01:34,938 --> 00:01:46,500
+When a script passes attacker-controlled data into a function that parses HTML, runs code, or navigates the page, the browser treats the data as instructions.
+
+20
+00:01:46,800 --> 00:01:53,305
+A DOM-based vulnerability has three parts: a source, a data flow, and a sink.
+
+21
+00:01:53,305 --> 00:01:58,880
+A source is a property that holds data an attacker can influence.
+
+22
+00:01:58,880 --> 00:02:09,567
+The query string, the URL fragment, the referrer, window dot name, cookies, local storage, and the data of an incoming postMessage all count.
+
+23
+00:02:09,867 --> 00:02:19,908
+The data flow is whatever the script does with the value on the way: slicing, decoding, regex replacement, conditions.
+
+24
+00:02:19,908 --> 00:02:27,306
+A sink is a function or property that does something dangerous with its input.
+
+25
+00:02:27,306 --> 00:02:28,892
+innerHTML parses HTML.
+
+26
+00:02:28,892 --> 00:02:30,477
+eval runs code.
+
+27
+00:02:30,477 --> 00:02:32,591
+location dot href navigates.
+
+28
+00:02:32,591 --> 00:02:35,233
+setAttribute can set event handlers.
+
+29
+00:02:35,533 --> 00:02:41,733
+When a source reaches a sink without safe handling, the vulnerability exists.
+
+30
+00:02:42,033 --> 00:02:42,921
+Quiz one.
+
+31
+00:02:42,921 --> 00:02:46,917
+Three snippets, and only one is a DOM-based vulnerability.
+
+32
+00:02:46,917 --> 00:02:51,800
+Check where each value comes from and where it ends up.
+
+33
+00:02:59,600 --> 00:03:00,599
+Option B.
+
+34
+00:03:00,599 --> 00:03:06,590
+It reads location dot hash, decodes it, and writes it with innerHTML.
+
+35
+00:03:06,590 --> 00:03:13,080
+Option A reads an attacker-controlled value, but textContent treats it as plain text.
+
+36
+00:03:13,080 --> 00:03:22,067
+Option C is server-side reflection: the server put the input into the HTML before the browser received it.
+
+37
+00:03:22,367 --> 00:03:23,783
+Case one: innerHTML.
+
+38
+00:03:23,783 --> 00:03:29,918
+This script takes the q parameter and writes it into the results container.
+
+39
+00:03:29,918 --> 00:03:37,470
+Send a script tag and the node lands in the DOM, but it does not run.
+
+40
+00:03:37,470 --> 00:03:43,133
+The HTML spec says script elements inserted through innerHTML are not executed.
+
+41
+00:03:43,433 --> 00:03:48,508
+Send an image with a broken source and an onerror handler instead.
+
+42
+00:03:48,508 --> 00:03:56,967
+The browser parses the element, fails to load the image, fires onerror, and your JavaScript runs in the page's origin.
+
+43
+00:03:57,267 --> 00:03:59,073
+Case two: navigation sinks.
+
+44
+00:03:59,073 --> 00:04:06,299
+This login page reads a next parameter and assigns it to window dot location dot href.
+
+45
+00:04:06,299 --> 00:04:13,977
+Pass an external HTTPS address and the visitor lands on the attacker's page: a DOM-based open redirect.
+
+46
+00:04:13,977 --> 00:04:20,300
+Pass a javascript: URL and the browser runs your code in the site's origin.
+
+47
+00:04:20,600 --> 00:04:21,957
+Case three: postMessage.
+
+48
+00:04:21,957 --> 00:04:26,029
+Pages use it to talk across windows and iframes.
+
+49
+00:04:26,029 --> 00:04:30,100
+This listener checks the sender with origin dot includes.
+
+50
+00:04:30,100 --> 00:04:42,767
+That only tests for a substring, so a page hosted on app dot example dot attacker dot net passes the check, and its message goes straight into innerHTML.
+
+51
+00:04:43,067 --> 00:04:43,912
+Quiz two.
+
+52
+00:04:43,912 --> 00:04:48,140
+This code slices the hash and writes it into innerHTML.
+
+53
+00:04:48,140 --> 00:04:54,060
+In Chrome you add an img onerror payload after the hash and press enter.
+
+54
+00:04:54,060 --> 00:04:58,711
+The page shows the payload as text and no alert fires.
+
+55
+00:04:58,711 --> 00:04:59,133
+Why?
+
+56
+00:05:06,933 --> 00:05:07,432
+B.
+
+57
+00:05:07,432 --> 00:05:15,914
+Browsers that follow the URL standard percent-encode spaces, double quotes, angle brackets, and backticks in the fragment.
+
+58
+00:05:15,914 --> 00:05:22,400
+So location dot hash returns percent 3C img, and innerHTML receives plain text.
+
+59
+00:05:22,400 --> 00:05:37,867
+The payload works if the page decodes the value first, or if the data comes from a source the browser does not encode, such as postMessage, local storage, or a cookie.
+
+60
+00:05:38,167 --> 00:05:41,500
+Before guessing payloads, run five checks.
+
+61
+00:05:41,800 --> 00:05:42,305
+One.
+
+62
+00:05:42,305 --> 00:05:47,356
+Read the live DOM in DevTools Elements, not View Source.
+
+63
+00:05:47,356 --> 00:05:50,892
+View Source shows the original server response.
+
+64
+00:05:50,892 --> 00:05:54,933
+Anything JavaScript adds later appears only in Elements.
+
+65
+00:05:55,233 --> 00:05:55,653
+Two.
+
+66
+00:05:55,653 --> 00:05:58,587
+Trace the path from source to sink.
+
+67
+00:05:58,587 --> 00:06:06,973
+Search the scripts for sinks like innerHTML, or set a breakpoint on the sink line and read the call stack.
+
+68
+00:06:06,973 --> 00:06:14,100
+Check every condition on the way, because many sinks only run for a specific flag or state.
+
+69
+00:06:14,400 --> 00:06:14,847
+Three.
+
+70
+00:06:14,847 --> 00:06:20,653
+Pause at the sink and read the exact string in the Scope panel.
+
+71
+00:06:20,653 --> 00:06:25,567
+Splitting, decoding, and replace calls change your input before it arrives.
+
+72
+00:06:25,867 --> 00:06:26,409
+Four.
+
+73
+00:06:26,409 --> 00:06:29,665
+Match the payload to the context.
+
+74
+00:06:29,665 --> 00:06:34,006
+This input's value attribute is built with innerHTML.
+
+75
+00:06:34,006 --> 00:06:35,633
+Which payload runs?
+
+76
+00:06:43,433 --> 00:06:43,944
+B.
+
+77
+00:06:43,944 --> 00:06:50,586
+It closes the attribute and the tag, then adds an image with onerror.
+
+78
+00:06:50,586 --> 00:06:54,162
+A stays inside the attribute as text.
+
+79
+00:06:54,162 --> 00:06:57,227
+C is not a URL sink.
+
+80
+00:06:57,227 --> 00:07:08,467
+Body contexts need a tag, attributes need a quote breakout, script strings need syntax closure, and URL sinks need a javascript: scheme.
+
+81
+00:07:08,767 --> 00:07:09,234
+Five.
+
+82
+00:07:09,234 --> 00:07:12,039
+Check defenses and verify the fix.
+
+83
+00:07:12,039 --> 00:07:15,779
+Watch the Console for Content Security Policy errors.
+
+84
+00:07:15,779 --> 00:07:27,000
+Submit a string with quotes and angle brackets, then confirm Elements shows it as a single text node with no new elements or attributes.
+
+85
+00:07:27,300 --> 00:07:28,192
+Final quiz.
+
+86
+00:07:28,192 --> 00:07:30,422
+A developer patched this page.
+
+87
+00:07:30,422 --> 00:07:36,666
+The greeting uses textContent, and the redirect checks that the value starts with http.
+
+88
+00:07:36,666 --> 00:07:40,233
+Is it safe, or did something slip through?
+
+89
+00:07:48,033 --> 00:07:48,595
+C.
+
+90
+00:07:48,595 --> 00:07:53,647
+Fix one is solid, because textContent never parses HTML.
+
+91
+00:07:53,647 --> 00:07:59,261
+Fix two blocks javascript: URLs, so the XSS is closed.
+
+92
+00:07:59,261 --> 00:08:08,244
+But https colon slash slash attacker dot example starts with http, so the open redirect remains.
+
+93
+00:08:08,244 --> 00:08:20,033
+Parse the value with the URL constructor against your own origin and compare origins, or check the host against an allowlist.
+
+94
+00:08:20,333 --> 00:08:24,660
+The DOM lets client-side code change the page directly.
+
+95
+00:08:24,660 --> 00:08:29,467
+Every DOM-based vulnerability is untrusted input reaching a dangerous sink.
+
+96
+00:08:29,467 --> 00:08:38,600
+Read the live tree, check the exact string at the sink, match the context, and validate URLs by origin.

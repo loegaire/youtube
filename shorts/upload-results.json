@@ -1,0 +1,82 @@
+{
+  "ssti-01": {
+    "video_id": "KclxwvHTYf0",
+    "title": "The server did math on my input",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/ssti-01/output/ssti-short-01.mp4"
+  },
+  "ssti-02": {
+    "video_id": "lVFRzm_kCMg",
+    "title": "From an empty string to remote code execution",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/ssti-02/output/ssti-short-02.mp4"
+  },
+  "ssti-03": {
+    "video_id": "EqVPy9s4CEQ",
+    "title": "Solving a real CTF challenge with one payload",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/ssti-03/output/ssti-short-03.mp4"
+  },
+  "ssti-04": {
+    "video_id": "qQR3v9metPk",
+    "title": "The sanitizer stripped my payload, so I rebuilt it",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/ssti-04/output/ssti-short-04.mp4"
+  },
+  "ssti-05": {
+    "video_id": "5SjO2X2Pf9M",
+    "title": "Hello, 49. What does that tell you?",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/ssti-05/output/ssti-short-05.mp4"
+  },
+  "dom-01": {
+    "video_id": "nXmR80lIo2k",
+    "title": "The attack your server logs will never show",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/dom-01/output/dom-short-01.mp4"
+  },
+  "dom-02": {
+    "video_id": "B-DyVT2Bhb4",
+    "title": "Three ways a DOM sink becomes an exploit",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/dom-02/output/dom-short-02.mp4"
+  },
+  "dom-03": {
+    "video_id": "rSVehbX5H78",
+    "title": "Source to sink: the one rule for DOM XSS",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/dom-03/output/dom-short-03.mp4"
+  },
+  "dom-04": {
+    "video_id": "i3HW70PlbpM",
+    "title": "This exploit failed. Why?",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/dom-04/output/dom-short-04.mp4"
+  },
+  "dom-05": {
+    "video_id": "m_a3UU4CVEw",
+    "title": "The dev patched it. Did it work?",
+    "privacy": "public",
+    "upload_status": "uploaded",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/dom-05/output/dom-short-05.mp4"
+  }
+}

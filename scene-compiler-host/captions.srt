@@ -1,0 +1,398 @@
+1
+00:00:00,000 --> 00:00:03,495
+A password reset form takes one field, the username.
+
+2
+00:00:03,495 --> 00:00:08,545
+Send it for carlos, but change one header, Host, to the attacker's domain.
+
+3
+00:00:08,545 --> 00:00:13,205
+The app builds the reset link from that header and mails it.
+
+4
+00:00:13,205 --> 00:00:19,808
+Carlos clicks, the token lands in the attacker's access log, and the attacker sets a
+new password.
+
+5
+00:00:19,808 --> 00:00:23,303
+The server did nothing wrong by its own logic.
+
+6
+00:00:23,303 --> 00:00:26,022
+It believed a header the client wrote.
+
+7
+00:00:26,317 --> 00:00:28,874
+The pattern has a paper trail.
+
+8
+00:00:28,874 --> 00:00:42,512
+CVE two thousand seventeen eight two nine five describes WordPress through four
+point seven point four building password reset mail from the Host header, classed as
+CWE six forty, weak password recovery.
+
+9
+00:00:42,512 --> 00:00:56,576
+In March two thousand twenty one, Dell patched iDRAC eight under CVE two thousand
+twenty one two one five one zero, where a forged Host could poison a web cache or
+trigger redirects.
+
+10
+00:00:56,576 --> 00:01:15,328
+And in October two thousand twenty one, TYPO3 shipped eleven point five point zero
+for CVE two thousand twenty one four one one one four, a regression where the
+trusted hosts setting stopped being checked and absolute URLs were built from the
+client's Host.
+
+11
+00:01:15,633 --> 00:01:20,586
+Picture an apartment building with one street address and a hundred mailboxes.
+
+12
+00:01:20,586 --> 00:01:28,840
+The envelope says apartment four B, and the mailroom slides it under that door
+without asking who wrote the envelope.
+
+13
+00:01:28,840 --> 00:01:30,904
+HTTP works the same way.
+
+14
+00:01:30,904 --> 00:01:39,571
+One IP address fronts a cache, a load balancer and several back ends, and the Host
+header is the apartment number.
+
+15
+00:01:39,571 --> 00:01:42,460
+Whoever writes the envelope picks the door.
+
+16
+00:01:42,767 --> 00:01:49,104
+HTTP one point one made Host mandatory, and every browser, proxy, and script can
+rewrite it.
+
+17
+00:01:49,104 --> 00:01:55,441
+PortSwigger's guidance is blunt: the flaw is the assumption that the header is not
+user controlled.
+
+18
+00:01:55,441 --> 00:02:00,986
+Cache, balancer, and app each read it, and none of them has to agree.
+
+19
+00:02:01,283 --> 00:02:04,292
+Password reset poisoning is the cleanest demonstration.
+
+20
+00:02:04,292 --> 00:02:12,027
+The app needs an absolute URL, so it reads Host, appends slash forgot password, and
+adds the token.
+
+21
+00:02:12,027 --> 00:02:18,044
+Nothing in that flow looks unusual, which is why the bug survives code review.
+
+22
+00:02:18,044 --> 00:02:26,640
+A single helper function, a single config line, and the domain in the mail belongs
+to whoever sent the request.
+
+23
+00:02:26,640 --> 00:02:33,086
+The link is correct, the token is real, and only the domain is the attacker's.
+
+24
+00:02:33,383 --> 00:02:38,148
+PortSwigger's basic password reset poisoning lab walks it end to end.
+
+25
+00:02:38,148 --> 00:02:42,913
+Request a reset for your own account and read the mail.
+
+26
+00:02:42,913 --> 00:02:45,945
+The link carries temp forgot password token.
+
+27
+00:02:45,945 --> 00:02:52,009
+In Repeater, swap Host for your exploit server, change username to carlos, and send.
+
+28
+00:02:52,009 --> 00:02:59,372
+Carlos clicks, your access log records the token, and you paste it into the genuine
+reset URL.
+
+29
+00:02:59,372 --> 00:03:01,538
+The mail was never forged.
+
+30
+00:03:01,538 --> 00:03:04,137
+Only the domain inside it moved.
+
+31
+00:03:04,137 --> 00:03:06,302
+One header from account takeover.
+
+32
+00:03:06,600 --> 00:03:07,450
+Quick check.
+
+33
+00:03:07,450 --> 00:03:15,954
+A front end validates Host against the app's own domain, but the framework prefers X
+Forwarded Host when it exists.
+
+34
+00:03:15,954 --> 00:03:18,505
+Which request poisons the reset link?
+
+35
+00:03:18,505 --> 00:03:19,355
+Six seconds.
+
+36
+00:03:25,355 --> 00:03:33,497
+Option two: a valid Host plus an attacker controlled forwarded host, because the
+second header never passed the same check.
+
+37
+00:03:33,497 --> 00:03:37,161
+The edge saw a valid Host and moved on.
+
+38
+00:03:37,467 --> 00:03:40,881
+Routing is the second half of the story.
+
+39
+00:03:40,881 --> 00:03:51,124
+In the authentication bypass lab, robots dot txt points at slash admin, and slash
+admin answers that the panel is for local users only.
+
+40
+00:03:51,124 --> 00:03:57,526
+Send the same request with Host localhost, and the back end treats you as local.
+
+41
+00:03:57,526 --> 00:04:02,648
+The access check was a string comparison against a header you control.
+
+42
+00:04:02,648 --> 00:04:06,915
+No password, no token, no exploit file, just a word.
+
+43
+00:04:06,915 --> 00:04:10,757
+One GET to slash admin slash delete removes carlos.
+
+44
+00:04:11,050 --> 00:04:12,987
+Push the same trick inward.
+
+45
+00:04:12,987 --> 00:04:20,734
+Replace Host with a Collaborator domain and watch the middleware fetch it, which
+proves the header drives an outbound request.
+
+46
+00:04:20,734 --> 00:04:28,868
+Then fuzz the last octet of one nine two dot one six eight dot zero from zero
+through two five five.
+
+47
+00:04:28,868 --> 00:04:37,390
+One address answers with a three zero two to slash admin, an intranet panel that was
+never meant to face the internet.
+
+48
+00:04:37,390 --> 00:04:41,651
+That is routing based SSRF, and the only input was Host.
+
+49
+00:04:41,950 --> 00:04:43,763
+Two parser tricks widen it.
+
+50
+00:04:43,763 --> 00:04:54,640
+Put an absolute URL in the request line, and some front ends validate the host from
+that URI and stop checking Host, so the back end routes wherever Host points.
+
+51
+00:04:54,640 --> 00:05:10,593
+And if the front end validates only the first request on a keep alive connection,
+send a harmless request with the real host, then the admin request with Host one
+nine two dot one six eight dot zero dot one down the same socket.
+
+52
+00:05:10,900 --> 00:05:14,241
+The last reset bug hides in the mail body.
+
+53
+00:05:14,241 --> 00:05:16,839
+This lab no longer mails a token.
+
+54
+00:05:16,839 --> 00:05:23,892
+It mails a new password, and it sanitises the rendered email with DOMPurify but not
+the raw HTML view.
+
+55
+00:05:23,892 --> 00:05:30,573
+The Host header accepts an arbitrary port, and that port is echoed inside a single
+quoted link attribute.
+
+56
+00:05:30,573 --> 00:05:40,225
+Put a quote and an anchor in the port, and everything after it, including the new
+password, becomes part of a URL to your exploit server.
+
+57
+00:05:40,225 --> 00:05:44,679
+The mail scanner fetches it, and the password lands in your log.
+
+58
+00:05:44,679 --> 00:05:49,133
+There is no token to steal; the password itself is the payload.
+
+59
+00:05:49,433 --> 00:05:52,085
+The cache is the next delivery system.
+
+60
+00:05:52,085 --> 00:06:00,797
+A cache stores a response under a key, often just the path, and serves it to
+everyone for the next minute or hour.
+
+61
+00:06:00,797 --> 00:06:04,206
+In the ambiguous requests lab, send two Host headers.
+
+62
+00:06:04,206 --> 00:06:12,918
+One hop trusts the first header and keeps the page, another trusts the second and
+writes your exploit server into a script tag.
+
+63
+00:06:12,918 --> 00:06:17,842
+Request it twice for a cache hit, and every visitor loads your JavaScript.
+
+64
+00:06:18,150 --> 00:06:21,886
+James Kettle's two thousand eighteen paper made this mainstream.
+
+65
+00:06:21,886 --> 00:06:28,944
+On Red Hat's homepage, a canary in X Forwarded Host appeared inside the Open Graph
+image URL.
+
+66
+00:06:28,944 --> 00:06:38,077
+On unity three d dot com, an X Host header rewrote a script import, and the Varnish
+cache served it to everyone.
+
+67
+00:06:38,077 --> 00:06:46,795
+On Goodhire, an X Forwarded Host pointing at a HubSpot site got Cloudflare to cache
+attacker JavaScript under the real domain.
+
+68
+00:06:46,795 --> 00:06:49,286
+One header family, three different caches.
+
+69
+00:06:49,583 --> 00:06:50,493
+Next check.
+
+70
+00:06:50,493 --> 00:07:02,776
+A CDN keys on path only, validates Host at the edge, and passes X Forwarded Host to
+the origin, which prints it in an Open Graph URL.
+
+71
+00:07:02,776 --> 00:07:05,505
+Which request gets an exploit cached?
+
+72
+00:07:05,505 --> 00:07:06,415
+Six seconds.
+
+73
+00:07:12,415 --> 00:07:20,534
+Option two: send the valid Host with an attacker forwarded host twice, fill the
+cache, then wait for visitors.
+
+74
+00:07:20,833 --> 00:07:22,478
+Audit with six probes.
+
+75
+00:07:22,478 --> 00:07:27,411
+Swap Host for a Collaborator domain and watch for an outbound fetch.
+
+76
+00:07:27,411 --> 00:07:32,345
+Send an absolute URI in the request line with a different Host.
+
+77
+00:07:32,345 --> 00:07:38,511
+Duplicate the Host header, then add X Forwarded Host, X Host, and X Original URL.
+
+78
+00:07:38,511 --> 00:07:46,734
+Fuzz the last octet of one nine two dot one six eight dot zero from zero through two
+five five.
+
+79
+00:07:46,734 --> 00:07:51,256
+And request a password reset with a forged Host every time.
+
+80
+00:07:51,550 --> 00:07:54,258
+The fix is configuration, not cleverness.
+
+81
+00:07:54,258 --> 00:08:01,027
+Never build absolute URLs from Host: set one canonical base URL and use relative
+links.
+
+82
+00:08:01,027 --> 00:08:05,991
+Validate Host against an allowlist, which is Django's allowed hosts setting.
+
+83
+00:08:05,991 --> 00:08:15,919
+Strip X Forwarded Host at the edge, route only to whitelisted upstreams, and keep
+internal admin virtual hosts off the public IP.
+
+84
+00:08:15,919 --> 00:08:20,883
+If the cache key omits the host, fix the cache too.
+
+85
+00:08:20,883 --> 00:08:25,396
+Then test that a forged Host is rejected, not reflected.
+
+86
+00:08:25,700 --> 00:08:29,865
+Every host header bug is a trust problem disguised as routing.
+
+87
+00:08:29,865 --> 00:08:35,923
+The client writes the envelope, and the cache, the balancer, and the app all read
+it.
+
+88
+00:08:35,923 --> 00:08:38,573
+Any disagreement between them is an exploit.
+
+89
+00:08:38,573 --> 00:08:44,253
+Validate the header, configure the base URL, and stop letting one string pick the
+door.
+
+90
+00:08:44,253 --> 00:08:49,175
+And make the cache key include the host, or none of it holds.

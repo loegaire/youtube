@@ -34,3 +34,32 @@ __pycache__/
 *.pyc
 *.log
 *~
+
+# ---- build/deps/artifacts (source-only repo) ----
+node_modules/
+dist/
+out/
+output/
+preview/
+*.mp4
+*.wav
+*.m4a
+*.mp3
+*.webm
+qa-*/
+qa_*/
+qa*/
+*.png
+*.jpg
+*.jpeg
+kaggle-tts/kernel-*/
+kaggle-tts/*.json
+kaggle-tts/manifest/
+.pi/
+*.so
+*.so.*
+__pycache__/
+
+# secrets (gog OAuth token exports)
+token.json
+client_secret*.json

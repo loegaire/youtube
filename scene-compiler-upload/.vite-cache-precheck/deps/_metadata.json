@@ -1,0 +1,15 @@
+{
+  "hash": "83d76db9",
+  "configHash": "cba415ae",
+  "lockfileHash": "e3b0c442",
+  "browserHash": "01433c53",
+  "optimized": {
+    "@motion-canvas/player": {
+      "src": "../../../xxe/node_modules/@motion-canvas/player/dist/main.js",
+      "file": "@motion-canvas_player.js",
+      "fileHash": "037d8cb5",
+      "needsInterop": false
+    }
+  },
+  "chunks": {}
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "pp-05-fix",
+  "duration": 55.3,
+  "span": 55.3,
+  "delta": 0.0,
+  "max_dB": -2.9,
+  "w": 1080,
+  "h": 1920,
+  "fps": "30/1",
+  "beats": [
+    {
+      "t": 6.64,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 21.01,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 36.5,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 50.88,
+      "edge": 0,
+      "caption_lines": 3
+    }
+  ],
+  "checks": {
+    "duration_ok": true,
+    "volume_ok": true,
+    "geom_ok": true,
+    "edge_ok": true,
+    "captions_ok": true
+  },
+  "pass": true
+}

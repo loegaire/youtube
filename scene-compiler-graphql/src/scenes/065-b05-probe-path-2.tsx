@@ -1,0 +1,5 @@
+// beat 65/274 · block05 · probe:path.2 · 2.05s
+import { makeBeatScene } from "../components";
+import { BLOCK } from "../stage/blocks/block05";
+
+export default makeBeatScene(BLOCK, 2, 19, "GRAPHQL EXPLAINED");

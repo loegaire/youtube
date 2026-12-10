@@ -1,0 +1,72 @@
+{
+ "voxcpm2": {
+  "wer": 0.044,
+  "hyp_head": "below again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 18.1
+ },
+ "qwen3_17b": {
+  "wer": 0.067,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 17.2
+ },
+ "qwen3_06b": {
+  "wer": 0.044,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 19.3
+ },
+ "zonos3": {
+  "wer": 0.022,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 17.9
+ },
+ "kitten2": {
+  "wer": 0.044,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 19.9
+ },
+ "outetts06": {
+  "wer": 0.333,
+  "hyp_head": "the whole damn piece this short paragraph is a stress test for 20 different voice models its listen for the nu",
+  "dur_s": 17.7
+ },
+ "ming05b": {
+  "wer": 0.044,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 16.1
+ },
+ "moss_nano": {
+  "wer": 0.044,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 18.2
+ },
+ "index25": {
+  "wer": 0.089,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 17.4
+ },
+ "spark": {
+  "wer": 0.044,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 18.5
+ },
+ "dia": {
+  "wer": 0.067,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 11.9
+ },
+ "vibevoice": {
+  "wer": 0.089,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 21.2
+ },
+ "omnivoice_tts": {
+  "wer": 0.067,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 19.0
+ },
+ "firered2": {
+  "wer": 0.267,
+  "hyp_head": "hello again hackers this short paragraph is a stress test for 20 different voice models listen for the number ",
+  "dur_s": 19.4
+ }
+}

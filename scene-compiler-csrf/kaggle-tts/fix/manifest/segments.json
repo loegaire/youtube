@@ -1,0 +1,14 @@
+[
+ {
+  "id": "002",
+  "text": "This is not a museum piece. In February two thousand seven, Symantec and Indiana University described drive by pharming: a malicious page rewrote the D.N.S. settings on home routers, and their informal study put up to fifty percent of home broadband users at risk. In September two thousand eighteen, researcher mik317 reported a Department of Defense C.S.R.F. that swapped a victim's email and then used forgot password for takeover. And in November two thousand twenty six, Mandiant published C.V.E. twenty twenty six one three one nine one four, a nine point three severity in an abandoned A.S.P. dot NET anti C.S.R.F. module, now on the known exploited list."
+ },
+ {
+  "id": "014a",
+  "text": "A Strict cookie needs a same site hop, and the labs hand you two. A comment confirmation page builds a redirect from the post id parameter, so dot dot slash walks from that gadget to slash my account slash change email, and the second request is same site with cookies attached. The sibling lab is blunter: a C.M.S. subdomain reflects a script tag, and that same site script opens a WebSocket to the chat and exfiltrates history. Referer checks fail the same way, either by deleting the header with a no referrer meta tag, or by hiding the trusted domain in a query string while a referrer policy of unsafe U.R.L. keeps it."
+ },
+ {
+  "id": "014b",
+  "text": "A cookie set to Strict needs a same site hop, and the labs hand you two. A comment confirmation page builds a redirect from the post id parameter, so dot dot slash walks from that gadget to slash my account slash change email, and the second request is same site with cookies attached. The sibling lab is blunter: a C.M.S. subdomain reflects a script tag, and that same site script opens a WebSocket to the chat and exfiltrates history. Referer checks fail the same way, either by deleting the header with a no referrer meta tag, or by hiding the trusted domain in a query string while a referrer policy of unsafe U.R.L. keeps it."
+ }
+]

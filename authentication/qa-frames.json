@@ -1,0 +1,308 @@
+[
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 7.183,
+"frame": 216
+},
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 15.803,
+"frame": 474
+},
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 25.285,
+"frame": 759
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 40.292,
+"frame": 1209
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 54.162,
+"frame": 1625
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 69.419,
+"frame": 2083
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 81.35,
+"frame": 2441
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 89.01,
+"frame": 2670
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 97.436,
+"frame": 2923
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 109.225,
+"frame": 3277
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 119.695,
+"frame": 3591
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 131.212,
+"frame": 3936
+},
+{
+"shot": "4",
+"scene": "02-enum",
+"t": 145.65,
+"frame": 4370
+},
+{
+"shot": "4",
+"scene": "02-enum",
+"t": 157.95,
+"frame": 4739
+},
+{
+"shot": "4",
+"scene": "02-enum",
+"t": 171.48,
+"frame": 5144
+},
+{
+"shot": "5",
+"scene": "02-enum",
+"t": 188.783,
+"frame": 5664
+},
+{
+"shot": "5",
+"scene": "02-enum",
+"t": 203.643,
+"frame": 6109
+},
+{
+"shot": "5",
+"scene": "02-enum",
+"t": 219.989,
+"frame": 6600
+},
+{
+"shot": "6",
+"scene": "03-quiz1",
+"t": 235.742,
+"frame": 7072
+},
+{
+"shot": "6",
+"scene": "03-quiz1",
+"t": 247.512,
+"frame": 7425
+},
+{
+"shot": "6",
+"scene": "03-quiz1",
+"t": 260.459,
+"frame": 7814
+},
+{
+"shot": "7",
+"scene": "04-mfa",
+"t": 275.167,
+"frame": 8255
+},
+{
+"shot": "7",
+"scene": "04-mfa",
+"t": 287.167,
+"frame": 8615
+},
+{
+"shot": "7",
+"scene": "04-mfa",
+"t": 300.367,
+"frame": 9011
+},
+{
+"shot": "8",
+"scene": "04-mfa",
+"t": 314.683,
+"frame": 9440
+},
+{
+"shot": "8",
+"scene": "04-mfa",
+"t": 326.103,
+"frame": 9783
+},
+{
+"shot": "8",
+"scene": "04-mfa",
+"t": 338.665,
+"frame": 10160
+},
+{
+"shot": "9",
+"scene": "05-reset",
+"t": 354.725,
+"frame": 10642
+},
+{
+"shot": "9",
+"scene": "05-reset",
+"t": 368.515,
+"frame": 11055
+},
+{
+"shot": "9",
+"scene": "05-reset",
+"t": 383.684,
+"frame": 11511
+},
+{
+"shot": "10",
+"scene": "05-reset",
+"t": 403.617,
+"frame": 12109
+},
+{
+"shot": "10",
+"scene": "05-reset",
+"t": 420.917,
+"frame": 12628
+},
+{
+"shot": "10",
+"scene": "05-reset",
+"t": 439.947,
+"frame": 13198
+},
+{
+"shot": "11",
+"scene": "05-reset",
+"t": 455.308,
+"frame": 13659
+},
+{
+"shot": "11",
+"scene": "05-reset",
+"t": 465.438,
+"frame": 13963
+},
+{
+"shot": "11",
+"scene": "05-reset",
+"t": 476.581,
+"frame": 14297
+},
+{
+"shot": "12",
+"scene": "06-detect",
+"t": 490.683,
+"frame": 14721
+},
+{
+"shot": "12",
+"scene": "06-detect",
+"t": 502.743,
+"frame": 15082
+},
+{
+"shot": "12",
+"scene": "06-detect",
+"t": 516.009,
+"frame": 15480
+},
+{
+"shot": "13",
+"scene": "06-detect",
+"t": 529.892,
+"frame": 15897
+},
+{
+"shot": "13",
+"scene": "06-detect",
+"t": 540.762,
+"frame": 16223
+},
+{
+"shot": "13",
+"scene": "06-detect",
+"t": 552.719,
+"frame": 16582
+},
+{
+"shot": "14",
+"scene": "06-detect",
+"t": 569.083,
+"frame": 17072
+},
+{
+"shot": "14",
+"scene": "06-detect",
+"t": 583.503,
+"frame": 17505
+},
+{
+"shot": "14",
+"scene": "06-detect",
+"t": 599.365,
+"frame": 17981
+},
+{
+"shot": "15",
+"scene": "07-quiz2",
+"t": 615.475,
+"frame": 18464
+},
+{
+"shot": "15",
+"scene": "07-quiz2",
+"t": 627.885,
+"frame": 18837
+},
+{
+"shot": "15",
+"scene": "07-quiz2",
+"t": 641.536,
+"frame": 19246
+},
+{
+"shot": "16",
+"scene": "08-recap",
+"t": 653.075,
+"frame": 19592
+},
+{
+"shot": "16",
+"scene": "08-recap",
+"t": 660.965,
+"frame": 19829
+},
+{
+"shot": "16",
+"scene": "08-recap",
+"t": 669.644,
+"frame": 20089
+}
+]

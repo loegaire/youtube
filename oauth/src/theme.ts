@@ -39,7 +39,6 @@ export const C = {
   input: "#F0786E",
   payload: "#F0786E",
   code: "#B3D8C2",
-  token: "#D8BE73",
   file: "#B3D8C2",
   danger: "#F0786E",
   safe: "#8CCB9A",
@@ -48,6 +47,8 @@ export const C = {
   silver: "#9EA8A0",
   header: "#F0786E", // traffic dot 1
   sig: "#D8BE73",
+  // scene-compiler continuity accent (carried element from the previous beat)
+  highlight: "#FFD98E",
 } as const;
 
 // Semantic roles (house convention, see idor)

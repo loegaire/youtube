@@ -1,0 +1,78 @@
+[
+  {
+    "id": "001",
+    "text": "A password reset form takes one field, the username. Send it for carlos, but change one header, Host, to the attacker's domain. The app builds the reset link from that header and mails it. Carlos clicks, the token lands in the attacker's access log, and the attacker sets a new password. The server did nothing wrong by its own logic. It believed a header the client wrote."
+  },
+  {
+    "id": "002",
+    "text": "The pattern has a paper trail. C.V.E. two thousand seventeen eight two nine five describes WordPress through four point seven point four building password reset mail from the Host header, classed as C.W.E. six forty, weak password recovery. In March two thousand twenty one, Dell patched eye drack eight under C.V.E. two thousand twenty one two one five one zero, where a forged Host could poison a web cache or trigger redirects. And in October two thousand twenty one, T.Y.P.O. three shipped eleven point five point zero for C.V.E. two thousand twenty one four one one one four, a regression where the trusted hosts setting stopped being checked and absolute U.R.L.s were built from the client's Host."
+  },
+  {
+    "id": "003",
+    "text": "Picture an apartment building with one street address and a hundred mailboxes. The envelope says apartment four B, and the mailroom slides it under that door without asking who wrote the envelope. H.T.T.P. works the same way. One I.P. address fronts a cache, a load balancer and several back ends, and the Host header is the apartment number. Whoever writes the envelope picks the door."
+  },
+  {
+    "id": "004",
+    "text": "H.T.T.P. one point one made Host mandatory, and every browser, proxy, and script can rewrite it. PortSwigger's guidance is blunt: the flaw is the assumption that the header is not user controlled. Cache, balancer, and app each read it, and none of them has to agree."
+  },
+  {
+    "id": "005",
+    "text": "Password reset poisoning is the cleanest demonstration. The app needs an absolute U.R.L., so it reads Host, appends slash forgot password, and adds the token. Nothing in that flow looks unusual, which is why the bug survives code review. A single helper function, a single config line, and the domain in the mail belongs to whoever sent the request. The link is correct, the token is real, and only the domain is the attacker's."
+  },
+  {
+    "id": "006",
+    "text": "PortSwigger's basic password reset poisoning lab walks it end to end. Request a reset for your own account and read the mail. The link carries temp forgot password token. In Repeater, swap Host for your exploit server, change username to carlos, and send. Carlos clicks, your access log records the token, and you paste it into the genuine reset U.R.L. The mail was never forged. Only the domain inside it moved. One header from account takeover."
+  },
+  {
+    "id": "007",
+    "text": "Quick check. A front end validates Host against the app's own domain, but the framework prefers X Forwarded Host when it exists. Which request poisons the reset link? Six seconds."
+  },
+  {
+    "id": "008",
+    "text": "Option two: a valid Host plus an attacker controlled forwarded host, because the second header never passed the same check. The edge saw a valid Host and moved on."
+  },
+  {
+    "id": "009",
+    "text": "Routing is the second half of the story. In the authentication bypass lab, robots dot txt points at slash admin, and slash admin answers that the panel is for local users only. Send the same request with Host localhost, and the back end treats you as local. The access check was a string comparison against a header you control. No password, no token, no exploit file, just a word. One GET to slash admin slash delete removes carlos."
+  },
+  {
+    "id": "010",
+    "text": "Push the same trick inward. Replace Host with a Collaborator domain and watch the middleware fetch it, which proves the header drives an outbound request. Then fuzz the last octet of one nine two dot one six eight dot zero from zero through two five five. One address answers with a three zero two to slash admin, an intranet panel that was never meant to face the internet. That is routing based S.S.R.F., and the only input was Host."
+  },
+  {
+    "id": "011",
+    "text": "Two parser tricks widen it. Put an absolute U.R.L. in the request line, and some front ends validate the host from that U.R.I. and stop checking Host, so the back end routes wherever Host points. And if the front end validates only the first request on a keep alive connection, send a harmless request with the real host, then the admin request with Host one nine two dot one six eight dot zero dot one down the same socket."
+  },
+  {
+    "id": "012",
+    "text": "The last reset bug hides in the mail body. This lab no longer mails a token. It mails a new password, and it sanitises the rendered email with DOM Purify but not the raw H.T.M.L. view. The Host header accepts an arbitrary port, and that port is echoed inside a single quoted link attribute. Put a quote and an anchor in the port, and everything after it, including the new password, becomes part of a U.R.L. to your exploit server. The mail scanner fetches it, and the password lands in your log. There is no token to steal; the password itself is the payload."
+  },
+  {
+    "id": "013",
+    "text": "The cache is the next delivery system. A cache stores a response under a key, often just the path, and serves it to everyone for the next minute or hour. In the ambiguous requests lab, send two Host headers. One hop trusts the first header and keeps the page, another trusts the second and writes your exploit server into a script tag. Request it twice for a cache hit, and every visitor loads your JavaScript."
+  },
+  {
+    "id": "014",
+    "text": "James Kettle's two thousand eighteen paper made this mainstream. On Red Hat's homepage, a canary in X Forwarded Host appeared inside the Open Graph image U.R.L. On unity three d dot com, an X Host header rewrote a script import, and the Varnish cache served it to everyone. On Good hire, an X Forwarded Host pointing at a HubSpot site got Cloudflare to cache attacker JavaScript under the real domain. One header family, three different caches."
+  },
+  {
+    "id": "015",
+    "text": "Next check. A C.D.N. keys on path only, validates Host at the edge, and passes X Forwarded Host to the origin, which prints it in an Open Graph U.R.L. Which request gets an exploit cached? Six seconds."
+  },
+  {
+    "id": "016",
+    "text": "Option two: send the valid Host with an attacker forwarded host twice, fill the cache, then wait for visitors."
+  },
+  {
+    "id": "017",
+    "text": "Audit with six probes. Swap Host for a Collaborator domain and watch for an outbound fetch. Send an absolute U.R.I. in the request line with a different Host. Duplicate the Host header, then add X Forwarded Host, X Host, and X Original U.R.L. Fuzz the last octet of one nine two dot one six eight dot zero from zero through two five five. And request a password reset with a forged Host every time."
+  },
+  {
+    "id": "018",
+    "text": "The fix is configuration, not cleverness. Never build absolute U.R.L.s from Host: set one canonical base U.R.L. and use relative links. Validate Host against an allowlist, which is Django's allowed hosts setting. Strip X Forwarded Host at the edge, route only to whitelisted upstreams, and keep internal admin virtual hosts off the public I.P.. If the cache key omits the host, fix the cache too. Then test that a forged Host is rejected, not reflected."
+  },
+  {
+    "id": "019",
+    "text": "Every host header bug is a trust problem disguised as routing. The client writes the envelope, and the cache, the balancer, and the app all read it. Any disagreement between them is an exploit. Validate the header, configure the base U.R.L., and stop letting one string pick the door. And make the cache key include the host, or none of it holds."
+  }
+]

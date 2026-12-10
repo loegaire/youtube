@@ -1,0 +1,4399 @@
+{
+ "script": "../portswigger-series/scripts/oauth/script.md",
+ "captions": "captions.srt",
+ "series": "OAUTH EXPLAINED",
+ "version": 4,
+ "standard": "SCALE: one scene file per beat; 6-10 specialised components staged per block; every beat reveals NEW material. Stage strings come only from the VISUAL line or recorded plan_sources.",
+ "blocks": [
+  {
+   "part": 1,
+   "zone": "FULL",
+   "name": "Cold open: signing in as Carlos with your own OAuth token",
+   "chapter": "1 · COLD OPEN",
+   "context": "PortSwigger · wiener:peter · carlos@carlos-montoya.net",
+   "layout": "b01",
+   "elements": [
+    {
+     "id": "lab",
+     "type": "LabCard",
+     "frame": {
+      "x": -585.3,
+      "y": -287.5,
+      "w": 569.3,
+      "h": 285
+     },
+     "data": {
+      "title": "Lab: Authentication bypass via OAuth implicit flow",
+      "difficulty": "APPRENTICE",
+      "line": "allow users to log in with their social media account",
+      "context": "(a PortSwigger practice lab)",
+      "creds": "wiener:peter",
+      "cta": "ACCESS THE LAB"
+     }
+    },
+    {
+     "id": "login",
+     "type": "BrowserPage",
+     "frame": {
+      "x": 0.0,
+      "y": -287.5,
+      "w": 569.3,
+      "h": 285
+     },
+     "data": {
+      "url": "https://LAB-ID.web-security-academy.net/my-account",
+      "title": "My Account",
+      "lines": [
+       "Log in with social media",
+       "Username   wiener",
+       "Password   ********"
+      ],
+      "tag": "wiener:peter"
+     }
+    },
+    {
+     "id": "hist",
+     "type": "HttpHistory",
+     "frame": {
+      "x": 585.3,
+      "y": -287.5,
+      "w": 569.3,
+      "h": 285
+     },
+     "data": {
+      "caption": "proxy · HTTP history",
+      "ordered": true,
+      "rows": [
+       {
+        "method": "GET",
+        "path": "/auth?client_id=...&redirect_uri=...&response_type=token",
+        "status": "302",
+        "note": "#access_token"
+       },
+       {
+        "method": "GET",
+        "path": "/me",
+        "status": "200",
+        "note": "profile fields"
+       },
+       {
+        "method": "POST",
+        "path": "/authenticate",
+        "status": "302",
+        "note": "session cookie"
+       },
+       {
+        "method": "GET",
+        "path": "/my-account",
+        "status": "200",
+        "note": "Signed in as: wiener"
+       }
+      ]
+     }
+    },
+    {
+     "id": "body",
+     "type": "RequestEditor",
+     "frame": {
+      "x": -585.3,
+      "y": -16.0,
+      "w": 569.3,
+      "h": 230
+     },
+     "data": {
+      "title": "POST /authenticate",
+      "method": "POST",
+      "path": "/authenticate",
+      "lines": [
+       "{\"email\": \"wiener@normal-user.net\",",
+       " \"username\": \"wiener\",",
+       " \"token\": \"4f9c8a...\"}"
+      ],
+      "edit": {
+       "at": 0,
+       "label": "email → carlos@carlos-montoya.net"
+      }
+     }
+    },
+    {
+     "id": "token",
+     "type": "TokenCard",
+     "frame": {
+      "x": 0.0,
+      "y": -16.0,
+      "w": 569.3,
+      "h": 230
+     },
+     "data": {
+      "title": "ACCESS TOKEN",
+      "token": "4f9c8a...",
+      "note": "Signed in as: carlos",
+      "chips": [
+       {
+        "k": "username",
+        "v": "wiener"
+       },
+       {
+        "k": "email",
+        "v": "wiener@normal-user.net"
+       },
+       {
+        "k": "status",
+        "v": "valid",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "steps",
+     "type": "StepLadder",
+     "frame": {
+      "x": 585.3,
+      "y": -16.0,
+      "w": 569.3,
+      "h": 230
+     },
+     "data": {
+      "title": "request path",
+      "steps": [
+       {
+        "n": "1",
+        "label": "Log in with social media"
+       },
+       {
+        "n": "2",
+        "label": "POST /authenticate"
+       },
+       {
+        "n": "3",
+        "label": "Signed in as: carlos",
+        "flag": true
+       }
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "lab",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "login",
+     "reveal": "url",
+     "focus": "url",
+     "kind": "wipe",
+     "shot": "push-l",
+     "trans": "sweep"
+    },
+    {
+     "el": "hist",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "sweep",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "hist",
+      "body"
+     ]
+    },
+    {
+     "el": "body",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "push-r",
+     "trans": "push"
+    },
+    {
+     "el": "body",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "type",
+     "shot": "top",
+     "trans": "glide"
+    },
+    {
+     "el": "token",
+     "reveal": "token",
+     "focus": "token",
+     "kind": "stamp",
+     "shot": "drift",
+     "trans": "push"
+    },
+    {
+     "el": "token",
+     "reveal": "note",
+     "focus": "note",
+     "kind": "reveal",
+     "shot": "bottom",
+     "trans": "glide"
+    },
+    {
+     "el": "steps",
+     "reveal": "step.0",
+     "focus": "step.0",
+     "kind": "slide",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "steps",
+      "lab"
+     ]
+    },
+    {
+     "el": "steps",
+     "reveal": "step.1",
+     "focus": "step.1",
+     "kind": "slide",
+     "shot": "wide",
+     "trans": "glide"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-implicit",
+     "publisher": "PortSwigger Web Security Academy",
+     "title": "Lab: Authentication bypass via OAuth implicit flow",
+     "author": "PortSwigger",
+     "date": "",
+     "url": "https://portswigger.net/web-security/oauth/lab-oauth-authentication-bypass-via-oauth-implicit-flow",
+     "evidence": [
+      "Lab: Authentication bypass via OAuth implicit flow",
+      "APPRENTICE",
+      "This lab uses an OAuth service to allow users to log in with their social media account. Flawed validation by the client application makes it possible for an attacker to log in to other users' accounts without knowing their password.",
+      "You can log in with your own social media account using the following credentials: wiener:peter",
+      "ACCESS THE LAB"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 1,
+   "zone": "FULL",
+   "name": "Real-world impact: Booking.com, Azure AD nOAuth, and Grammarly",
+   "chapter": "2 · THE FLAW",
+   "context": "Booking.com · 2 March 2023 · Descope · 20 June 2023 · Grammarly · Vidio · Bukalapak · 24 October 2023",
+   "layout": "b02b",
+   "elements": [
+    {
+     "id": "booking",
+     "type": "ArticleCard",
+     "frame": {
+      "x": -585.3,
+      "y": -250.0,
+      "w": 569.3,
+      "h": 360
+     },
+     "data": {
+      "source": "Salt Labs",
+      "date": "2 March 2023",
+      "kicker": "BOOKING.COM · OAUTH RESEARCH",
+      "headline": "Traveling with OAuth — Account Takeover on Booking.com",
+      "lines": [
+       "Security gap 2 — open redirection"
+      ]
+     }
+    },
+    {
+     "id": "noauth",
+     "type": "ArticleCard",
+     "frame": {
+      "x": 0.0,
+      "y": -250.0,
+      "w": 569.3,
+      "h": 360
+     },
+     "data": {
+      "source": "Descope",
+      "date": "20 June 2023",
+      "kicker": "AZURE AD · nOAUTH",
+      "headline": "nOAuth: How Microsoft OAuth Misconfiguration Can Lead to Full Account Takeover",
+      "lines": [
+       "email claim is both mutable and unverified"
+      ]
+     }
+    },
+    {
+     "id": "grammarly",
+     "type": "ArticleCard",
+     "frame": {
+      "x": 585.3,
+      "y": -250.0,
+      "w": 569.3,
+      "h": 360
+     },
+     "data": {
+      "source": "Salt Labs",
+      "date": "24 October 2023",
+      "kicker": "GRAMMARLY · OAUTH RESEARCH",
+      "headline": "Oh-Auth — Abusing OAuth to take over millions of accounts",
+      "lines": [
+       "no audience check"
+      ]
+     }
+    },
+    {
+     "id": "dates",
+     "type": "TimelineBand",
+     "frame": {
+      "x": 0.0,
+      "y": 24.0,
+      "w": 1740.0,
+      "h": 160
+     },
+     "data": {
+      "caption": "disclosure order",
+      "events": [
+       {
+        "date": "2 March 2023",
+        "label": "Booking.com",
+        "sub": "Salt Labs"
+       },
+       {
+        "date": "20 June 2023",
+        "label": "Azure AD nOAuth",
+        "sub": "Descope"
+       },
+       {
+        "date": "24 October 2023",
+        "label": "Grammarly",
+        "sub": "Salt Labs"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rail",
+     "type": "SourceRail",
+     "frame": {
+      "x": -439.0,
+      "y": 183.0,
+      "w": 862.0,
+      "h": 130
+     },
+     "data": {
+      "title": "disclosures",
+      "sources": [
+       {
+        "name": "Booking.com",
+        "date": "2 March 2023",
+        "tag": "Salt Labs"
+       },
+       {
+        "name": "Azure AD nOAuth",
+        "date": "20 June 2023",
+        "tag": "Descope"
+       },
+       {
+        "name": "Grammarly",
+        "date": "24 October 2023",
+        "tag": "Salt Labs"
+       }
+      ]
+     }
+    },
+    {
+     "id": "endc",
+     "type": "StampCard",
+     "frame": {
+      "x": 439.0,
+      "y": 183.0,
+      "w": 862.0,
+      "h": 130
+     },
+     "data": {
+      "stamp": "hundreds of millions",
+      "sub": "of accounts",
+      "color": "#F0786E"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "booking",
+     "reveal": "masthead",
+     "focus": "masthead",
+     "kind": "stamp",
+     "shot": "wide",
+     "trans": "pulse",
+     "dur": 6
+    },
+    {
+     "el": "booking",
+     "reveal": "headline",
+     "focus": "headline",
+     "kind": "reveal",
+     "shot": "push-l",
+     "trans": "glide",
+     "dur": 4
+    },
+    {
+     "el": "booking",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "glide",
+     "visible": [
+      "booking",
+      "noauth"
+     ],
+     "dur": 3
+    },
+    {
+     "el": "noauth",
+     "reveal": "masthead",
+     "focus": "masthead",
+     "kind": "stamp",
+     "shot": "push-r",
+     "trans": "push",
+     "dur": 6
+    },
+    {
+     "el": "noauth",
+     "reveal": "headline",
+     "focus": "headline",
+     "kind": "reveal",
+     "shot": "top",
+     "trans": "glide",
+     "dur": 4
+    },
+    {
+     "el": "noauth",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "reveal",
+     "shot": "drift",
+     "trans": "glide",
+     "dur": 3
+    },
+    {
+     "el": "grammarly",
+     "reveal": "masthead",
+     "focus": "masthead",
+     "kind": "stamp",
+     "shot": "bottom",
+     "trans": "push",
+     "dur": 6
+    },
+    {
+     "el": "grammarly",
+     "reveal": "headline",
+     "focus": "headline",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "glide",
+     "visible": [
+      "grammarly",
+      "dates"
+     ],
+     "dur": 4
+    },
+    {
+     "el": "grammarly",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide",
+     "dur": 3
+    },
+    {
+     "el": "dates",
+     "reveal": "card.0",
+     "focus": "card.0",
+     "kind": "stamp",
+     "shot": "push-l",
+     "trans": "push",
+     "dur": 2
+    },
+    {
+     "el": "dates",
+     "reveal": "card.1",
+     "focus": "card.1",
+     "kind": "stamp",
+     "shot": "macro",
+     "trans": "pulse",
+     "visible": [
+      "dates",
+      "rail"
+     ],
+     "dur": 2
+    },
+    {
+     "el": "rail",
+     "reveal": "src.0",
+     "focus": "src.0",
+     "kind": "sweep",
+     "shot": "push-r",
+     "trans": "sweep",
+     "dur": 2
+    },
+    {
+     "el": "endc",
+     "reveal": "stamp",
+     "focus": "stamp",
+     "kind": "stamp",
+     "shot": "top",
+     "trans": "push",
+     "dur": 3
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "salt-booking",
+     "publisher": "Salt Labs",
+     "title": "Traveling with OAuth — Account Takeover on Booking.com",
+     "author": "Aviad Carmel",
+     "date": "2023-03-02",
+     "url": "https://salt.security/blog/traveling-with-oauth-account-takeover-on-booking-com",
+     "evidence": [
+      "Traveling with OAuth — Account Takeover on Booking.com",
+      "2 March 2023",
+      "Security gap 1 — not allowing a unique path",
+      "Security gap 2 — open redirection"
+     ]
+    },
+    {
+     "id": "descope-noauth",
+     "publisher": "Descope",
+     "title": "nOAuth: How Microsoft OAuth Misconfiguration Can Lead to Full Account Takeover",
+     "author": "Omer Cohen",
+     "date": "2023-06-20",
+     "url": "https://www.descope.com/blog/post/noauth",
+     "evidence": [
+      "nOAuth: How Microsoft OAuth Misconfiguration Can Lead to Full Account Takeover",
+      "Company Updates",
+      "20 June 2023"
+     ]
+    },
+    {
+     "id": "salt-ohauth",
+     "publisher": "Salt Labs",
+     "title": "Oh-Auth — Abusing OAuth to take over millions of accounts",
+     "author": "Aviad Carmel",
+     "date": "2023-10-24",
+     "url": "https://salt.security/blog/oh-auth-abusing-oauth-to-take-over-millions-of-accounts",
+     "evidence": [
+      "Oh-Auth — Abusing OAuth to take over millions of accounts",
+      "24 October 2023"
+     ]
+    },
+    {
+     "id": "msrc-nosauth",
+     "publisher": "Microsoft Security Response Center",
+     "title": "Potential Risk of Privilege Escalation in Azure AD Applications",
+     "author": "MSRC",
+     "date": "2023-06-20",
+     "url": "https://www.microsoft.com/en-us/msrc/blog/2023/06/potential-risk-of-privilege-escalation-in-azure-ad-applications",
+     "evidence": [
+      "Potential Risk of Privilege Escalation in Azure AD Applications",
+      "June 20, 2023",
+      "An attacker can falsify the email claim in tokens issued to applications."
+     ]
+    }
+   ]
+  },
+  {
+   "part": 1,
+   "zone": "L/R SPLIT",
+   "name": "Building The OAuth Dance and the hotel valet key",
+   "chapter": "3 · THE DANCE",
+   "context": "The OAuth Dance · RFC 6749 · User -> Client app -> OAuth provider -> Consent -> Token",
+   "layout": "b03",
+   "elements": [
+    {
+     "id": "dance",
+     "type": "DanceBand",
+     "frame": {
+      "x": 0.0,
+      "y": -300.0,
+      "w": 1740.0,
+      "h": 260
+     },
+     "data": {
+      "title": "The OAuth Dance (RFC 6749)",
+      "nodes": [
+       "User",
+       "Client app",
+       "OAuth provider",
+       "Consent",
+       "Token",
+       "Client uses token"
+      ]
+     }
+    },
+    {
+     "id": "valet",
+     "type": "KeyringScene",
+     "frame": {
+      "x": -439.0,
+      "y": -41.0,
+      "w": 862.0,
+      "h": 230
+     },
+     "data": {
+      "master": {
+       "label": "MASTER KEY",
+       "sub": "your password"
+      },
+      "valet": {
+       "label": "VALET KEY",
+       "sub": "an access token"
+      },
+      "scopes": [
+       {
+        "name": "glovebox",
+        "allowed": true
+       },
+       {
+        "name": "trunk",
+        "allowed": false
+       },
+       {
+        "name": "ignition",
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "request",
+     "type": "RequestEditor",
+     "frame": {
+      "x": 439.0,
+      "y": -41.0,
+      "w": 862.0,
+      "h": 230
+     },
+     "data": {
+      "title": "GET /api/contacts",
+      "method": "GET",
+      "path": "/api/contacts",
+      "lines": [
+       "scope=contacts.readonly",
+       "Authorization: Bearer ***"
+      ]
+     }
+    },
+    {
+     "id": "consent",
+     "type": "ConsentSheet",
+     "frame": {
+      "x": -585.3,
+      "y": 173.0,
+      "w": 569.3,
+      "h": 170
+     },
+     "data": {
+      "app": "calendar app",
+      "scopes": [
+       "contacts.readonly"
+      ]
+     }
+    },
+    {
+     "id": "scopes",
+     "type": "ScopeMatrix",
+     "frame": {
+      "x": 0.0,
+      "y": 173.0,
+      "w": 569.3,
+      "h": 170
+     },
+     "data": {
+      "title": "scope=contacts.readonly",
+      "cols": [
+       "contacts",
+       "calendar",
+       "profile"
+      ],
+      "rows": [
+       {
+        "scope": "contacts.readonly",
+        "cells": [
+         "ALLOW",
+         "BLOCK",
+         "BLOCK"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "journey",
+     "type": "TokenJourney",
+     "frame": {
+      "x": 585.3,
+      "y": 173.0,
+      "w": 569.3,
+      "h": 170
+     },
+     "data": {
+      "title": "The OAuth Dance",
+      "stops": [
+       {
+        "label": "User",
+        "tone": "mint"
+       },
+       {
+        "label": "Client app",
+        "tone": "mint"
+       },
+       {
+        "label": "OAuth provider",
+        "tone": "amber"
+       },
+       {
+        "label": "Consent",
+        "tone": "amber"
+       },
+       {
+        "label": "Token",
+        "tone": "amber"
+       },
+       {
+        "label": "Client uses token",
+        "tone": "mint"
+       }
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "dance",
+     "reveal": "node.0",
+     "focus": "node.0",
+     "kind": "snap",
+     "shot": "wide",
+     "trans": "pulse"
+    },
+    {
+     "el": "dance",
+     "reveal": "node.1",
+     "focus": "node.1",
+     "kind": "snap",
+     "shot": "push-l",
+     "trans": "pulse"
+    },
+    {
+     "el": "valet",
+     "reveal": "master",
+     "focus": "master",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "valet",
+      "request"
+     ]
+    },
+    {
+     "el": "valet",
+     "reveal": "valet",
+     "focus": "valet",
+     "kind": "slide",
+     "shot": "push-r",
+     "trans": "glide"
+    },
+    {
+     "el": "request",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "consent",
+     "reveal": "scope.0",
+     "focus": "scope.0",
+     "kind": "snap",
+     "shot": "drift",
+     "trans": "push"
+    },
+    {
+     "el": "scopes",
+     "reveal": "scope.0",
+     "focus": "scope.0",
+     "kind": "sweep",
+     "shot": "bottom",
+     "trans": "sweep"
+    },
+    {
+     "el": "journey",
+     "reveal": "stop.0",
+     "focus": "stop.0",
+     "kind": "snap",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "journey",
+      "dance"
+     ]
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-rfc6749",
+     "publisher": "IETF",
+     "title": "RFC 6749 — The OAuth 2.0 Authorization Framework",
+     "author": "Hardt",
+     "date": "October 2012",
+     "url": "https://www.rfc-editor.org/rfc/rfc6749",
+     "evidence": [
+      "RFC 6749",
+      "The OAuth 2.0 Authorization Framework",
+      "authorization, never authentication",
+      "The authorization server issues an access token"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 1,
+   "zone": "LOWER THIRD",
+   "name": "Authorization versus authentication confusion",
+   "chapter": "4 · PERMISSION ≠ IDENTITY",
+   "context": "authorization != authentication · OIDC signed ID token",
+   "layout": "b04",
+   "elements": [
+    {
+     "id": "dance",
+     "type": "DanceBand",
+     "frame": {
+      "x": 0.0,
+      "y": -310.0,
+      "w": 1740.0,
+      "h": 240
+     },
+     "data": {
+      "title": "The OAuth Dance · PortSwigger",
+      "nodes": [
+       "User",
+       "Client app",
+       "OAuth provider",
+       "Consent",
+       "Token",
+       "Client uses token"
+      ],
+      "flaws": [
+       {
+        "at": 4,
+        "label": "Token -> Client uses token"
+       }
+      ],
+      "highlight": 4
+     }
+    },
+    {
+     "id": "gate",
+     "type": "GateScene",
+     "frame": {
+      "x": -439.0,
+      "y": -56.0,
+      "w": 862.0,
+      "h": 240
+     },
+     "data": {
+      "token": {
+       "label": "Access Token",
+       "sub": "opaque string: \"what may be accessed\""
+      },
+      "slot": "Identity Card",
+      "id": {
+       "label": "OpenID Connect (OIDC) Signed ID Token",
+       "sub": "who is at the keyboard"
+      },
+      "banner": "authorization"
+     }
+    },
+    {
+     "id": "claims",
+     "type": "ClaimTable",
+     "frame": {
+      "x": 439.0,
+      "y": -56.0,
+      "w": 862.0,
+      "h": 240
+     },
+     "data": {
+      "title": "what the token proves",
+      "rows": [
+       {
+        "claim": "access_token",
+        "value": "what may be accessed",
+        "trust": "ok"
+       },
+       {
+        "claim": "identity",
+        "value": "who is at the keyboard",
+        "trust": "bad"
+       },
+       {
+        "claim": "OIDC",
+        "value": "signed ID Token",
+        "trust": "ok"
+       }
+      ]
+     }
+    },
+    {
+     "id": "jwt",
+     "type": "JwtInspector",
+     "frame": {
+      "x": -585.3,
+      "y": 168.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "title": "OpenID Connect signed ID Token",
+      "segs": [
+       {
+        "label": "HEADER",
+        "text": "OpenID Connect (OIDC) Signed ID Token",
+        "color": "#8CCB9A"
+       },
+       {
+        "label": "PAYLOAD",
+        "text": "who is at the keyboard",
+        "color": "#D8BE73"
+       },
+       {
+        "label": "SIGNATURE",
+        "text": "signed",
+        "color": "#FFD98E"
+       }
+      ],
+      "claims": [
+       {
+        "k": "identity",
+        "v": "who is at the keyboard"
+       },
+       {
+        "k": "permission",
+        "v": "what may be accessed"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rule",
+     "type": "RuleBanner",
+     "frame": {
+      "x": 0.0,
+      "y": 168.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "tag": "root flaw",
+      "text": "Root flaw: treating a delegated permission ticket as proof of user identity"
+     }
+    },
+    {
+     "id": "lanes",
+     "type": "GateSimulator",
+     "frame": {
+      "x": 585.3,
+      "y": 168.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "title": "who is at the keyboard",
+      "gate": "identity proof",
+      "lanes": [
+       {
+        "name": "Access Token",
+        "detail": "opaque string",
+        "verdict": "DENY"
+       },
+       {
+        "name": "OIDC Signed ID Token",
+        "detail": "signed",
+        "verdict": "ALLOW"
+       }
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "dance",
+     "reveal": "node.4",
+     "focus": "node.4",
+     "kind": "pulse",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "gate",
+     "reveal": "token",
+     "focus": "token",
+     "kind": "slide",
+     "shot": "push-l",
+     "trans": "push"
+    },
+    {
+     "el": "claims",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "claims",
+      "jwt"
+     ]
+    },
+    {
+     "el": "rule",
+     "reveal": "text",
+     "focus": "text",
+     "kind": "wipe",
+     "shot": "push-r",
+     "trans": "sweep"
+    },
+    {
+     "el": "lanes",
+     "reveal": "lane.0",
+     "focus": "lane.0",
+     "kind": "stamp",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "jwt",
+     "reveal": "seg.0",
+     "focus": "seg.0",
+     "kind": "wipe",
+     "shot": "drift",
+     "trans": "sweep"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-rfc6749-b",
+     "publisher": "IETF",
+     "title": "RFC 6749 — The OAuth 2.0 Authorization Framework",
+     "author": "Hardt",
+     "date": "October 2012",
+     "url": "https://www.rfc-editor.org/rfc/rfc6749",
+     "evidence": [
+      "The OAuth 2.0 Authorization Framework",
+      "authorization",
+      "the authorization server authenticates the resource owner and obtains an authorization decision"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "zone": "L/R SPLIT",
+   "name": "Implicit flow versus Authorization Code + PKCE",
+   "chapter": "5 · IMPLICIT vs PKCE",
+   "context": "response_type=token · JavaScript reads location.hash · code + PIN",
+   "layout": "b05",
+   "elements": [
+    {
+     "id": "dance",
+     "type": "DanceBand",
+     "frame": {
+      "x": -439.0,
+      "y": -310.0,
+      "w": 862.0,
+      "h": 240
+     },
+     "data": {
+      "title": "The OAuth Dance",
+      "nodes": [
+       "User",
+       "Client app",
+       "OAuth provider",
+       "Consent",
+       "Token",
+       "Client uses token"
+      ]
+     }
+    },
+    {
+     "id": "url",
+     "type": "UrlInspector",
+     "frame": {
+      "x": 439.0,
+      "y": -310.0,
+      "w": 862.0,
+      "h": 240
+     },
+     "data": {
+      "title": "Implicit Flow: response_type=token",
+      "url": "https://client.app/callback#access_token=ey...",
+      "parts": [
+       {
+        "label": "PATH",
+        "value": "/callback"
+       },
+       {
+        "label": "FRAGMENT",
+        "value": "#access_token=ey...",
+        "flag": true
+       },
+       {
+        "label": "JAVASCRIPT",
+        "value": "location.hash",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "frag",
+     "type": "FragmentViewer",
+     "frame": {
+      "x": -439.0,
+      "y": -51.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "url": "https://client.app/callback#access_token=ey...",
+      "hash": "access_token=ey...",
+      "lines": [
+       "location.hash",
+       "page JavaScript reads it",
+       "redirects"
+      ]
+     }
+    },
+    {
+     "id": "pkce",
+     "type": "RequestEditor",
+     "frame": {
+      "x": 439.0,
+      "y": -51.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "title": "Authorization Code + PKCE (Proof Key)",
+      "method": "GET",
+      "path": "/auth?response_type=code",
+      "lines": [
+       "code_challenge = SHA256(code_verifier)",
+       "scope=contacts.readonly",
+       "redirect_uri=OPEN"
+      ]
+     }
+    },
+    {
+     "id": "exchange",
+     "type": "BrowserExchange",
+     "frame": {
+      "x": -585.3,
+      "y": 178.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "url": "POST /token",
+      "method": "POST",
+      "path": "/token",
+      "request": [
+       "code + client_secret",
+       "+ code_verifier"
+      ],
+      "status": "200",
+      "response": [
+       "access_token",
+       "server-to-server"
+      ]
+     }
+    },
+    {
+     "id": "ticket",
+     "type": "TokenCard",
+     "frame": {
+      "x": 0.0,
+      "y": 178.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "title": "one-time code · secret PIN",
+      "token": "?code=8b2f",
+      "chips": [
+       {
+        "k": "type",
+        "v": "short-lived claim ticket"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lanes",
+     "type": "FlowLanes",
+     "frame": {
+      "x": 585.3,
+      "y": 178.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "left": {
+       "title": "Implicit Flow: response_type=token",
+       "tone": "amber",
+       "lines": [
+        "access_token",
+        "location.hash"
+       ]
+      },
+      "right": {
+       "title": "Authorization Code + PKCE: response_type=code",
+       "tone": "mint",
+       "lines": [
+        "code_challenge = SHA256(code_verifier)",
+        "POST /token"
+       ]
+      }
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "dance",
+     "reveal": "node.2",
+     "focus": "node.2",
+     "kind": "pulse",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "url",
+     "reveal": "url",
+     "focus": "url",
+     "kind": "wipe",
+     "shot": "push-l",
+     "trans": "sweep"
+    },
+    {
+     "el": "frag",
+     "reveal": "hash",
+     "focus": "hash",
+     "kind": "wipe",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "frag",
+      "pkce"
+     ]
+    },
+    {
+     "el": "frag",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "push-r",
+     "trans": "glide"
+    },
+    {
+     "el": "pkce",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "pkce",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "type",
+     "shot": "drift",
+     "trans": "glide"
+    },
+    {
+     "el": "exchange",
+     "reveal": "request.0",
+     "focus": "request.0",
+     "kind": "type",
+     "shot": "bottom",
+     "trans": "push"
+    },
+    {
+     "el": "exchange",
+     "reveal": "request.1",
+     "focus": "request.1",
+     "kind": "type",
+     "shot": "macro",
+     "trans": "glide",
+     "visible": [
+      "exchange",
+      "ticket"
+     ]
+    },
+    {
+     "el": "ticket",
+     "reveal": "token",
+     "focus": "token",
+     "kind": "stamp",
+     "shot": "wide",
+     "trans": "push"
+    },
+    {
+     "el": "ticket",
+     "reveal": "chip.0",
+     "focus": "chip.0",
+     "kind": "reveal",
+     "shot": "push-l",
+     "trans": "glide"
+    },
+    {
+     "el": "lanes",
+     "reveal": "left.0",
+     "focus": "left.0",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "lanes",
+      "dance"
+     ]
+    },
+    {
+     "el": "lanes",
+     "reveal": "right.0",
+     "focus": "right.0",
+     "kind": "reveal",
+     "shot": "push-r",
+     "trans": "glide"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-rfc7636",
+     "publisher": "IETF",
+     "title": "RFC 7636 — Proof Key for Code Exchange by OAuth Public Clients",
+     "author": "Sakimura, Bradley, Agarwal",
+     "date": "September 2015",
+     "url": "https://www.rfc-editor.org/rfc/rfc7636",
+     "evidence": [
+      "Proof Key for Code Exchange",
+      "code_challenge = SHA256(code_verifier)",
+      "S256 code_challenge_method: SHA-256 hash of the code_verifier"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "zone": "L/R SPLIT",
+   "name": "Walkthrough: Authentication bypass via OAuth implicit flow",
+   "chapter": "6 · THE WALKTHROUGH",
+   "context": "Burp Proxy · callback JavaScript · POST /authenticate",
+   "layout": "b06",
+   "elements": [
+    {
+     "id": "lab",
+     "type": "LabCard",
+     "frame": {
+      "x": -439.0,
+      "y": -325.0,
+      "w": 862.0,
+      "h": 210
+     },
+     "data": {
+      "title": "Lab: Authentication bypass via OAuth implicit flow",
+      "difficulty": "APPRENTICE",
+      "line": "sign in with wiener and peter",
+      "context": "(a PortSwigger practice lab)",
+      "creds": "wiener:peter",
+      "brand": "PORTSWIGGER"
+     }
+    },
+    {
+     "id": "steps",
+     "type": "StepLadder",
+     "frame": {
+      "x": 439.0,
+      "y": -325.0,
+      "w": 862.0,
+      "h": 210
+     },
+     "data": {
+      "title": "walkthrough",
+      "steps": [
+       {
+        "n": "1",
+        "label": "GET /auth?client_id=...&response_type=token"
+       },
+       {
+        "n": "2",
+        "label": "GET /me"
+       },
+       {
+        "n": "3",
+        "label": "POST /authenticate"
+       },
+       {
+        "n": "4",
+        "label": "repeater · email -> carlos",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "hist",
+     "type": "ProxyTimeline",
+     "frame": {
+      "x": -658.5,
+      "y": -96.0,
+      "w": 423.0,
+      "h": 220
+     },
+     "data": {
+      "caption": "Burp Proxy · Repeater",
+      "events": [
+       {
+        "t": "1",
+        "method": "GET",
+        "path": "/auth?client_id=...&response_type=token",
+        "status": "302",
+        "flag": "#access_token in fragment"
+       },
+       {
+        "t": "2",
+        "method": "GET",
+        "path": "/me",
+        "status": "200"
+       },
+       {
+        "t": "3",
+        "method": "POST",
+        "path": "/authenticate",
+        "status": "302",
+        "flag": "email, username, token"
+       },
+       {
+        "t": "4",
+        "method": "POST",
+        "path": "/authenticate",
+        "status": "302",
+        "flag": "repeater · email -> carlos"
+       }
+      ]
+     }
+    },
+    {
+     "id": "tamper",
+     "type": "RequestEditor",
+     "frame": {
+      "x": -219.5,
+      "y": -96.0,
+      "w": 423.0,
+      "h": 220
+     },
+     "data": {
+      "title": "POST /authenticate · Repeater",
+      "method": "POST",
+      "path": "/authenticate",
+      "lines": [
+       "{\"email\": \"carlos@carlos-montoya.net\",",
+       " \"username\": \"wiener\",",
+       " \"token\": \"4f9c8a...\"}"
+      ],
+      "edit": {
+       "at": 0,
+       "label": "email swap · token untouched"
+      }
+     }
+    },
+    {
+     "id": "backend",
+     "type": "CodePanel",
+     "frame": {
+      "x": 219.5,
+      "y": -96.0,
+      "w": 423.0,
+      "h": 220
+     },
+     "data": {
+      "title": "callback · blog backend",
+      "language": "js",
+      "lines": [
+       "provider.validToken(req.body.token)",
+       "  -> true",
+       "createSession(req.body.email)",
+       "Set-Cookie: ***",
+       "Signed in as: carlos"
+      ],
+      "boxed": "email"
+     }
+    },
+    {
+     "id": "replay",
+     "type": "ResponsePanel",
+     "frame": {
+      "x": 658.5,
+      "y": -96.0,
+      "w": 423.0,
+      "h": 220
+     },
+     "data": {
+      "title": "POST /authenticate",
+      "status": "302",
+      "headers": [
+       "HTTP/1.1 302 Found",
+       "Set-Cookie: ***"
+      ],
+      "lines": [
+       "session cookie"
+      ]
+     }
+    },
+    {
+     "id": "stampc",
+     "type": "StampCard",
+     "frame": {
+      "x": -658.5,
+      "y": 128.0,
+      "w": 423.0,
+      "h": 200
+     },
+     "data": {
+      "stamp": "LAB SOLVED",
+      "sub": "Signed in as: carlos"
+     }
+    },
+    {
+     "id": "annot",
+     "type": "AnnotationLayer",
+     "frame": {
+      "x": -219.5,
+      "y": 128.0,
+      "w": 423.0,
+      "h": 200
+     },
+     "data": {
+      "title": "callback JavaScript",
+      "anchor": "provider.validToken(req.body.token)",
+      "notes": [
+       {
+        "key": "provider.validToken(req.body.token)",
+        "text": "-> true"
+       },
+       {
+        "key": "createSession(req.body.email)",
+        "text": "Signed in as: carlos",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "cookie",
+     "type": "CookieJar",
+     "frame": {
+      "x": 219.5,
+      "y": 128.0,
+      "w": 423.0,
+      "h": 200
+     },
+     "data": {
+      "title": "session cookie",
+      "cookies": [
+       {
+        "name": "Set-Cookie",
+        "value": "***",
+        "flags": "302"
+       }
+      ]
+     }
+    },
+    {
+     "id": "session",
+     "type": "SessionTable",
+     "frame": {
+      "x": 658.5,
+      "y": 128.0,
+      "w": 423.0,
+      "h": 200
+     },
+     "data": {
+      "title": "server session",
+      "rows": [
+       {
+        "sid": "session",
+        "user": "Signed in as: carlos"
+       }
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "lab",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "steps",
+     "reveal": "step.0",
+     "focus": "step.0",
+     "kind": "slide",
+     "shot": "push-l",
+     "trans": "push"
+    },
+    {
+     "el": "hist",
+     "reveal": "event.0",
+     "focus": "event.0",
+     "kind": "sweep",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "hist",
+      "tamper"
+     ]
+    },
+    {
+     "el": "hist",
+     "reveal": "event.1",
+     "focus": "event.1",
+     "kind": "sweep",
+     "shot": "push-r",
+     "trans": "sweep"
+    },
+    {
+     "el": "tamper",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "tamper",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "type",
+     "shot": "drift",
+     "trans": "glide"
+    },
+    {
+     "el": "backend",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "bottom",
+     "trans": "push"
+    },
+    {
+     "el": "backend",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "type",
+     "shot": "macro",
+     "trans": "glide",
+     "visible": [
+      "backend",
+      "replay"
+     ]
+    },
+    {
+     "el": "replay",
+     "reveal": "status",
+     "focus": "status",
+     "kind": "stamp",
+     "shot": "wide",
+     "trans": "push"
+    },
+    {
+     "el": "replay",
+     "reveal": "header.0",
+     "focus": "header.0",
+     "kind": "reveal",
+     "shot": "push-l",
+     "trans": "glide"
+    },
+    {
+     "el": "stampc",
+     "reveal": "stamp",
+     "focus": "stamp",
+     "kind": "stamp",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "stampc",
+      "annot"
+     ]
+    },
+    {
+     "el": "annot",
+     "reveal": "anchor",
+     "focus": "anchor",
+     "kind": "reveal",
+     "shot": "push-r",
+     "trans": "push"
+    },
+    {
+     "el": "annot",
+     "reveal": "note.0",
+     "focus": "note.0",
+     "kind": "sweep",
+     "shot": "top",
+     "trans": "sweep"
+    },
+    {
+     "el": "cookie",
+     "reveal": "cookie.0",
+     "focus": "cookie.0",
+     "kind": "stamp",
+     "shot": "drift",
+     "trans": "push"
+    },
+    {
+     "el": "session",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "bottom",
+     "trans": "push"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-implicit",
+     "publisher": "PortSwigger Web Security Academy",
+     "title": "Lab: Authentication bypass via OAuth implicit flow",
+     "author": "PortSwigger",
+     "date": "",
+     "url": "https://portswigger.net/web-security/oauth/lab-oauth-authentication-bypass-via-oauth-implicit-flow",
+     "evidence": [
+      "Lab: Authentication bypass via OAuth implicit flow",
+      "APPRENTICE",
+      "You can log in with your own social media account using the following credentials: wiener:peter",
+      "This starts from the authorization request GET /auth?client_id=[...]",
+      "It then logs the user in by sending a POST request containing this information to its own /authenticate endpoint, along with the access token."
+     ]
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "zone": "QUIZ CARD",
+   "name": "Quiz 1: Spotting cross-client token replay",
+   "chapter": "7 · QUIZ · TOKEN REPLAY",
+   "context": "Grammarly flaw · access_token replay",
+   "layout": "b07",
+   "elements": [
+    {
+     "id": "quiz",
+     "type": "QuizCard",
+     "frame": {
+      "x": 0.0,
+      "y": -150.0,
+      "w": 1740.0,
+      "h": 560
+     },
+     "data": {
+      "kicker": "QUIZ 1 · CROSS-CLIENT REPLAY",
+      "question": "A developer fixes that endpoint so the browser sends ONLY the OAuth access_token. The backend now calls the provider's /userinfo API itself, reads the verified email returned by the provider, and logs that user in—without checking which client_id (audience) the token was minted for. How can an attacker still hijack a victim's account?",
+      "options": [
+       "1) Impossible, because the email now comes directly from the provider over TLS",
+       "2) Register a separate attacker app (\"Daily Horoscope — Sign in with Social\"), get the victim to authorize it, and replay that valid access_token to the target app",
+       "3) Forge a random string as access_token so /userinfo defaults to admin"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "id": "apps",
+     "type": "ActorGraph",
+     "frame": {
+      "x": -585.3,
+      "y": 219.0,
+      "w": 569.3,
+      "h": 150
+     },
+     "data": {
+      "title": "who minted the token",
+      "actors": [
+       {
+        "id": "victim",
+        "label": "victim",
+        "sub": "authorizes attacker app",
+        "tone": "amber"
+       },
+       {
+        "id": "attacker",
+        "label": "attacker app",
+        "sub": "Daily Horoscope",
+        "tone": "coral"
+       },
+       {
+        "id": "target",
+        "label": "target app",
+        "sub": "/userinfo",
+        "tone": "mint"
+       }
+      ],
+      "edges": [
+       {
+        "from": "victim",
+        "to": "attacker",
+        "label": "authorize"
+       },
+       {
+        "from": "attacker",
+        "to": "target",
+        "label": "replay access_token",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "tokens",
+     "type": "TokenCard",
+     "frame": {
+      "x": 0.0,
+      "y": 219.0,
+      "w": 569.3,
+      "h": 150
+     },
+     "data": {
+      "title": "VALID TOKEN · WRONG AUDIENCE",
+      "token": "access_token",
+      "chips": [
+       {
+        "k": "minted for",
+        "v": "Daily Horoscope",
+        "flag": true
+       },
+       {
+        "k": "replayed to",
+        "v": "target app",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "type": "VerdictCard",
+     "frame": {
+      "x": 585.3,
+      "y": 219.0,
+      "w": 569.3,
+      "h": 150
+     },
+     "data": {
+      "verdict": "Option 2 · Grammarly flaw",
+      "reason": "replay that valid access_token to the target app",
+      "ok": false,
+      "detail": "the Grammarly flaw"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "quiz",
+     "reveal": "question",
+     "focus": "question",
+     "kind": "type",
+     "shot": "wide",
+     "trans": "glide",
+     "dur": 8
+    },
+    {
+     "el": "quiz",
+     "reveal": "timer",
+     "focus": "timer",
+     "kind": "count",
+     "shot": "push-l",
+     "trans": "pulse",
+     "dur": 6
+    },
+    {
+     "el": "quiz",
+     "reveal": "answer",
+     "focus": "answer",
+     "kind": "snap",
+     "shot": "macro",
+     "trans": "pulse",
+     "visible": [
+      "quiz",
+      "apps"
+     ],
+     "dur": 4
+    },
+    {
+     "el": "apps",
+     "reveal": "actor.0",
+     "focus": "actor.0",
+     "kind": "snap",
+     "shot": "push-r",
+     "trans": "push",
+     "dur": 3
+    },
+    {
+     "el": "apps",
+     "reveal": "actor.1",
+     "focus": "actor.1",
+     "kind": "snap",
+     "shot": "top",
+     "trans": "pulse",
+     "dur": 2
+    },
+    {
+     "el": "tokens",
+     "reveal": "token",
+     "focus": "token",
+     "kind": "stamp",
+     "shot": "drift",
+     "trans": "push",
+     "dur": 2
+    },
+    {
+     "el": "verdict",
+     "reveal": "verdict",
+     "focus": "verdict",
+     "kind": "stamp",
+     "shot": "bottom",
+     "trans": "push",
+     "dur": 2
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "zone": "L/R SPLIT",
+   "name": "redirect_uri bypasses, Referer leaks, and fragment-preserving redirects",
+   "chapter": "8 · REDIRECT_URI",
+   "context": "The OAuth Dance · redirect_uri · Referer",
+   "layout": "b08b",
+   "elements": [
+    {
+     "id": "lab1",
+     "type": "LabCard",
+     "frame": {
+      "x": -658.5,
+      "y": -290.0,
+      "w": 423.0,
+      "h": 280
+     },
+     "data": {
+      "title": "Lab: OAuth account hijacking via redirect_uri",
+      "difficulty": "PRACTITIONER",
+      "line": "possible for an attacker to steal authorization codes",
+      "context": "(a PortSwigger practice lab)"
+     }
+    },
+    {
+     "id": "lab2",
+     "type": "LabCard",
+     "frame": {
+      "x": -219.5,
+      "y": -290.0,
+      "w": 423.0,
+      "h": 280
+     },
+     "data": {
+      "title": "Lab: Stealing OAuth access tokens via an open redirect",
+      "difficulty": "OAUTH AUTHENTICATION",
+      "line": "leak access tokens to arbitrary pages",
+      "context": "(a PortSwigger practice lab)"
+     }
+    },
+    {
+     "id": "lab3",
+     "type": "LabCard",
+     "frame": {
+      "x": 219.5,
+      "y": -290.0,
+      "w": 423.0,
+      "h": 280
+     },
+     "data": {
+      "title": "Lab: Stealing OAuth access tokens via a proxy page",
+      "difficulty": "EXPERT",
+      "line": "use this as a proxy to steal an access token",
+      "context": "(a PortSwigger practice lab)"
+     }
+    },
+    {
+     "id": "url",
+     "type": "UrlInspector",
+     "frame": {
+      "x": 658.5,
+      "y": -290.0,
+      "w": 423.0,
+      "h": 280
+     },
+     "data": {
+      "title": "IMPLICIT HASH TOKENS",
+      "url": "https://client.app/oauth-callback/../post/next",
+      "parts": [
+       {
+        "label": "HOST",
+        "value": "client.app"
+       },
+       {
+        "label": "PATH",
+        "value": "/oauth-callback/../post/next",
+        "flag": true
+       },
+       {
+        "label": "QUERY",
+        "value": "?path=https://exploit-server.net",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "chain",
+     "type": "RedirectChain",
+     "frame": {
+      "x": -658.5,
+      "y": -51.0,
+      "w": 423.0,
+      "h": 170
+     },
+     "data": {
+      "title": "fragment-preserving 302",
+      "hops": [
+       {
+        "status": "302",
+        "url": "https://exploit-server.net/#access_token=ey...",
+        "note": "Location"
+       },
+       {
+        "status": "302",
+        "url": "/oauth-callback/../post?postId=1",
+        "note": "traversal"
+       },
+       {
+        "status": "200",
+        "url": "location.hash",
+        "note": "read"
+       }
+      ]
+     }
+    },
+    {
+     "id": "probes",
+     "type": "ProbeTable",
+     "frame": {
+      "x": -219.5,
+      "y": -51.0,
+      "w": 423.0,
+      "h": 170
+     },
+     "data": {
+      "title": "redirect_uri probes",
+      "probes": [
+       {
+        "probe": "redirect_uri=https://client.app.attacker.test",
+        "code": "302",
+        "note": "prefix match"
+       },
+       {
+        "probe": "redirect_uri=https://evil.client.app",
+        "code": "302",
+        "note": "wildcard subdomain"
+       },
+       {
+        "probe": "/oauth-callback/../post/next?path=https://exploit-server.net",
+        "code": "302",
+        "note": "path traversal"
+       }
+      ],
+      "footer": "code lands on exploit server"
+     }
+    },
+    {
+     "id": "rule",
+     "type": "DanceBand",
+     "frame": {
+      "x": 219.5,
+      "y": -51.0,
+      "w": 423.0,
+      "h": 170
+     },
+     "data": {
+      "title": "The OAuth Dance",
+      "nodes": [
+       "User",
+       "Client app",
+       "OAuth provider",
+       "Consent",
+       "Token",
+       "Client uses token"
+      ],
+      "highlight": 4
+     }
+    },
+    {
+     "id": "referer",
+     "type": "HeaderInspector",
+     "frame": {
+      "x": 658.5,
+      "y": -51.0,
+      "w": 423.0,
+      "h": 170
+     },
+     "data": {
+      "title": "Referer leak",
+      "pairs": [
+       {
+        "k": "Referer",
+        "v": "?code= leaked in Referer + history",
+        "flag": true
+       },
+       {
+        "k": "Location",
+        "v": "https://exploit-server.net/#access_token=eyJ..."
+       },
+       {
+        "k": "browser history",
+        "v": "history"
+       }
+      ]
+     }
+    },
+    {
+     "id": "frag",
+     "type": "FragmentViewer",
+     "frame": {
+      "x": -439.0,
+      "y": 113.0,
+      "w": 862.0,
+      "h": 130
+     },
+     "data": {
+      "url": "https://exploit-server.net/#access_token=ey...",
+      "hash": "access_token=ey...",
+      "lines": [
+       "location.hash",
+       "document.location.hash.substr(1)",
+       "parent.postMessage(location.href, '*')"
+      ]
+     }
+    },
+    {
+     "id": "msg",
+     "type": "CsrfFrame",
+     "frame": {
+      "x": 439.0,
+      "y": 113.0,
+      "w": 862.0,
+      "h": 130
+     },
+     "data": {
+      "title": "postMessage proxy page",
+      "target": "https://client.app",
+      "iframe": "window.location = '/?'+document.location.hash.substr(1)",
+      "result": "parent.postMessage(location.href, '*')"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "lab1",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "lab1",
+     "reveal": "difficulty",
+     "focus": "difficulty",
+     "kind": "stamp",
+     "shot": "push-l",
+     "trans": "pulse"
+    },
+    {
+     "el": "url",
+     "reveal": "url",
+     "focus": "url",
+     "kind": "wipe",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "url",
+      "chain"
+     ]
+    },
+    {
+     "el": "url",
+     "reveal": "part.0",
+     "focus": "part.0",
+     "kind": "reveal",
+     "shot": "push-r",
+     "trans": "glide"
+    },
+    {
+     "el": "chain",
+     "reveal": "hop.0",
+     "focus": "hop.0",
+     "kind": "stamp",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "chain",
+     "reveal": "hop.1",
+     "focus": "hop.1",
+     "kind": "snap",
+     "shot": "drift",
+     "trans": "pulse"
+    },
+    {
+     "el": "probes",
+     "reveal": "probe.0",
+     "focus": "probe.0",
+     "kind": "sweep",
+     "shot": "bottom",
+     "trans": "sweep"
+    },
+    {
+     "el": "probes",
+     "reveal": "probe.1",
+     "focus": "probe.1",
+     "kind": "sweep",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "probes",
+      "rule"
+     ]
+    },
+    {
+     "el": "probes",
+     "reveal": "probe.2",
+     "focus": "probe.2",
+     "kind": "sweep",
+     "shot": "wide",
+     "trans": "sweep"
+    },
+    {
+     "el": "lab2",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "push-l",
+     "trans": "push"
+    },
+    {
+     "el": "rule",
+     "reveal": "node.1",
+     "focus": "node.1",
+     "kind": "pulse",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "rule",
+      "referer"
+     ]
+    },
+    {
+     "el": "referer",
+     "reveal": "pair.0",
+     "focus": "pair.0",
+     "kind": "stamp",
+     "shot": "push-r",
+     "trans": "push"
+    },
+    {
+     "el": "referer",
+     "reveal": "pair.1",
+     "focus": "pair.1",
+     "kind": "reveal",
+     "shot": "top",
+     "trans": "glide"
+    },
+    {
+     "el": "frag",
+     "reveal": "hash",
+     "focus": "hash",
+     "kind": "wipe",
+     "shot": "drift",
+     "trans": "sweep"
+    },
+    {
+     "el": "frag",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "bottom",
+     "trans": "glide"
+    },
+    {
+     "el": "msg",
+     "reveal": "target",
+     "focus": "target",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "msg",
+      "lab1"
+     ]
+    },
+    {
+     "el": "lab3",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "push"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-redirect-uri",
+     "publisher": "PortSwigger Web Security Academy",
+     "title": "Lab: OAuth account hijacking via redirect_uri",
+     "author": "PortSwigger",
+     "date": "",
+     "url": "https://portswigger.net/web-security/oauth/lab-oauth-account-hijacking-via-redirect-uri",
+     "evidence": [
+      "Lab: OAuth account hijacking via redirect_uri",
+      "PRACTITIONER"
+     ]
+    },
+    {
+     "id": "ps-open-redirect",
+     "publisher": "PortSwigger Web Security Academy",
+     "title": "Lab: Stealing OAuth access tokens via an open redirect",
+     "author": "PortSwigger",
+     "date": "",
+     "url": "https://portswigger.net/web-security/oauth/lab-oauth-stealing-oauth-access-tokens-via-an-open-redirect",
+     "evidence": [
+      "Lab: Stealing OAuth access tokens via an open redirect",
+      "OAUTH AUTHENTICATION"
+     ]
+    },
+    {
+     "id": "ps-proxy-page",
+     "publisher": "PortSwigger Web Security Academy",
+     "title": "Lab: Stealing OAuth access tokens via a proxy page",
+     "author": "PortSwigger",
+     "date": "",
+     "url": "https://portswigger.net/web-security/oauth/lab-oauth-stealing-oauth-access-tokens-via-a-proxy-page",
+     "evidence": [
+      "Lab: Stealing OAuth access tokens via a proxy page",
+      "EXPERT"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "zone": "L/R SPLIT",
+   "name": "Account takeover patterns: subdomain takeover, unverified email, and forced linking",
+   "chapter": "9 · TAKEOVER PATTERNS",
+   "context": "CNAME · wildcard subdomain · unverified email · CSRF",
+   "layout": "b09",
+   "elements": [
+    {
+     "id": "lab",
+     "type": "LabCard",
+     "frame": {
+      "x": -658.5,
+      "y": -315.0,
+      "w": 423.0,
+      "h": 230
+     },
+     "data": {
+      "title": "Lab: Forced OAuth profile linking",
+      "difficulty": "PRACTITIONER",
+      "line": "use a CSRF attack to attach your own social media profile to the admin user's account",
+      "context": "(a PortSwigger practice lab)"
+     }
+    },
+    {
+     "id": "dns",
+     "type": "DnsZone",
+     "frame": {
+      "x": -219.5,
+      "y": -315.0,
+      "w": 423.0,
+      "h": 230
+     },
+     "data": {
+      "zone": "redirect_uri allowlist",
+      "records": [
+       {
+        "name": "*.company.com",
+        "type": "WILDCARD",
+        "value": "wildcard subdomain",
+        "flag": true
+       },
+       {
+        "name": "old-promo.company.com",
+        "type": "CNAME",
+        "value": "unclaimed cloud app",
+        "flag": true
+       },
+       {
+        "name": "/oauth-linking?code=attacker_code",
+        "type": "GET",
+        "value": "drop the request -> code stays valid"
+       }
+      ]
+     }
+    },
+    {
+     "id": "quote",
+     "type": "ResearchQuote",
+     "frame": {
+      "x": 219.5,
+      "y": -315.0,
+      "w": 423.0,
+      "h": 230
+     },
+     "data": {
+      "kicker": "nOAuth",
+      "quote": "In Microsoft Azure AD, the email claim is both mutable and unverified so it should never be trusted or used as an identifier",
+      "attribution": "Omer Cohen · Descope, 20 June 2023"
+     }
+    },
+    {
+     "id": "link",
+     "type": "CsrfFrame",
+     "frame": {
+      "x": 658.5,
+      "y": -315.0,
+      "w": 423.0,
+      "h": 230
+     },
+     "data": {
+      "title": "forced OAuth profile linking",
+      "target": "admin profile",
+      "iframe": "<iframe src=.../oauth-linking?code=attacker_code>",
+      "state": "state: (missing)",
+      "result": "admin profile -> attacker social login"
+     }
+    },
+    {
+     "id": "email",
+     "type": "ClaimTable",
+     "frame": {
+      "x": -702.4,
+      "y": -81.0,
+      "w": 335.2,
+      "h": 210
+     },
+     "data": {
+      "title": "issuer + subject IDs",
+      "rows": [
+       {
+        "claim": "email",
+        "value": "mutable",
+        "trust": "warn"
+       },
+       {
+        "claim": "verified",
+        "value": "unverified",
+        "trust": "bad"
+       },
+       {
+        "claim": "identifier",
+        "value": "never trusted",
+        "trust": "ok"
+       },
+       {
+        "claim": "merge",
+        "value": "find user by email -> victim session",
+        "trust": "bad"
+       }
+      ]
+     }
+    },
+    {
+     "id": "kill",
+     "type": "KillChain",
+     "frame": {
+      "x": -351.2,
+      "y": -81.0,
+      "w": 335.2,
+      "h": 210
+     },
+     "data": {
+      "title": "three takeover patterns",
+      "steps": [
+       {
+        "label": "subdomain takeover",
+        "sub": "wildcard / CNAME"
+       },
+       {
+        "label": "unverified email",
+        "sub": "auto-merge"
+       },
+       {
+        "label": "forced linking",
+        "sub": "state missing",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "impact",
+     "type": "ImpactMeter",
+     "frame": {
+      "x": -0.0,
+      "y": -81.0,
+      "w": 335.2,
+      "h": 210
+     },
+     "data": {
+      "title": "what the attacker gains",
+      "bars": [
+       {
+        "label": "admin profile",
+        "value": 0.95,
+        "display": "full",
+        "note": "forced OAuth profile linking"
+       },
+       {
+        "label": "victim account",
+        "value": 0.8,
+        "display": "merge",
+        "note": "unverified email"
+       },
+       {
+        "label": "code catcher",
+        "value": 0.6,
+        "display": "302",
+        "note": "exploit server"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fix",
+     "type": "RuleBanner",
+     "frame": {
+      "x": 351.2,
+      "y": -81.0,
+      "w": 335.2,
+      "h": 210
+     },
+     "data": {
+      "tag": "defense",
+      "text": "iss = https://sts.windows.net/ (issuer, not the identifier)"
+     }
+    },
+    {
+     "id": "attack",
+     "type": "AttackCard",
+     "frame": {
+      "x": 702.4,
+      "y": -81.0,
+      "w": 335.2,
+      "h": 210
+     },
+     "data": {
+      "name": "subdomain takeover of redirect_uri",
+      "severity": "medium",
+      "precondition": "CNAME old-promo.company.com",
+      "impact": "attacker-controlled tenant",
+      "key": "CNAME"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "lab",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "dns",
+     "reveal": "root",
+     "focus": "root",
+     "kind": "stamp",
+     "shot": "push-l",
+     "trans": "push"
+    },
+    {
+     "el": "quote",
+     "reveal": "quote",
+     "focus": "quote",
+     "kind": "type",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "quote",
+      "link"
+     ]
+    },
+    {
+     "el": "link",
+     "reveal": "target",
+     "focus": "target",
+     "kind": "reveal",
+     "shot": "push-r",
+     "trans": "push"
+    },
+    {
+     "el": "link",
+     "reveal": "iframe",
+     "focus": "iframe",
+     "kind": "stamp",
+     "shot": "top",
+     "trans": "pulse"
+    },
+    {
+     "el": "email",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "drift",
+     "trans": "push"
+    },
+    {
+     "el": "email",
+     "reveal": "row.1",
+     "focus": "row.1",
+     "kind": "stamp",
+     "shot": "bottom",
+     "trans": "pulse"
+    },
+    {
+     "el": "kill",
+     "reveal": "step.0",
+     "focus": "step.0",
+     "kind": "snap",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "kill",
+      "impact"
+     ]
+    },
+    {
+     "el": "kill",
+     "reveal": "step.1",
+     "focus": "step.1",
+     "kind": "snap",
+     "shot": "wide",
+     "trans": "pulse"
+    },
+    {
+     "el": "impact",
+     "reveal": "bar.0",
+     "focus": "bar.0",
+     "kind": "wipe",
+     "shot": "push-l",
+     "trans": "sweep"
+    },
+    {
+     "el": "impact",
+     "reveal": "bar.1",
+     "focus": "bar.1",
+     "kind": "wipe",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "impact",
+      "fix"
+     ]
+    },
+    {
+     "el": "fix",
+     "reveal": "text",
+     "focus": "text",
+     "kind": "wipe",
+     "shot": "push-r",
+     "trans": "sweep"
+    },
+    {
+     "el": "attack",
+     "reveal": "name",
+     "focus": "name",
+     "kind": "reveal",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "attack",
+     "reveal": "severity",
+     "focus": "severity",
+     "kind": "stamp",
+     "shot": "drift",
+     "trans": "pulse"
+    },
+    {
+     "el": "attack",
+     "reveal": "precondition",
+     "focus": "precondition",
+     "kind": "reveal",
+     "shot": "bottom",
+     "trans": "glide"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-forced-linking",
+     "publisher": "PortSwigger Web Security Academy",
+     "title": "Lab: Forced OAuth profile linking",
+     "author": "PortSwigger",
+     "date": "",
+     "url": "https://portswigger.net/web-security/oauth/lab-oauth-forced-oauth-profile-linking",
+     "evidence": [
+      "Lab: Forced OAuth profile linking",
+      "PRACTITIONER",
+      "use a CSRF attack to attach your own social media profile to the admin user's account on the blog website"
+     ]
+    },
+    {
+     "id": "descope-noauth",
+     "publisher": "Descope",
+     "title": "nOAuth: How Microsoft OAuth Misconfiguration Can Lead to Full Account Takeover",
+     "author": "Omer Cohen",
+     "date": "2023-06-20",
+     "url": "https://www.descope.com/blog/post/noauth",
+     "evidence": [
+      "Omer Cohen · Descope, 20 June 2023",
+      "In Microsoft Azure AD, the email claim is both mutable and unverified so it should never be trusted or used as an identifier."
+     ]
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "zone": "LOWER THIRD",
+   "name": "Provider-side surface: SSRF via OpenID dynamic client registration",
+   "chapter": "10 · PROVIDER SSRF",
+   "context": "169.254.169.254 · provider SSRF",
+   "layout": "b10",
+   "elements": [
+    {
+     "id": "lab",
+     "type": "LabCard",
+     "frame": {
+      "x": -439.0,
+      "y": -305.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "title": "OAuth lab: SSRF via OpenID dynamic client registration",
+      "difficulty": "OAUTH AUTHENTICATION",
+      "line": "used in an unsafe way by the OAuth service",
+      "context": "(a PortSwigger practice lab)"
+     }
+    },
+    {
+     "id": "config",
+     "type": "BrowserPage",
+     "frame": {
+      "x": 439.0,
+      "y": -305.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "url": "https://oauth-YOUR-OAUTH-SERVER.oauth-server.net/.well-known/openid-configuration",
+      "title": "OpenID Connect · RFC 7591",
+      "lines": [
+       "{\"issuer\": \"https://oauth-...oauth-server.net\",",
+       " \"registration_endpoint\": \".../reg\"}"
+      ],
+      "status": "200"
+     }
+    },
+    {
+     "id": "reg",
+     "type": "RequestEditor",
+     "frame": {
+      "x": -439.0,
+      "y": -41.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "title": "POST /reg",
+      "method": "POST",
+      "path": "/reg",
+      "lines": [
+       "{\"redirect_uris\": [\"https://example.com\"],",
+       " \"logo_uri\": \"http://169.254.169.254/latest/meta-data/iam/",
+       "   security-credentials/admin/\"}"
+      ]
+     }
+    },
+    {
+     "id": "meta",
+     "type": "ResponsePanel",
+     "frame": {
+      "x": 439.0,
+      "y": -41.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "title": "169.254.169.254",
+      "status": "200",
+      "headers": [
+       "GET /latest/meta-data/iam/security-credentials/admin/"
+      ],
+      "lines": [
+       "{\"AccessKeyId\": \"ASIA...\",",
+       " \"SecretAccessKey\": \"***\"}"
+      ],
+      "footer": "iam credentials"
+     }
+    },
+    {
+     "id": "gate",
+     "type": "GateSimulator",
+     "frame": {
+      "x": -439.0,
+      "y": 183.0,
+      "w": 862.0,
+      "h": 170
+     },
+     "data": {
+      "title": "provider fetch",
+      "gate": "logo_uri",
+      "lanes": [
+       {
+        "name": "https://example.com",
+        "detail": "public",
+        "verdict": "ALLOW"
+       },
+       {
+        "name": "169.254.169.254",
+        "detail": "internal",
+        "verdict": "ALLOW"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fix",
+     "type": "RuleBanner",
+     "frame": {
+      "x": 439.0,
+      "y": 183.0,
+      "w": 862.0,
+      "h": 170
+     },
+     "data": {
+      "tag": "provider fix",
+      "text": "Some client-specific data is used in an unsafe way by the OAuth service"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "lab",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "lab",
+     "reveal": "difficulty",
+     "focus": "difficulty",
+     "kind": "stamp",
+     "shot": "push-l",
+     "trans": "pulse"
+    },
+    {
+     "el": "config",
+     "reveal": "url",
+     "focus": "url",
+     "kind": "wipe",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "config",
+      "reg"
+     ]
+    },
+    {
+     "el": "config",
+     "reveal": "title",
+     "focus": "title",
+     "kind": "reveal",
+     "shot": "push-r",
+     "trans": "glide"
+    },
+    {
+     "el": "reg",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "reg",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "stamp",
+     "shot": "drift",
+     "trans": "pulse"
+    },
+    {
+     "el": "meta",
+     "reveal": "status",
+     "focus": "status",
+     "kind": "stamp",
+     "shot": "bottom",
+     "trans": "push"
+    },
+    {
+     "el": "meta",
+     "reveal": "header.0",
+     "focus": "header.0",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "glide",
+     "visible": [
+      "meta",
+      "gate"
+     ]
+    },
+    {
+     "el": "gate",
+     "reveal": "lane.0",
+     "focus": "lane.0",
+     "kind": "snap",
+     "shot": "wide",
+     "trans": "push"
+    },
+    {
+     "el": "gate",
+     "reveal": "lane.1",
+     "focus": "lane.1",
+     "kind": "stamp",
+     "shot": "push-l",
+     "trans": "pulse"
+    },
+    {
+     "el": "fix",
+     "reveal": "text",
+     "focus": "text",
+     "kind": "wipe",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "fix",
+      "lab"
+     ]
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-registration-ssrf",
+     "publisher": "PortSwigger Web Security Academy",
+     "title": "Lab: SSRF via OpenID dynamic client registration",
+     "author": "PortSwigger",
+     "date": "",
+     "url": "https://portswigger.net/web-security/oauth/openid/lab-oauth-ssrf-via-openid-dynamic-client-registration",
+     "evidence": [
+      "Lab: SSRF via OpenID dynamic client registration",
+      "OAUTH AUTHENTICATION",
+      "craft an SSRF attack to access http://169.254.169.254/latest/meta-data/iam/security-credentials/admin/ and steal the secret access key for the OAuth provider's cloud environment"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 4,
+   "zone": "L/R SPLIT",
+   "name": "Systematic detection across The OAuth Dance",
+   "chapter": "11 · DETECTION",
+   "context": "audit The OAuth Dance",
+   "layout": "b11",
+   "elements": [
+    {
+     "id": "route",
+     "type": "RouteScene",
+     "frame": {
+      "x": 0.0,
+      "y": -290.0,
+      "w": 1740.0,
+      "h": 280
+     },
+     "data": {
+      "passes": [
+       {
+        "n": "1",
+        "title": "Inspect /auth & /.well-known",
+        "sub": "response_type, state entropy, PKCE code_challenge, /reg"
+       },
+       {
+        "n": "2",
+        "title": "Probe redirect_uri Parser",
+        "sub": "external host, subdomain suffix, /../ traversal -> open redirect or postMessage"
+       },
+       {
+        "n": "3",
+        "title": "Audit Callback & Token Binding",
+        "sub": "drop/replay state, Referer leaks, POST /authenticate tampering, cross-app token replay"
+       },
+       {
+        "n": "4",
+        "title": "Test Account-Merge Rules",
+        "sub": "unverified email collision & profile-linking CSRF"
+       }
+      ],
+      "checkpoints": [
+       {
+        "label": "/auth"
+       },
+       {
+        "label": "redirect_uri"
+       },
+       {
+        "label": "callback"
+       },
+       {
+        "label": "account-merge"
+       }
+      ]
+     }
+    },
+    {
+     "id": "dance",
+     "type": "DanceBand",
+     "frame": {
+      "x": -585.3,
+      "y": -51.0,
+      "w": 569.3,
+      "h": 170
+     },
+     "data": {
+      "title": "The OAuth Dance",
+      "nodes": [
+       "User",
+       "Client app",
+       "OAuth provider",
+       "Consent",
+       "Token",
+       "Client uses token"
+      ]
+     }
+    },
+    {
+     "id": "probes",
+     "type": "ProbeTable",
+     "frame": {
+      "x": 0.0,
+      "y": -51.0,
+      "w": 569.3,
+      "h": 170
+     },
+     "data": {
+      "title": "probe set",
+      "probes": [
+       {
+        "probe": "GET /auth",
+        "code": "200",
+        "note": "response_type"
+       },
+       {
+        "probe": "redirect_uri",
+        "code": "302",
+        "note": "external host"
+       },
+       {
+        "probe": "POST /authenticate",
+        "code": "302",
+        "note": "tampering"
+       },
+       {
+        "probe": "GET /userinfo",
+        "code": "200",
+        "note": "aud unchecked"
+       }
+      ]
+     }
+    },
+    {
+     "id": "evidence",
+     "type": "EvidenceTable",
+     "frame": {
+      "x": 585.3,
+      "y": -51.0,
+      "w": 569.3,
+      "h": 170
+     },
+     "data": {
+      "title": "signals",
+      "rows": [
+       {
+        "observed": "state entropy",
+        "means": "PKCE code_challenge",
+        "tone": "bad"
+       },
+       {
+        "observed": "Referer leaks",
+        "means": "POST /authenticate tampering",
+        "tone": "bad"
+       },
+       {
+        "observed": "cross-app token replay",
+        "means": "unverified email collision",
+        "tone": "warn"
+       },
+       {
+        "observed": "account-merge rules",
+        "means": "unverified email collision",
+        "tone": "bad"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rule",
+     "type": "RuleBanner",
+     "frame": {
+      "x": -658.5,
+      "y": 123.0,
+      "w": 423.0,
+      "h": 150
+     },
+     "data": {
+      "tag": "detection",
+      "text": "four structured audit passes"
+     }
+    },
+    {
+     "id": "note",
+     "type": "AnnotationLayer",
+     "frame": {
+      "x": -219.5,
+      "y": 123.0,
+      "w": 423.0,
+      "h": 150
+     },
+     "data": {
+      "title": "where to look",
+      "anchor": "The OAuth Dance",
+      "notes": [
+       {
+        "key": "response_type",
+        "text": "state entropy"
+       },
+       {
+        "key": "redirect_uri",
+        "text": "external host"
+       },
+       {
+        "key": "callback",
+        "text": "Referer leaks",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "status",
+     "type": "StatusTable",
+     "frame": {
+      "x": 219.5,
+      "y": 123.0,
+      "w": 423.0,
+      "h": 150
+     },
+     "data": {
+      "caption": "probe results",
+      "rows": [
+       {
+        "method": "GET",
+        "path": "/auth",
+        "status": "200",
+        "note": "response_type"
+       },
+       {
+        "method": "GET",
+        "path": "/.well-known",
+        "status": "200",
+        "note": "openid-configuration"
+       }
+      ]
+     }
+    },
+    {
+     "id": "term",
+     "type": "TerminalPanel",
+     "frame": {
+      "x": 658.5,
+      "y": 123.0,
+      "w": 423.0,
+      "h": 150
+     },
+     "data": {
+      "title": "probe",
+      "prompt": "$",
+      "command": "GET /auth",
+      "output": [
+       "response_type",
+       "state entropy"
+      ]
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "route",
+     "reveal": "pass.0",
+     "focus": "pass.0",
+     "kind": "slide",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "dance",
+     "reveal": "node.2",
+     "focus": "node.2",
+     "kind": "pulse",
+     "shot": "push-l",
+     "trans": "push"
+    },
+    {
+     "el": "probes",
+     "reveal": "probe.0",
+     "focus": "probe.0",
+     "kind": "sweep",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "probes",
+      "evidence"
+     ]
+    },
+    {
+     "el": "probes",
+     "reveal": "probe.1",
+     "focus": "probe.1",
+     "kind": "sweep",
+     "shot": "push-r",
+     "trans": "sweep"
+    },
+    {
+     "el": "evidence",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "sweep",
+     "shot": "top",
+     "trans": "sweep"
+    },
+    {
+     "el": "evidence",
+     "reveal": "row.1",
+     "focus": "row.1",
+     "kind": "sweep",
+     "shot": "drift",
+     "trans": "sweep"
+    },
+    {
+     "el": "rule",
+     "reveal": "text",
+     "focus": "text",
+     "kind": "wipe",
+     "shot": "bottom",
+     "trans": "sweep"
+    },
+    {
+     "el": "note",
+     "reveal": "anchor",
+     "focus": "anchor",
+     "kind": "reveal",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "note",
+      "status"
+     ]
+    },
+    {
+     "el": "status",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "push"
+    },
+    {
+     "el": "status",
+     "reveal": "row.1",
+     "focus": "row.1",
+     "kind": "reveal",
+     "shot": "push-l",
+     "trans": "glide"
+    },
+    {
+     "el": "term",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "term",
+      "route"
+     ]
+    },
+    {
+     "el": "term",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "type",
+     "shot": "push-r",
+     "trans": "glide"
+    }
+   ]
+  },
+  {
+   "part": 4,
+   "zone": "FULL",
+   "name": "OAuth verification checklist",
+   "chapter": "12 · VERIFICATION",
+   "context": "verification checklist · CSRF · account merge",
+   "layout": "b12",
+   "elements": [
+    {
+     "id": "board",
+     "type": "SignoffBoard",
+     "frame": {
+      "x": 0.0,
+      "y": -270.0,
+      "w": 1740.0,
+      "h": 320
+     },
+     "data": {
+      "title": "OAuth Verification Checklist",
+      "stamp": "VERIFIED",
+      "rows": [
+       {
+        "n": "1",
+        "text": "Record a baseline login across two owned test accounts before testing cross-account swaps"
+       },
+       {
+        "n": "2",
+        "text": "Point redirect_uri, open-redirect, and subdomain probes strictly at controlled listeners"
+       },
+       {
+        "n": "3",
+        "text": "Confirm server-side aud, iss, and email_verified checks rather than assuming /userinfo is enough"
+       },
+       {
+        "n": "4",
+        "text": "Prove missing-state CSRF or account merging inside an isolated browser profile, never against real users"
+       }
+      ]
+     }
+    },
+    {
+     "id": "evidence",
+     "type": "EvidenceTable",
+     "frame": {
+      "x": -439.0,
+      "y": 14.0,
+      "w": 862.0,
+      "h": 220
+     },
+     "data": {
+      "title": "DNS probes · controlled listeners",
+      "rows": [
+       {
+        "observed": "baseline login",
+        "means": "two owned test accounts",
+        "tone": "ok"
+       },
+       {
+        "observed": "controlled listeners",
+        "means": "strictly at controlled listeners",
+        "tone": "ok"
+       },
+       {
+        "observed": "aud, iss, email_verified",
+        "means": "server-side checks",
+        "tone": "ok"
+       },
+       {
+        "observed": "isolated browser profile",
+        "means": "never against real users",
+        "tone": "ok"
+       }
+      ]
+     }
+    },
+    {
+     "id": "counters",
+     "type": "CounterBoard",
+     "frame": {
+      "x": 439.0,
+      "y": 14.0,
+      "w": 862.0,
+      "h": 220
+     },
+     "data": {
+      "title": "sign-off",
+      "stats": [
+       {
+        "label": "checks cleared",
+        "from": 0,
+        "to": 4,
+        "suffix": "/4"
+       },
+       {
+        "label": "test accounts",
+        "from": 0,
+        "to": 2,
+        "suffix": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "rail",
+     "type": "SourceRail",
+     "frame": {
+      "x": -585.3,
+      "y": 228.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "title": "evidence to attach",
+      "sources": [
+       {
+        "name": "HTTP history",
+        "date": "baseline",
+        "tag": "/auth"
+       },
+       {
+        "name": "Repeater",
+        "date": "tampering",
+        "tag": "/authenticate"
+       },
+       {
+        "name": "userinfo",
+        "date": "aud",
+        "tag": "iss"
+       },
+       {
+        "name": "browser profile",
+        "date": "isolated",
+        "tag": "CSRF"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rule",
+     "type": "RuleBanner",
+     "frame": {
+      "x": 0.0,
+      "y": 228.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "tag": "before submitting",
+      "text": "OAuth Verification Checklist"
+     }
+    },
+    {
+     "id": "stampc",
+     "type": "StampCard",
+     "frame": {
+      "x": 585.3,
+      "y": 228.0,
+      "w": 569.3,
+      "h": 180
+     },
+     "data": {
+      "stamp": "VERIFIED",
+      "sub": "OAuth Verification Checklist"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "board",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "board",
+     "reveal": "row.1",
+     "focus": "row.1",
+     "kind": "reveal",
+     "shot": "push-l",
+     "trans": "glide"
+    },
+    {
+     "el": "evidence",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "sweep",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "evidence",
+      "counters"
+     ]
+    },
+    {
+     "el": "evidence",
+     "reveal": "row.1",
+     "focus": "row.1",
+     "kind": "sweep",
+     "shot": "push-r",
+     "trans": "sweep"
+    },
+    {
+     "el": "counters",
+     "reveal": "count.0",
+     "focus": "count.0",
+     "kind": "count",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "counters",
+     "reveal": "count.1",
+     "focus": "count.1",
+     "kind": "count",
+     "shot": "drift",
+     "trans": "pulse"
+    },
+    {
+     "el": "rail",
+     "reveal": "src.0",
+     "focus": "src.0",
+     "kind": "sweep",
+     "shot": "bottom",
+     "trans": "sweep"
+    },
+    {
+     "el": "rail",
+     "reveal": "src.1",
+     "focus": "src.1",
+     "kind": "sweep",
+     "shot": "macro",
+     "trans": "sweep",
+     "visible": [
+      "rail",
+      "rule"
+     ]
+    },
+    {
+     "el": "rail",
+     "reveal": "src.2",
+     "focus": "src.2",
+     "kind": "sweep",
+     "shot": "wide",
+     "trans": "sweep"
+    },
+    {
+     "el": "rule",
+     "reveal": "text",
+     "focus": "text",
+     "kind": "wipe",
+     "shot": "push-l",
+     "trans": "sweep"
+    },
+    {
+     "el": "stampc",
+     "reveal": "stamp",
+     "focus": "stamp",
+     "kind": "stamp",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "stampc",
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 5,
+   "zone": "L/R SPLIT",
+   "name": "Locking down The OAuth Dance end to end",
+   "chapter": "13 · LOCKDOWN",
+   "context": "lock every handoff · Authorization Code + PKCE (SHA-256) · Referrer-Policy: no-referrer",
+   "layout": "b13",
+   "elements": [
+    {
+     "id": "dance",
+     "type": "DanceBand",
+     "frame": {
+      "x": 0.0,
+      "y": -300.0,
+      "w": 1740.0,
+      "h": 260
+     },
+     "data": {
+      "title": "The OAuth Dance",
+      "nodes": [
+       "User",
+       "Client app",
+       "OAuth provider",
+       "Consent",
+       "Token",
+       "Client uses token"
+      ]
+     }
+    },
+    {
+     "id": "locks",
+     "type": "LockBench",
+     "frame": {
+      "x": -439.0,
+      "y": -31.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "joints": [
+       {
+        "label": "Client app -> OAuth provider",
+        "sub": "redirect_uri"
+       },
+       {
+        "label": "Consent -> Token",
+        "sub": "state"
+       },
+       {
+        "label": "Client uses token",
+        "sub": "audience"
+       }
+      ],
+      "transport": [
+       "1. Authorization Code + PKCE (S256/SHA-256)",
+       "Referrer-Policy: no-referrer",
+       "Exact allowlist · block internal IPs",
+       "2. Session-bound state",
+       "4. Outbound allowlists on /reg",
+       "Retired DNS records removed"
+      ],
+      "identity": [
+       "OpenID Connect signed ID Token",
+       "verify(idToken, jwks, { issuer: EXPECTED_ISS, audience: CLIENT_ID })",
+       "(iss, sub) instead of email",
+       "email_verified === true",
+       "outbound URL allowlists on /reg"
+      ]
+     }
+    },
+    {
+     "id": "claims",
+     "type": "ClaimTable",
+     "frame": {
+      "x": 439.0,
+      "y": -31.0,
+      "w": 862.0,
+      "h": 250
+     },
+     "data": {
+      "title": "verify on every token",
+      "rows": [
+       {
+        "claim": "iss",
+        "value": "EXPECTED_ISS",
+        "trust": "ok"
+       },
+       {
+        "claim": "aud",
+        "value": "CLIENT_ID",
+        "trust": "ok"
+       },
+       {
+        "claim": "email_verified",
+        "value": "=== true",
+        "trust": "ok"
+       }
+      ]
+     }
+    },
+    {
+     "id": "dns",
+     "type": "DnsZone",
+     "frame": {
+      "x": -658.5,
+      "y": 188.0,
+      "w": 423.0,
+      "h": 160
+     },
+     "data": {
+      "zone": "redirect_uri allowlist",
+      "records": [
+       {
+        "name": "redirect_uri",
+        "type": "EXACT",
+        "value": "byte-for-byte allowlist"
+       },
+       {
+        "name": "wildcards",
+        "type": "NONE",
+        "value": "no /../"
+       },
+       {
+        "name": "retired",
+        "type": "CLEAN",
+        "value": "DNS records removed",
+        "flag": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "rule",
+     "type": "RuleBanner",
+     "frame": {
+      "x": -219.5,
+      "y": 188.0,
+      "w": 423.0,
+      "h": 160
+     },
+     "data": {
+      "tag": "transport",
+      "text": "Referrer-Policy: no-referrer"
+     }
+    },
+    {
+     "id": "code",
+     "type": "CodePanel",
+     "frame": {
+      "x": 219.5,
+      "y": 188.0,
+      "w": 423.0,
+      "h": 160
+     },
+     "data": {
+      "title": "identity binding",
+      "language": "js",
+      "lines": [
+       "Authorization Code + PKCE (S256)",
+       "verify(idToken, jwks, {",
+       "  issuer: EXPECTED_ISS,",
+       "  audience: CLIENT_ID })",
+       "SHA-256 hash of the code_verifier"
+      ]
+     }
+    },
+    {
+     "id": "peel",
+     "type": "PeelCard",
+     "frame": {
+      "x": 658.5,
+      "y": 188.0,
+      "w": 423.0,
+      "h": 160
+     },
+     "data": {
+      "title": "identity binding",
+      "surface": "OpenID Connect signed ID Token",
+      "underLabel": "primary key",
+      "under": "(iss, sub) instead of email"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "dance",
+     "reveal": "node.1",
+     "focus": "node.1",
+     "kind": "pulse",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "dance",
+     "reveal": "node.4",
+     "focus": "node.4",
+     "kind": "pulse",
+     "shot": "push-l",
+     "trans": "glide"
+    },
+    {
+     "el": "locks",
+     "reveal": "joint.0",
+     "focus": "joint.0",
+     "kind": "snap",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "locks",
+      "claims"
+     ]
+    },
+    {
+     "el": "locks",
+     "reveal": "joint.1",
+     "focus": "joint.1",
+     "kind": "snap",
+     "shot": "push-r",
+     "trans": "pulse"
+    },
+    {
+     "el": "locks",
+     "reveal": "joint.2",
+     "focus": "joint.2",
+     "kind": "snap",
+     "shot": "top",
+     "trans": "pulse"
+    },
+    {
+     "el": "claims",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "drift",
+     "trans": "push"
+    },
+    {
+     "el": "claims",
+     "reveal": "row.1",
+     "focus": "row.1",
+     "kind": "reveal",
+     "shot": "bottom",
+     "trans": "glide"
+    },
+    {
+     "el": "dns",
+     "reveal": "node.0",
+     "focus": "node.0",
+     "kind": "snap",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "dns",
+      "rule"
+     ]
+    },
+    {
+     "el": "dns",
+     "reveal": "node.1",
+     "focus": "node.1",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "code",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "push-l",
+     "trans": "push"
+    },
+    {
+     "el": "code",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "type",
+     "shot": "macro",
+     "trans": "glide",
+     "visible": [
+      "code",
+      "peel"
+     ]
+    },
+    {
+     "el": "rule",
+     "reveal": "text",
+     "focus": "text",
+     "kind": "wipe",
+     "shot": "push-r",
+     "trans": "sweep"
+    },
+    {
+     "el": "peel",
+     "reveal": "surface",
+     "focus": "surface",
+     "kind": "reveal",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "peel",
+     "reveal": "under",
+     "focus": "under",
+     "kind": "peel",
+     "shot": "drift",
+     "trans": "glide"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-rfc7636-b",
+     "publisher": "IETF",
+     "title": "RFC 7636 — Proof Key for Code Exchange by OAuth Public Clients",
+     "author": "Sakimura, Bradley, Agarwal",
+     "date": "September 2015",
+     "url": "https://www.rfc-editor.org/rfc/rfc7636",
+     "evidence": [
+      "Proof Key for Code Exchange",
+      "S256 code_challenge_method: SHA-256 hash of the code_verifier",
+      "1. Authorization Code + PKCE (S256/SHA-256) — S256 = SHA-256 hash of code_verifier"
+     ]
+    },
+    {
+     "id": "ps-rfc9700",
+     "publisher": "IETF",
+     "title": "RFC 9700 — Best Current Practice for OAuth 2.0 Security",
+     "author": "Lodderstedt, Bradley, Labunets, Fett",
+     "date": "January 2025",
+     "url": "https://www.rfc-editor.org/rfc/rfc9700",
+     "evidence": [
+      "Best Current Practice for OAuth 2.0 Security",
+      "SSRF: block outbound requests to internal IPs and cloud metadata endpoints",
+      "Referrer-Policy: no-referrer on callbacks",
+      "exact redirect_uri allowlist; block internal IPs on provider fetches"
+     ]
+    }
+   ]
+  },
+  {
+   "part": 5,
+   "zone": "QUIZ CARD",
+   "name": "Quiz 2: Auditing a patched Code + PKCE login",
+   "chapter": "14 · QUIZ · THE PATCH",
+   "context": "Code + PKCE · iss · sub",
+   "layout": "b14",
+   "elements": [
+    {
+     "id": "quiz",
+     "type": "QuizCard",
+     "frame": {
+      "x": 0.0,
+      "y": -150.0,
+      "w": 1740.0,
+      "h": 560
+     },
+     "data": {
+      "kicker": "QUIZ 2 · PATCHED LOGIN",
+      "question": "A team migrates to Authorization Code + PKCE, enforces exact redirect_uri matching, validates session-bound state, and verifies both iss and aud on the OpenID Connect ID token. On sign-in, the backend runs: user = db.findByEmail(idToken.email) || db.create(idToken.email) with a multi-tenant provider where contact email is editable and unverified. Is login now safe?",
+      "options": [
+       "1) Yes, PKCE, state, exact redirect_uri, iss, and aud close every OAuth flaw",
+       "2) No, keying accounts on an unverified email instead of (iss, sub) still lets an attacker claim a victim's email in their own tenant and hijack the account",
+       "3) Yes, signed JWTs automatically guarantee email ownership"
+      ],
+      "answer": 1
+     }
+    },
+    {
+     "id": "code",
+     "type": "CodePanel",
+     "frame": {
+      "x": -585.3,
+      "y": 219.0,
+      "w": 569.3,
+      "h": 150
+     },
+     "data": {
+      "title": "backend lookup",
+      "language": "js",
+      "lines": [
+       "user = db.findByEmail(idToken.email)",
+       "     || db.create(idToken.email)"
+      ],
+      "boxed": "email"
+     }
+    },
+    {
+     "id": "claims",
+     "type": "ClaimTable",
+     "frame": {
+      "x": 0.0,
+      "y": 219.0,
+      "w": 569.3,
+      "h": 150
+     },
+     "data": {
+      "title": "what a signature proves",
+      "rows": [
+       {
+        "claim": "signed JWTs",
+        "value": "automatically guarantee email ownership",
+        "trust": "ok"
+       },
+       {
+        "claim": "email",
+        "value": "editable and unverified",
+        "trust": "bad"
+       },
+       {
+        "claim": "(iss, sub)",
+        "value": "instead of (iss, sub)",
+        "trust": "ok"
+       },
+       {
+        "claim": "db.create",
+        "value": "on unverified email",
+        "trust": "bad"
+       }
+      ]
+     }
+    },
+    {
+     "id": "verdict",
+     "type": "VerdictCard",
+     "frame": {
+      "x": 585.3,
+      "y": 219.0,
+      "w": 569.3,
+      "h": 150
+     },
+     "data": {
+      "verdict": "Option 2",
+      "reason": "keying accounts on an unverified email instead of (iss, sub)",
+      "ok": false,
+      "detail": "key on (iss, sub)"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "quiz",
+     "reveal": "question",
+     "focus": "question",
+     "kind": "type",
+     "shot": "wide",
+     "trans": "glide",
+     "dur": 9
+    },
+    {
+     "el": "quiz",
+     "reveal": "timer",
+     "focus": "timer",
+     "kind": "count",
+     "shot": "push-l",
+     "trans": "pulse",
+     "dur": 6
+    },
+    {
+     "el": "quiz",
+     "reveal": "answer",
+     "focus": "answer",
+     "kind": "snap",
+     "shot": "macro",
+     "trans": "pulse",
+     "visible": [
+      "quiz",
+      "code"
+     ],
+     "dur": 4
+    },
+    {
+     "el": "code",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "push-r",
+     "trans": "push",
+     "dur": 3
+    },
+    {
+     "el": "code",
+     "reveal": "line.1",
+     "focus": "line.1",
+     "kind": "type",
+     "shot": "top",
+     "trans": "glide",
+     "dur": 2
+    },
+    {
+     "el": "claims",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "drift",
+     "trans": "push",
+     "dur": 2
+    },
+    {
+     "el": "claims",
+     "reveal": "row.1",
+     "focus": "row.1",
+     "kind": "stamp",
+     "shot": "bottom",
+     "trans": "pulse",
+     "dur": 2
+    },
+    {
+     "el": "verdict",
+     "reveal": "verdict",
+     "focus": "verdict",
+     "kind": "stamp",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "verdict",
+      "quiz"
+     ],
+     "dur": 1
+    }
+   ]
+  },
+  {
+   "part": 6,
+   "zone": "FULL",
+   "name": "Recap: locking every step of The OAuth Dance",
+   "chapter": "15 · RECAP",
+   "context": "The OAuth Dance recap · Authorization Code + PKCE · clean DNS",
+   "layout": "b15",
+   "elements": [
+    {
+     "id": "dance",
+     "type": "DanceBand",
+     "frame": {
+      "x": 0.0,
+      "y": -290.0,
+      "w": 1740.0,
+      "h": 280
+     },
+     "data": {
+      "title": "The OAuth Dance",
+      "nodes": [
+       "User",
+       "Client app",
+       "OAuth provider",
+       "Consent",
+       "Token",
+       "Client uses token"
+      ]
+     }
+    },
+    {
+     "id": "callouts",
+     "type": "Checklist",
+     "frame": {
+      "x": -439.0,
+      "y": -16.0,
+      "w": 862.0,
+      "h": 240
+     },
+     "data": {
+      "title": "four rules",
+      "rows": [
+       {
+        "text": "1. OAuth delegates permission (valet key); use OIDC for identity"
+       },
+       {
+        "text": "2. Enforce Authorization Code + PKCE; verify OpenID Connect"
+       },
+       {
+        "text": "3. Match redirect_uri byte-for-byte; eliminate open redirects & dangling DNS"
+       },
+       {
+        "text": "4. Verify iss + aud, key on (iss, sub), and never auto-merge unverified emails"
+       }
+      ]
+     }
+    },
+    {
+     "id": "bench",
+     "type": "LockBench",
+     "frame": {
+      "x": 439.0,
+      "y": -16.0,
+      "w": 862.0,
+      "h": 240
+     },
+     "data": {
+      "joints": [
+       {
+        "label": "Client app -> OAuth provider",
+        "sub": "redirect_uri"
+       },
+       {
+        "label": "Consent -> Token",
+        "sub": "state"
+       },
+       {
+        "label": "Client uses token",
+        "sub": "audience"
+       }
+      ],
+      "transport": [
+       "Code + PKCE",
+       "Session-bound state",
+       "no-referrer"
+      ],
+      "identity": [
+       "OpenID Connect",
+       "(iss, sub)",
+       "email_verified"
+      ]
+     }
+    },
+    {
+     "id": "stampc",
+     "type": "StampCard",
+     "frame": {
+      "x": -585.3,
+      "y": 218.0,
+      "w": 569.3,
+      "h": 200
+     },
+     "data": {
+      "stamp": "OPENID CONNECT",
+      "sub": "Authorization Code · (iss, sub) IDs"
+     }
+    },
+    {
+     "id": "claims",
+     "type": "ClaimTable",
+     "frame": {
+      "x": 0.0,
+      "y": 218.0,
+      "w": 569.3,
+      "h": 200
+     },
+     "data": {
+      "title": "the four locks",
+      "rows": [
+       {
+        "claim": "OAuth",
+        "value": "valet key for permission",
+        "trust": "ok"
+       },
+       {
+        "claim": "OIDC",
+        "value": "identity",
+        "trust": "ok"
+       },
+       {
+        "claim": "(iss, sub)",
+        "value": "key on (iss, sub)",
+        "trust": "ok"
+       }
+      ]
+     }
+    },
+    {
+     "id": "rules",
+     "type": "RuleBanner",
+     "frame": {
+      "x": 585.3,
+      "y": 218.0,
+      "w": 569.3,
+      "h": 200
+     },
+     "data": {
+      "tag": "hold",
+      "text": "all five flaw markers cleared"
+     }
+    }
+   ],
+   "beats": [
+    {
+     "el": "dance",
+     "reveal": "node.0",
+     "focus": "node.0",
+     "kind": "pulse",
+     "shot": "wide",
+     "trans": "glide"
+    },
+    {
+     "el": "callouts",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "push-l",
+     "trans": "push"
+    },
+    {
+     "el": "bench",
+     "reveal": "joint.0",
+     "focus": "joint.0",
+     "kind": "snap",
+     "shot": "macro",
+     "trans": "push",
+     "visible": [
+      "bench",
+      "stampc"
+     ]
+    },
+    {
+     "el": "bench",
+     "reveal": "joint.1",
+     "focus": "joint.1",
+     "kind": "snap",
+     "shot": "push-r",
+     "trans": "pulse"
+    },
+    {
+     "el": "claims",
+     "reveal": "row.0",
+     "focus": "row.0",
+     "kind": "reveal",
+     "shot": "top",
+     "trans": "push"
+    },
+    {
+     "el": "stampc",
+     "reveal": "stamp",
+     "focus": "stamp",
+     "kind": "stamp",
+     "shot": "drift",
+     "trans": "push"
+    },
+    {
+     "el": "rules",
+     "reveal": "text",
+     "focus": "text",
+     "kind": "wipe",
+     "shot": "bottom",
+     "trans": "sweep"
+    }
+   ],
+   "plan_sources": [
+    {
+     "id": "ps-oidc-core",
+     "publisher": "OpenID Foundation",
+     "title": "OpenID Connect Core 1.0 — subject identifiers",
+     "author": "Sakimura, Bradley, Jones, de Medeiros, Mortimore",
+     "date": "November 2014",
+     "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+     "evidence": [
+      "OpenID Connect Core 1.0",
+      "Subject Identifier: locally unique and never reassigned identifier (sub)",
+      "issuer (iss) and subject (sub) IDs",
+      "Authorization Code flow; issuer (iss) and subject (sub) IDs"
+     ]
+    }
+   ]
+  }
+ ]
+}

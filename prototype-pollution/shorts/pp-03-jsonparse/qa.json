@@ -1,0 +1,40 @@
+{
+  "slug": "pp-03-jsonparse",
+  "duration": 31.9,
+  "span": 31.9,
+  "delta": 0.0,
+  "max_dB": -3.0,
+  "w": 1080,
+  "h": 1920,
+  "fps": "30/1",
+  "beats": [
+    {
+      "t": 3.83,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 12.12,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 21.05,
+      "edge": 0,
+      "caption_lines": 1
+    },
+    {
+      "t": 29.35,
+      "edge": 0,
+      "caption_lines": 2
+    }
+  ],
+  "checks": {
+    "duration_ok": true,
+    "volume_ok": true,
+    "geom_ok": true,
+    "edge_ok": true,
+    "captions_ok": true
+  },
+  "pass": true
+}

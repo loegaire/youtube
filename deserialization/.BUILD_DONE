@@ -1,0 +1,11 @@
+deserialization-explainer — build complete 2026-12-05 18:30
+
+master      output/deserialization-explained.mp4   679.767 s, h264 1920x1080@30 + aac 24k
+            verify_master.py: PASS (sync +0.000, clean decode, no flash, speech to 678 s)
+narration   narration-real.wav                    679.767 s, -14.9 dB mean / -3.7 dB max
+captions    captions.srt                          74 cues, ends 11:19.5
+thumbnail   thumbnail.png + output/thumbnail.png  1920x1080, caption-free title card
+shorts      ~/proj/youtube/shorts/deser-0{1..5}-*/output/*.mp4
+            1080x1920, duration==span (<=0.003 s), peak -2.9..-3.1 dB, edge 0,
+            phone-scale gate (405x720) PASS on all five
+receipt     VERIFICATION.md

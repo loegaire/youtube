@@ -1,0 +1,15 @@
+{
+  "name": "ds-05-bytes-as-code",
+  "master": "/home/thinh/proj/youtube/deserialization",
+  "scene": "05-fix",
+  "shots": [
+    "13"
+  ],
+  "scene_start": 543.9,
+  "scene_dur": 96.767,
+  "span_start": 543.9,
+  "span_dur": 33.067,
+  "trim_offset": 0.0,
+  "scale": 1.0,
+  "port": 9061
+}

@@ -1,0 +1,15 @@
+{
+  "name": "bl-05-working-code",
+  "master": "/home/thinh/proj/youtube/business-logic",
+  "scene": "06-recap",
+  "shots": [
+    "27"
+  ],
+  "scene_start": 641.8,
+  "scene_dur": 28.233,
+  "span_start": 641.8,
+  "span_dur": 28.233,
+  "trim_offset": 0.0,
+  "scale": 1.0,
+  "port": 9061
+}

@@ -1,0 +1,405 @@
+1
+00:00:04,600 --> 00:00:08,005
+Imagine you open a website you use every day.
+
+2
+00:00:08,005 --> 00:00:13,680
+The address is correct, the padlock is there, and you did not click anything
+strange.
+
+3
+00:00:13,967 --> 00:00:17,567
+But the page runs a script written by an attacker.
+
+4
+00:00:17,567 --> 00:00:22,247
+The next visitor gets it too, and so does the one after that.
+
+5
+00:00:22,533 --> 00:00:26,157
+The attacker may have sent just one well-timed request.
+
+6
+00:00:26,157 --> 00:00:34,613
+This is web cache poisoning: what it is, what it does, why and how it happens, and
+how to stop it.
+
+7
+00:00:34,900 --> 00:00:38,514
+A web cache sits between users and the server.
+
+8
+00:00:38,514 --> 00:00:44,940
+It can be a CDN, a proxy like Nginx or Varnish, or part of your framework.
+
+9
+00:00:45,233 --> 00:00:47,930
+User A asks for the home page.
+
+10
+00:00:47,930 --> 00:00:52,168
+The cache has no copy yet, which is called a miss.
+
+11
+00:00:52,168 --> 00:00:59,873
+It forwards the request to the server, gets the response, saves a copy and passes it
+on to User A.
+
+12
+00:01:00,167 --> 00:01:03,401
+Now User B asks for the same page.
+
+13
+00:01:03,401 --> 00:01:07,040
+The cache already has it, so it answers directly.
+
+14
+00:01:07,040 --> 00:01:08,657
+This is a hit.
+
+15
+00:01:08,657 --> 00:01:11,487
+The server never sees User B's request.
+
+16
+00:01:11,800 --> 00:01:15,011
+The copy only lives for a set time.
+
+17
+00:01:15,011 --> 00:01:17,017
+Here it is 30 seconds.
+
+18
+00:01:17,017 --> 00:01:21,031
+After that, the next request goes to the server again.
+
+19
+00:01:21,031 --> 00:01:23,840
+This saves bandwidth and makes sites faster.
+
+20
+00:01:24,133 --> 00:01:29,604
+How does the cache know two requests are asking for the same thing?
+
+21
+00:01:29,604 --> 00:01:34,653
+It cannot compare every byte, because browsers all send slightly different headers.
+
+22
+00:01:34,967 --> 00:01:39,047
+So it picks a few parts and compares only those.
+
+23
+00:01:39,047 --> 00:01:41,087
+This is the cache key.
+
+24
+00:01:41,087 --> 00:01:47,207
+Typically it is the method, the path with its query string, and the Host header.
+
+25
+00:01:47,500 --> 00:01:49,217
+Everything else is unkeyed.
+
+26
+00:01:49,217 --> 00:01:53,938
+The cache ignores it when deciding which saved response to send.
+
+27
+00:01:53,938 --> 00:01:58,660
+The server, however, still receives these headers and may read them.
+
+28
+00:01:58,967 --> 00:02:03,807
+These two requests have different User-Agent values but the same key.
+
+29
+00:02:03,807 --> 00:02:06,447
+To the cache they are identical.
+
+30
+00:02:06,447 --> 00:02:10,407
+Remember this, because the whole attack depends on it.
+
+31
+00:02:10,700 --> 00:02:11,476
+Quick question.
+
+32
+00:02:11,476 --> 00:02:17,299
+The cache is empty, the page is cacheable and cookies are not in the key.
+
+33
+00:02:17,299 --> 00:02:19,627
+How often is the server asked?
+
+34
+00:02:19,627 --> 00:02:21,180
+Take a few seconds.
+
+35
+00:02:27,367 --> 00:02:29,786
+The answer is option 2, once.
+
+36
+00:02:29,786 --> 00:02:36,238
+The cookie is not in the key, so the second user gets the first user's response.
+
+37
+00:02:36,238 --> 00:02:42,287
+If the page changed with the cookie, the second user now sees the wrong theme.
+
+38
+00:02:42,600 --> 00:02:44,728
+A wrong theme is harmless.
+
+39
+00:02:44,728 --> 00:02:53,240
+But if an ignored part can change something dangerous, an attacker gets a harmful
+page saved and served to everyone.
+
+40
+00:02:53,533 --> 00:02:56,919
+It happens when two things are true together.
+
+41
+00:02:56,919 --> 00:03:01,998
+First, some part of the request changes what the server sends back.
+
+42
+00:03:01,998 --> 00:03:06,653
+Second, the cache does not include that part in the key.
+
+43
+00:03:06,967 --> 00:03:10,249
+The cache and the server disagree about what matters.
+
+44
+00:03:10,249 --> 00:03:12,802
+The server thinks the input is important.
+
+45
+00:03:12,802 --> 00:03:14,990
+The cache thinks it is not.
+
+46
+00:03:14,990 --> 00:03:19,367
+If that response can also be cached, you have a poisoning bug.
+
+47
+00:03:19,667 --> 00:03:21,240
+Here is an example.
+
+48
+00:03:21,240 --> 00:03:23,600
+A shop sits behind a proxy.
+
+49
+00:03:23,600 --> 00:03:31,467
+To build links, the server reads a header called X-Forwarded-Host and puts its value
+into the address of a script.
+
+50
+00:03:31,767 --> 00:03:36,863
+The attacker waits until the saved copy of the home page has expired.
+
+51
+00:03:36,863 --> 00:03:41,567
+Then they request it with that header set to their own domain.
+
+52
+00:03:41,567 --> 00:03:45,487
+The cache has nothing stored, so it forwards the request.
+
+53
+00:03:45,800 --> 00:03:51,327
+The server trusts the header and writes the attacker's domain into the script tag.
+
+54
+00:03:51,327 --> 00:03:54,880
+The response looks normal apart from that one line.
+
+55
+00:03:55,167 --> 00:04:02,327
+The cache saves it under the key for the ordinary home page, because the extra
+header was never part of the key.
+
+56
+00:04:02,633 --> 00:04:06,932
+A victim sends a normal request and gets the poisoned page.
+
+57
+00:04:06,932 --> 00:04:12,793
+The attacker's script runs as part of the shop and can act as the user.
+
+58
+00:04:13,100 --> 00:04:21,216
+To find this on a system you are allowed to test, add a header with a unique value
+and search the response for it.
+
+59
+00:04:21,216 --> 00:04:24,260
+If it shows up, that input affects the output.
+
+60
+00:04:24,567 --> 00:04:27,698
+Then check whether the response is cached.
+
+61
+00:04:27,698 --> 00:04:34,407
+Headers such as X-Cache and Age often tell you, although the names differ between
+products.
+
+62
+00:04:34,700 --> 00:04:38,487
+Always add a cache buster, a random query value.
+
+63
+00:04:38,487 --> 00:04:45,220
+If the query string is keyed, your test gets its own slot, away from real users.
+
+64
+00:04:45,533 --> 00:04:49,568
+Three sites, each with the properties shown on its card.
+
+65
+00:04:49,568 --> 00:04:50,375
+Read them.
+
+66
+00:04:50,375 --> 00:04:52,392
+Which one can be poisoned?
+
+67
+00:04:52,392 --> 00:04:54,813
+Pause here if you need to.
+
+68
+00:05:01,000 --> 00:05:02,384
+Only option 2.
+
+69
+00:05:02,384 --> 00:05:07,457
+Option 1 is never stored, assuming the cache obeys that header.
+
+70
+00:05:07,457 --> 00:05:10,686
+On option 3, the input changes nothing.
+
+71
+00:05:10,686 --> 00:05:15,760
+You need the effect, the missing key and the caching together.
+
+72
+00:05:16,067 --> 00:05:18,621
+Poisoning does not need a script.
+
+73
+00:05:18,621 --> 00:05:25,858
+If an oversized header causes an error and the cache saves it, everyone gets a
+broken page.
+
+74
+00:05:25,858 --> 00:05:27,987
+That is denial of service.
+
+75
+00:05:28,300 --> 00:05:32,334
+A real case is CVE-2025-49005 in Next.js.
+
+76
+00:05:32,334 --> 00:05:46,740
+Under certain conditions, one address could return either a normal HTML page or
+internal React Server Component data, and the cache could mix them up.
+
+77
+00:05:47,033 --> 00:05:51,045
+Visitors could get raw data instead of a page.
+
+78
+00:05:51,045 --> 00:05:56,393
+A Vary header, which tells caches how to separate versions, was missing.
+
+79
+00:05:56,700 --> 00:06:02,564
+Damage depends on what gets cached: a script, a redirect or an error.
+
+80
+00:06:02,564 --> 00:06:04,820
+Busier pages mean more victims.
+
+81
+00:06:05,133 --> 00:06:08,413
+Do not confuse it with web cache deception.
+
+82
+00:06:08,413 --> 00:06:14,973
+There, the attacker tricks the cache into saving a victim's private page and then
+reads it.
+
+83
+00:06:15,267 --> 00:06:19,756
+First, cache only what really is the same for everyone.
+
+84
+00:06:19,756 --> 00:06:27,387
+Mark personal or changing pages as no-store or private, and check what your CDN
+caches by default.
+
+85
+00:06:27,700 --> 00:06:32,629
+Second, do not let clients control headers your app trusts.
+
+86
+00:06:32,629 --> 00:06:38,545
+In Nginx, the first line overwrites X-Forwarded-Host with the host being requested.
+
+87
+00:06:38,545 --> 00:06:44,460
+The second sends an empty value, so X-Forwarded-Scheme is not passed on.
+
+88
+00:06:44,767 --> 00:06:51,088
+Third, if an input really must change the response, add it to the cache key.
+
+89
+00:06:51,088 --> 00:06:56,567
+The Vary header can do this, but confirm your cache actually honours it.
+
+90
+00:06:56,867 --> 00:07:07,547
+Finally, do not cache error responses by accident, validate whatever you reflect,
+and keep your framework, proxy and CDN settings up to date.
+
+91
+00:07:07,833 --> 00:07:08,703
+Last question.
+
+92
+00:07:08,703 --> 00:07:12,183
+Your app builds links from an unkeyed header.
+
+93
+00:07:12,183 --> 00:07:14,793
+Which of these changes fixes it?
+
+94
+00:07:19,000 --> 00:07:19,987
+Option 2.
+
+95
+00:07:19,987 --> 00:07:23,440
+The attacker's value never reaches your app.
+
+96
+00:07:23,733 --> 00:07:31,369
+To recap: poisoning needs an input that changes the response, a cache key that
+ignores it and a response that gets saved.
+
+97
+00:07:31,369 --> 00:07:34,492
+Break any one of these and the attack fails.
+
+98
+00:07:34,492 --> 00:07:35,533
+Thanks for watching.

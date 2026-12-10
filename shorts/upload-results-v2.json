@@ -1,0 +1,42 @@
+{
+  "web-cache-01": {
+    "video_id": "DCwh8ifOs0M",
+    "title": "Cache poisoning in one request",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/web-cache-01/output/web-cache-01.mp4",
+    "duration_check": true
+  },
+  "web-cache-02": {
+    "video_id": "FmfRevYTqAk",
+    "title": "The cache key is smaller than you think",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/web-cache-02/output/web-cache-02.mp4",
+    "duration_check": true
+  },
+  "web-cache-03": {
+    "video_id": "tbU5OQkZLIo",
+    "title": "One header poisons every visitor",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/web-cache-03/output/web-cache-03.mp4",
+    "duration_check": true
+  },
+  "web-cache-04": {
+    "video_id": "DDDjDfDuPdE",
+    "title": "Two users, one cached response \u2014 what is wrong?",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/web-cache-04/output/web-cache-04.mp4",
+    "duration_check": true
+  },
+  "web-cache-05": {
+    "video_id": "IEWK-grzU64",
+    "title": "How the fix actually works",
+    "privacy": "public",
+    "thumb_http": 200,
+    "file": "/home/thinh/proj/youtube/shorts/web-cache-05/output/web-cache-05.mp4",
+    "duration_check": true
+  }
+}

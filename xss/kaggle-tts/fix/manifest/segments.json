@@ -1,0 +1,6 @@
+[
+ {
+  "id": "021",
+  "text": "Finally, layering a strict content security policy built around a one-time random key over the application ensures that even if an encoding mistake slips into production, the browser refuses to execute any script tag that does not carry the server's unique, unpredictable cryptographic seal, leaving the palace guard immune to forged decrees."
+ }
+]

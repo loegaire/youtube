@@ -1,0 +1,416 @@
+1
+00:00:04,000 --> 00:00:06,667
+This is a web app.
+
+2
+00:00:06,667 --> 00:00:08,267
+One input box.
+
+3
+00:00:08,267 --> 00:00:13,600
+You type a message, it gets announced back to you.
+
+4
+00:00:13,600 --> 00:00:14,133
+Simple.
+
+5
+00:00:14,133 --> 00:00:19,467
+Now watch what happens when I type this instead: {{7*7}}.
+
+6
+00:00:19,467 --> 00:00:21,067
+I click submit.
+
+7
+00:00:21,067 --> 00:00:25,333
+The page doesn't show me my text back.
+
+8
+00:00:25,333 --> 00:00:27,467
+It shows me 49.
+
+9
+00:00:27,767 --> 00:00:31,006
+The server did math on what I typed.
+
+10
+00:00:31,006 --> 00:00:36,269
+That means the server isn't just displaying my input — it's running it.
+
+11
+00:00:36,269 --> 00:00:47,200
+That's server-side template injection, SSTI, and in the next eight minutes you'll
+see where it came from, how it gets broken, and how to confirm one properly.
+
+12
+00:00:47,500 --> 00:00:53,061
+Early web pages were built by printing HTML straight out of the application code.
+
+13
+00:00:53,061 --> 00:01:01,004
+A line of database logic, a line of HTML, another line of logic, over and over in
+the same file.
+
+14
+00:01:01,004 --> 00:01:07,756
+Change the wording on a button and you're editing a file full of queries and
+business rules.
+
+15
+00:01:07,756 --> 00:01:15,700
+That's the problem template engines were built to solve: separate what the page
+looks like from what the server computes.
+
+16
+00:01:16,000 --> 00:01:20,065
+Smarty did this for PHP starting in 2000.
+
+17
+00:01:20,065 --> 00:01:26,670
+Then came Twig, FreeMarker, Velocity for Java, Jinja2 for Python, Handlebars for
+JavaScript.
+
+18
+00:01:26,670 --> 00:01:45,470
+The idea is always the same — the application hands the template some data, the
+template has its own small language for inserting that data, looping over lists, and
+showing conditions, and it produces the final page.
+
+19
+00:01:45,470 --> 00:01:48,518
+Designers edit templates, engineers edit code.
+
+20
+00:01:48,518 --> 00:01:51,567
+That split is the whole point.
+
+21
+00:01:51,867 --> 00:01:54,544
+Here's the part most explanations skip.
+
+22
+00:01:54,544 --> 00:01:59,451
+A template isn't just a string with blanks to fill in.
+
+23
+00:01:59,451 --> 00:02:15,959
+The engine parses the template text and compiles it down to real, executable code in
+whatever language the engine itself is written in — Python for Jinja2, PHP for Twig
+and Smarty, Java for FreeMarker and Velocity.
+
+24
+00:02:15,959 --> 00:02:20,867
+Then it runs that generated code with your variables plugged in.
+
+25
+00:02:21,167 --> 00:02:31,265
+So when a template says show the user's name, what actually executes is a small
+program that fetches that variable and writes it to the output.
+
+26
+00:02:31,265 --> 00:02:35,538
+The engine is a mini programming language sitting inside your application.
+
+27
+00:02:35,538 --> 00:02:47,967
+And a mini programming language that runs real expressions is exactly where things
+go wrong, if an attacker gets to write part of that template instead of just filling
+in a blank.
+
+28
+00:02:51,267 --> 00:02:54,624
+Quick check before we go further.
+
+29
+00:02:54,624 --> 00:02:59,661
+An app takes your name and renders 'Hello, {{name}}'.
+
+30
+00:02:59,661 --> 00:03:06,377
+You submit {{7*7}} as your name and the page shows 'Hello, 49'.
+
+31
+00:03:06,377 --> 00:03:09,175
+What does that tell you?
+
+32
+00:03:09,175 --> 00:03:09,734
+1.
+
+33
+00:03:09,734 --> 00:03:12,532
+The app has a typo.
+
+34
+00:03:12,532 --> 00:03:13,092
+2.
+
+35
+00:03:13,092 --> 00:03:17,009
+The app is vulnerable to SQL injection.
+
+36
+00:03:17,009 --> 00:03:17,569
+3.
+
+37
+00:03:17,569 --> 00:03:24,844
+Your input is being evaluated as template code, not just inserted as text.
+
+38
+00:03:24,844 --> 00:03:25,404
+4.
+
+39
+00:03:25,404 --> 00:03:27,083
+The app crashed.
+
+40
+00:03:27,083 --> 00:03:31,000
+Pause it if you want to think.
+
+41
+00:03:38,800 --> 00:03:46,767
+The answer is 3 — your input is being evaluated as template code, not just inserted
+as text.
+
+42
+00:03:47,067 --> 00:03:52,631
+If the engine lets you reach outside its sandbox, this is usually how.
+
+43
+00:03:52,631 --> 00:03:53,487
+Take Jinja2.
+
+44
+00:03:53,487 --> 00:03:58,624
+Every Python object has a class attribute that points to its type.
+
+45
+00:03:58,624 --> 00:04:02,048
+An empty string's class is the string type.
+
+46
+00:04:02,048 --> 00:04:10,181
+From a type you can reach its method resolution order — the full chain of classes it
+inherits from.
+
+47
+00:04:10,181 --> 00:04:14,033
+Somewhere in that chain sits the base object class.
+
+48
+00:04:14,333 --> 00:04:27,000
+And every class ever defined inherits from it, which means you can ask that base
+class for its subclasses and get a list of basically every class loaded in the
+running program.
+
+49
+00:04:27,000 --> 00:04:33,333
+Scroll through that list far enough and you'll find things like subprocess launchers
+or file handlers.
+
+50
+00:04:33,633 --> 00:04:39,776
+Pick the right one, call it with a command, and you're no longer formatting text.
+
+51
+00:04:39,776 --> 00:04:45,100
+You're executing code on the server, with whatever permissions that server process
+has.
+
+52
+00:04:45,400 --> 00:04:58,600
+There's an actual methodology for this, published by James Kettle at PortSwigger
+back in 2015, and it's still the one people use.
+
+53
+00:04:58,600 --> 00:05:13,000
+Step one, detect: throw in a short polyglot payload that means something in several
+template languages at once — something like {{7*7}} or ${7*7}.
+
+54
+00:05:13,000 --> 00:05:20,200
+If any part gets evaluated instead of reflected, you likely have injection.
+
+55
+00:05:20,500 --> 00:05:32,980
+Step two, identify: figure out which engine you're talking to, because Jinja2 syntax
+doesn't work on Twig, and Twig payloads don't work on FreeMarker.
+
+56
+00:05:32,980 --> 00:05:36,100
+Different engines, different attack surface entirely.
+
+57
+00:05:36,400 --> 00:05:48,967
+Step three, exploit: once you know the engine, you look up or build the specific
+chain of objects or functions that engine exposes to get code execution.
+
+58
+00:05:52,267 --> 00:05:53,490
+Second check.
+
+59
+00:05:53,490 --> 00:05:57,771
+You confirm injection with {{7*7}} returning 49.
+
+60
+00:05:57,771 --> 00:06:03,887
+Before writing an exploit payload, what should you do next?
+
+61
+00:06:03,887 --> 00:06:04,499
+1.
+
+62
+00:06:04,499 --> 00:06:07,557
+Immediately try to read /etc/passwd.
+
+63
+00:06:07,557 --> 00:06:08,168
+2.
+
+64
+00:06:08,168 --> 00:06:16,730
+Figure out which template engine is running, since Jinja2 and Twig payloads aren't
+interchangeable.
+
+65
+00:06:16,730 --> 00:06:17,342
+3.
+
+66
+00:06:17,342 --> 00:06:20,400
+Give up, it's probably patched.
+
+67
+00:06:27,200 --> 00:06:31,467
+The answer is 2 — identify before you exploit.
+
+68
+00:06:31,767 --> 00:06:34,497
+Let's use a real one.
+
+69
+00:06:34,497 --> 00:06:48,694
+picoCTF has a pair of challenges called SSTI1 and SSTI2, both built around a tiny
+Flask app that says it lets you announce whatever you want.
+
+70
+00:06:48,694 --> 00:06:53,062
+One input box, your text gets echoed back.
+
+71
+00:06:53,062 --> 00:06:56,884
+First move, same test as before: {{7*7}}.
+
+72
+00:06:56,884 --> 00:06:59,614
+It comes back as 49.
+
+73
+00:06:59,614 --> 00:07:06,167
+Confirmed — and since it's Flask, the engine is almost certainly Jinja2.
+
+74
+00:07:06,467 --> 00:07:07,965
+Now we escalate.
+
+75
+00:07:07,965 --> 00:07:13,458
+Flask apps expose a built-in object called config inside Jinja2 templates.
+
+76
+00:07:13,458 --> 00:07:28,440
+So we walk the chain: config, then class, then init, then globals — that last one
+hands you the entire global namespace the application is running in, as a
+dictionary.
+
+77
+00:07:28,440 --> 00:07:34,433
+Inside that dictionary sits the os module, because somewhere, something imported it.
+
+78
+00:07:34,733 --> 00:07:43,933
+So the payload reads: config, class, init, globals, then os in brackets, then popen,
+cat flag, then read.
+
+79
+00:07:43,933 --> 00:07:51,600
+Submit that, and the page prints the flag file's contents, right there in the
+response.
+
+80
+00:07:51,600 --> 00:07:53,133
+That's SSTI1 solved.
+
+81
+00:07:53,433 --> 00:08:04,861
+SSTI2 is the same app, but now it strips certain characters before rendering — the
+challenge description literally says it removes anything that could be a problem.
+
+82
+00:08:04,861 --> 00:08:11,633
+Send the exact same payload and it comes back broken, because part of it got
+stripped.
+
+83
+00:08:11,933 --> 00:08:30,074
+This is where filter bypass starts: swap bracket access for the attr filter, split
+blacklisted words into pieces that get concatenated back together inside the
+template, or encode the blocked characters so the filter doesn't recognize them.
+
+84
+00:08:30,074 --> 00:08:35,467
+Same vulnerability, same target, just a sanitizer standing in the way.
+
+85
+00:08:35,767 --> 00:08:43,025
+So what do you actually verify, every time, in an SSTI challenge or a real
+assessment?
+
+86
+00:08:43,025 --> 00:08:53,005
+One: confirm execution, not just reflection — a math payload proves code is running,
+not just that your string shows up unescaped.
+
+87
+00:08:53,005 --> 00:09:04,800
+Two: identify the exact engine, and its version, before you pick a payload, since a
+chain like globals doesn't exist the same way in every engine.
+
+88
+00:09:05,100 --> 00:09:15,880
+Three: check if there's a sandbox or a filter in front of it, and work out what it
+blocks by testing one character class at a time.
+
+89
+00:09:15,880 --> 00:09:23,467
+Four: once you get execution, confirm it quietly — read a harmless file first, don't
+blow up the server.
+
+90
+00:09:26,267 --> 00:09:27,244
+Last one.
+
+91
+00:09:27,244 --> 00:09:35,067
+True or false: if a template engine escapes HTML automatically, that means it's safe
+from SSTI.
+
+92
+00:09:41,867 --> 00:09:52,294
+False — HTML escaping stops cross-site scripting, it does nothing to stop your input
+from being parsed as template code in the first place.
+
+93
+00:09:52,294 --> 00:09:54,467
+Those are two separate problems.
+
+94
+00:09:54,767 --> 00:10:10,100
+So, in one sentence: SSTI happens when user input gets treated as template source
+instead of template data — and it was always possible the moment template engines
+became powerful enough to run real expressions, not just fill in blanks.

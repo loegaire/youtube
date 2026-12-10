@@ -1,0 +1,380 @@
+[
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 3.508,
+"frame": 105
+},
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 7.718,
+"frame": 232
+},
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 12.349,
+"frame": 370
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 19.658,
+"frame": 590
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 26.408,
+"frame": 792
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 33.833,
+"frame": 1015
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 40.4,
+"frame": 1212
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 45.04,
+"frame": 1351
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 50.144,
+"frame": 1504
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 56.683,
+"frame": 1700
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 62.303,
+"frame": 1869
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 68.485,
+"frame": 2055
+},
+{
+"shot": "4",
+"scene": "01-part1",
+"t": 72.358,
+"frame": 2171
+},
+{
+"shot": "4",
+"scene": "01-part1",
+"t": 74.308,
+"frame": 2229
+},
+{
+"shot": "4",
+"scene": "01-part1",
+"t": 76.453,
+"frame": 2294
+},
+{
+"shot": "5",
+"scene": "02-origin",
+"t": 85.767,
+"frame": 2573
+},
+{
+"shot": "5",
+"scene": "02-origin",
+"t": 96.007,
+"frame": 2880
+},
+{
+"shot": "5",
+"scene": "02-origin",
+"t": 107.271,
+"frame": 3218
+},
+{
+"shot": "6",
+"scene": "02-origin",
+"t": 115.875,
+"frame": 3476
+},
+{
+"shot": "6",
+"scene": "02-origin",
+"t": 121.285,
+"frame": 3639
+},
+{
+"shot": "6",
+"scene": "02-origin",
+"t": 127.236,
+"frame": 3817
+},
+{
+"shot": "7",
+"scene": "03-quiz1",
+"t": 133.458,
+"frame": 4004
+},
+{
+"shot": "7",
+"scene": "03-quiz1",
+"t": 138.328,
+"frame": 4150
+},
+{
+"shot": "7",
+"scene": "03-quiz1",
+"t": 143.685,
+"frame": 4311
+},
+{
+"shot": "8",
+"scene": "04-blind",
+"t": 152.392,
+"frame": 4572
+},
+{
+"shot": "8",
+"scene": "04-blind",
+"t": 160.502,
+"frame": 4815
+},
+{
+"shot": "8",
+"scene": "04-blind",
+"t": 169.423,
+"frame": 5083
+},
+{
+"shot": "9",
+"scene": "05-checklist",
+"t": 175.175,
+"frame": 5255
+},
+{
+"shot": "9",
+"scene": "05-checklist",
+"t": 178.185,
+"frame": 5346
+},
+{
+"shot": "9",
+"scene": "05-checklist",
+"t": 181.496,
+"frame": 5445
+},
+{
+"shot": "10",
+"scene": "05-checklist",
+"t": 186.192,
+"frame": 5586
+},
+{
+"shot": "10",
+"scene": "05-checklist",
+"t": 190.382,
+"frame": 5711
+},
+{
+"shot": "10",
+"scene": "05-checklist",
+"t": 194.991,
+"frame": 5850
+},
+{
+"shot": "11",
+"scene": "05-checklist",
+"t": 199.608,
+"frame": 5988
+},
+{
+"shot": "11",
+"scene": "05-checklist",
+"t": 203.138,
+"frame": 6094
+},
+{
+"shot": "11",
+"scene": "05-checklist",
+"t": 207.021,
+"frame": 6211
+},
+{
+"shot": "12",
+"scene": "05-checklist",
+"t": 210.667,
+"frame": 6320
+},
+{
+"shot": "12",
+"scene": "05-checklist",
+"t": 213.347,
+"frame": 6400
+},
+{
+"shot": "12",
+"scene": "05-checklist",
+"t": 216.295,
+"frame": 6489
+},
+{
+"shot": "13",
+"scene": "05-checklist",
+"t": 221.75,
+"frame": 6652
+},
+{
+"shot": "13",
+"scene": "05-checklist",
+"t": 227.01,
+"frame": 6810
+},
+{
+"shot": "13",
+"scene": "05-checklist",
+"t": 232.796,
+"frame": 6984
+},
+{
+"shot": "14",
+"scene": "06-quiz2",
+"t": 240.875,
+"frame": 7226
+},
+{
+"shot": "14",
+"scene": "06-quiz2",
+"t": 248.045,
+"frame": 7441
+},
+{
+"shot": "14",
+"scene": "06-quiz2",
+"t": 255.932,
+"frame": 7678
+},
+{
+"shot": "15",
+"scene": "07-ctf",
+"t": 262.508,
+"frame": 7875
+},
+{
+"shot": "15",
+"scene": "07-ctf",
+"t": 266.958,
+"frame": 8009
+},
+{
+"shot": "15",
+"scene": "07-ctf",
+"t": 271.853,
+"frame": 8156
+},
+{
+"shot": "16",
+"scene": "07-ctf",
+"t": 276.367,
+"frame": 8291
+},
+{
+"shot": "16",
+"scene": "07-ctf",
+"t": 279.647,
+"frame": 8389
+},
+{
+"shot": "16",
+"scene": "07-ctf",
+"t": 283.255,
+"frame": 8498
+},
+{
+"shot": "17",
+"scene": "07-ctf",
+"t": 289.95,
+"frame": 8698
+},
+{
+"shot": "17",
+"scene": "07-ctf",
+"t": 296.41,
+"frame": 8892
+},
+{
+"shot": "17",
+"scene": "07-ctf",
+"t": 303.516,
+"frame": 9105
+},
+{
+"shot": "18",
+"scene": "07-ctf",
+"t": 311.917,
+"frame": 9358
+},
+{
+"shot": "18",
+"scene": "07-ctf",
+"t": 318.897,
+"frame": 9567
+},
+{
+"shot": "18",
+"scene": "07-ctf",
+"t": 326.575,
+"frame": 9797
+},
+{
+"shot": "19",
+"scene": "08-outro",
+"t": 333.158,
+"frame": 9995
+},
+{
+"shot": "19",
+"scene": "08-outro",
+"t": 337.708,
+"frame": 10131
+},
+{
+"shot": "19",
+"scene": "08-outro",
+"t": 342.713,
+"frame": 10281
+},
+{
+"shot": "20",
+"scene": "08-outro",
+"t": 349.117,
+"frame": 10474
+},
+{
+"shot": "20",
+"scene": "08-outro",
+"t": 354.617,
+"frame": 10638
+},
+{
+"shot": "20",
+"scene": "08-outro",
+"t": 360.667,
+"frame": 10820
+}
+]

@@ -1,0 +1,442 @@
+1
+00:00:04,000 --> 00:00:06,692
+Two people visit the same website.
+
+2
+00:00:06,692 --> 00:00:08,487
+One is an attacker.
+
+3
+00:00:08,487 --> 00:00:10,282
+The other is you.
+
+4
+00:00:10,282 --> 00:00:14,320
+You never click a bad link, or install anything.
+
+5
+00:00:14,633 --> 00:00:23,233
+But the attacker's request leaves something behind on the server, and that leftover
+gets glued to the front of your request.
+
+6
+00:00:23,533 --> 00:00:25,644
+This is HTTP request smuggling.
+
+7
+00:00:25,644 --> 00:00:34,933
+In the next few minutes, we will see what it is, why it happens, how it works, and
+how to stop it.
+
+8
+00:00:35,233 --> 00:00:38,173
+Most websites are not a single server.
+
+9
+00:00:38,173 --> 00:00:45,313
+Your request first reaches a front-end, such as a load balancer, a reverse proxy, or
+a CDN.
+
+10
+00:00:45,313 --> 00:00:50,353
+The front-end then passes it to a back-end that runs the application.
+
+11
+00:00:50,667 --> 00:00:54,987
+Opening a new connection for every request is slow.
+
+12
+00:00:54,987 --> 00:01:06,507
+So the front-end often keeps one connection to the back-end open and sends many
+requests through it, one after another, even from different users.
+
+13
+00:01:06,800 --> 00:01:11,261
+On that connection, the back-end sees one long stream of bytes.
+
+14
+00:01:11,261 --> 00:01:16,939
+It has to work out where each request ends and the next one begins.
+
+15
+00:01:16,939 --> 00:01:21,400
+If the two servers pick different places, we have a problem.
+
+16
+00:01:21,700 --> 00:01:27,406
+HTTP/1.1 gives two ways to mark the end of a body.
+
+17
+00:01:27,406 --> 00:01:29,481
+The first is Content-Length.
+
+18
+00:01:29,481 --> 00:01:32,593
+It states the size in bytes.
+
+19
+00:01:32,593 --> 00:01:37,780
+Here it says 8, and "name=bob" is exactly 8 bytes.
+
+20
+00:01:38,067 --> 00:01:40,396
+The second is Transfer-Encoding: chunked.
+
+21
+00:01:40,396 --> 00:01:42,726
+The body comes in pieces.
+
+22
+00:01:42,726 --> 00:01:48,783
+Each piece starts with its size written in hexadecimal, followed by the data.
+
+23
+00:01:48,783 --> 00:01:55,307
+A chunk of size zero, then an empty line, means the body is finished.
+
+24
+00:01:55,600 --> 00:01:58,827
+What if one request carries both?
+
+25
+00:01:58,827 --> 00:02:06,893
+The standard, RFC 9112, says Transfer-Encoding wins, and the server must close the
+connection afterward.
+
+26
+00:02:06,893 --> 00:02:10,120
+Not every server behaves that way.
+
+27
+00:02:10,433 --> 00:02:11,248
+Quick check.
+
+28
+00:02:11,248 --> 00:02:13,286
+The body is "hello world".
+
+29
+00:02:13,286 --> 00:02:14,916
+What goes in Content-Length?
+
+30
+00:02:14,916 --> 00:02:16,953
+Pause if you need to.
+
+31
+00:02:20,033 --> 00:02:23,191
+It is 11, because the space counts.
+
+32
+00:02:23,191 --> 00:02:28,153
+In chunked form, that same 11 would be written as b.
+
+33
+00:02:28,467 --> 00:02:34,936
+Request smuggling is when the front-end and back-end disagree about where a request
+ends.
+
+34
+00:02:34,936 --> 00:02:38,632
+The front-end thinks it forwarded one complete request.
+
+35
+00:02:38,632 --> 00:02:41,867
+The back-end thinks that request finished earlier.
+
+36
+00:02:42,167 --> 00:02:48,904
+The leftover bytes stay in the connection and become the start of the next request.
+
+37
+00:02:48,904 --> 00:02:51,150
+This is called a desync.
+
+38
+00:02:51,150 --> 00:02:57,887
+It comes in three classic forms, named after which header each server follows,
+front-end first.
+
+39
+00:02:58,200 --> 00:02:59,418
+First, CL.TE.
+
+40
+00:02:59,418 --> 00:03:01,853
+The front-end reads Content-Length.
+
+41
+00:03:01,853 --> 00:03:04,289
+The back-end reads Transfer-Encoding.
+
+42
+00:03:04,289 --> 00:03:09,160
+The attacker sends one request that contains both.
+
+43
+00:03:09,467 --> 00:03:16,277
+The front-end counts 6 bytes: the zero, two line breaks of two bytes each, and the
+letter G.
+
+44
+00:03:16,277 --> 00:03:18,547
+That matches, so it forwards everything.
+
+45
+00:03:18,833 --> 00:03:20,790
+The back-end reads chunks instead.
+
+46
+00:03:20,790 --> 00:03:25,879
+It sees a chunk of size zero and decides the request is over.
+
+47
+00:03:25,879 --> 00:03:28,228
+The G has not been read.
+
+48
+00:03:28,228 --> 00:03:29,793
+It sits there waiting.
+
+49
+00:03:30,100 --> 00:03:31,033
+Your turn.
+
+50
+00:03:31,033 --> 00:03:34,300
+The next user sends a POST request.
+
+51
+00:03:34,300 --> 00:03:37,100
+What method does the back-end see?
+
+52
+00:03:39,700 --> 00:03:40,821
+It sees GPOST.
+
+53
+00:03:40,821 --> 00:03:44,558
+The G is attached to the front of their request.
+
+54
+00:03:44,558 --> 00:03:49,789
+The server does not know that method, so this innocent user gets an error.
+
+55
+00:03:49,789 --> 00:03:55,020
+One letter is harmless, but the attacker can leave much more than one letter.
+
+56
+00:03:55,333 --> 00:03:57,653
+TE.CL is the reverse.
+
+57
+00:03:57,653 --> 00:04:03,453
+Now the front-end reads chunks, and the back-end reads Content-Length.
+
+58
+00:04:03,767 --> 00:04:09,647
+The front-end sees a chunk of size 5c in hexadecimal, which is 92 bytes.
+
+59
+00:04:09,647 --> 00:04:16,787
+Those 92 bytes look like a whole second request, but to the front-end they are only
+data.
+
+60
+00:04:16,787 --> 00:04:20,567
+Then comes the zero chunk, so it forwards everything.
+
+61
+00:04:20,867 --> 00:04:24,358
+The back-end trusts Content-Length, which says 4.
+
+62
+00:04:24,358 --> 00:04:28,847
+Four bytes covers just "5c" and its line break.
+
+63
+00:04:28,847 --> 00:04:30,842
+The request ends there.
+
+64
+00:04:30,842 --> 00:04:36,827
+Everything after it, starting with GPOST, is treated as a new request.
+
+65
+00:04:37,133 --> 00:04:42,420
+The hidden request claims 15 bytes of body, but only 10 are there.
+
+66
+00:04:42,420 --> 00:04:44,453
+What does the back-end do?
+
+67
+00:04:46,733 --> 00:04:48,828
+The answer is option 2.
+
+68
+00:04:48,828 --> 00:04:54,693
+It waits, then takes the missing 5 bytes from whoever sends the next request.
+
+69
+00:04:55,000 --> 00:04:58,344
+In TE.TE, both servers support chunked encoding.
+
+70
+00:04:58,344 --> 00:05:03,120
+So at first it looks like they will always agree.
+
+71
+00:05:03,433 --> 00:05:11,746
+The attacker disguises the header, for example with a wrong value or an extra space
+before the colon.
+
+72
+00:05:11,746 --> 00:05:20,059
+If one server still accepts it and the other ignores it, the ignoring server falls
+back to Content-Length.
+
+73
+00:05:20,059 --> 00:05:23,753
+Then we are back to CL.TE or TE.CL.
+
+74
+00:05:24,067 --> 00:05:26,362
+Here is why this matters.
+
+75
+00:05:26,362 --> 00:05:34,627
+Say the front-end blocks everyone from the admin page, and the back-end trusts
+whatever the front-end lets through.
+
+76
+00:05:34,933 --> 00:05:36,693
+The attacker uses CL.TE.
+
+77
+00:05:36,693 --> 00:05:42,413
+The front-end sees a normal POST to the home page and allows it.
+
+78
+00:05:42,413 --> 00:05:45,933
+The admin request is hidden in the body.
+
+79
+00:05:46,233 --> 00:05:48,387
+The back-end splits it off.
+
+80
+00:05:48,387 --> 00:05:51,401
+The attacker then sends a second request.
+
+81
+00:05:51,401 --> 00:05:59,153
+Its first line is swallowed by the X-Ignore header, and its remaining headers
+complete the hidden admin request.
+
+82
+00:05:59,467 --> 00:06:02,057
+The attacker receives the admin page.
+
+83
+00:06:02,057 --> 00:06:09,827
+The same trick can be used to capture other users' requests, poison caches, or take
+over their sessions.
+
+84
+00:06:10,133 --> 00:06:12,878
+You might think HTTP/2 fixes this.
+
+85
+00:06:12,878 --> 00:06:20,653
+HTTP/2 sends data in frames that carry their own length, so there is little room to
+disagree.
+
+86
+00:06:20,967 --> 00:06:29,149
+But many front-ends accept HTTP/2 and then rewrite it as HTTP/1.1 for the back-end.
+
+87
+00:06:29,149 --> 00:06:31,487
+This is called downgrading.
+
+88
+00:06:31,800 --> 00:06:40,603
+If a false content-length survives the rewrite, the back-end believes it, and the
+rest of the body is smuggled.
+
+89
+00:06:40,603 --> 00:06:42,920
+This variant is called H2.CL.
+
+90
+00:06:43,233 --> 00:06:47,702
+To test for CL.TE, send an incomplete chunked body.
+
+91
+00:06:47,702 --> 00:06:50,682
+The front-end forwards only 4 bytes.
+
+92
+00:06:50,682 --> 00:06:57,633
+A vulnerable back-end keeps waiting for the rest, so the response is noticeably
+slow.
+
+93
+00:06:57,933 --> 00:07:02,412
+The HTTP Request Smuggler extension for Burp automates this.
+
+94
+00:07:02,412 --> 00:07:10,373
+Only test systems you have permission to test, because a probe can break other
+users' requests.
+
+95
+00:07:10,667 --> 00:07:18,147
+The strongest fix is to use HTTP/2 all the way to the back-end, with no downgrading.
+
+96
+00:07:18,433 --> 00:07:27,427
+If you cannot, have the front-end normalize requests, and have the back-end reject
+ambiguous ones and close the connection.
+
+97
+00:07:27,427 --> 00:07:32,633
+Turning off connection reuse helps, but does not stop every variant.
+
+98
+00:07:32,933 --> 00:07:34,276
+Last round.
+
+99
+00:07:34,276 --> 00:07:37,631
+In TE.CL, who reads Content-Length?
+
+100
+00:07:37,631 --> 00:07:38,973
+The back-end.
+
+101
+00:07:39,333 --> 00:07:41,517
+Where do smuggled bytes go?
+
+102
+00:07:41,517 --> 00:07:44,573
+To the start of the next request.
+
+103
+00:07:45,733 --> 00:07:48,579
+Is HTTP/2 at the front enough?
+
+104
+00:07:48,579 --> 00:07:49,053
+No.
+
+105
+00:07:51,533 --> 00:07:55,650
+Smuggling needs two servers reading the same bytes differently.
+
+106
+00:07:55,650 --> 00:08:02,053
+Make them agree, or remove the ambiguity, and the leftover has nowhere to hide.

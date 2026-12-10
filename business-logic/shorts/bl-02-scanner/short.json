@@ -1,0 +1,16 @@
+{
+  "name": "bl-02-scanner",
+  "master": "/home/thinh/proj/youtube/business-logic",
+  "scene": "01-part1",
+  "shots": [
+    "5",
+    "6"
+  ],
+  "scene_start": 0.0,
+  "scene_dur": 144.1,
+  "span_start": 102.267,
+  "span_dur": 41.833,
+  "trim_offset": 102.267,
+  "scale": 1.02,
+  "port": 9052
+}

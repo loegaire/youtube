@@ -1,0 +1,18 @@
+[
+ {
+  "id": "011",
+  "text": "Option 2. It reads location dot hash, decodes it, and writes it with inner H.T.M.L. Option 1 reads an attacker controlled value, but text content treats it as plain text. Option 3 is server side reflection: the server put the input into the H.T.M.L. before the browser received it."
+ },
+ {
+  "id": "017",
+  "text": "2. Browsers that follow the U.R.L. standard percent encode spaces, double quotes, angle brackets, and backticks in the fragment. So location dot hash returns percent three C image, and inner H.T.M.L. receives plain text. The payload works if the page decodes the value first, or if the data comes from a source the browser does not encode, such as post message, local storage, or a cookie."
+ },
+ {
+  "id": "023",
+  "text": "2. It closes the attribute and the tag, then adds an image with on error. 1 stays inside the attribute as text. 3 is not a U.R.L. sink. Body contexts need a tag. Attributes need a quote breakout. Script strings need syntax closure. And U.R.L. sinks need a javascript colon scheme."
+ },
+ {
+  "id": "026",
+  "text": "Option 3. Fix one is solid, because text content never parses H.T.M.L. Fix two blocks javascript colon U.R.L.s, so the X.S.S. is closed. But H.T.T.P.S. colon slash slash attacker dot example starts with H.T.T.P., so the open redirect remains. Parse the value with the U.R.L. constructor against your own origin, and compare origins, or check the host against an allowlist."
+ }
+]

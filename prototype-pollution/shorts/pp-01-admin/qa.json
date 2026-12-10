@@ -1,0 +1,40 @@
+{
+  "slug": "pp-01-admin",
+  "duration": 32.5,
+  "span": 32.5,
+  "delta": 0.0,
+  "max_dB": -2.6,
+  "w": 1080,
+  "h": 1920,
+  "fps": "30/1",
+  "beats": [
+    {
+      "t": 3.9,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 12.35,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 21.45,
+      "edge": 0,
+      "caption_lines": 3
+    },
+    {
+      "t": 29.9,
+      "edge": 0,
+      "caption_lines": 1
+    }
+  ],
+  "checks": {
+    "duration_ok": true,
+    "volume_ok": true,
+    "geom_ok": true,
+    "edge_ok": true,
+    "captions_ok": true
+  },
+  "pass": true
+}

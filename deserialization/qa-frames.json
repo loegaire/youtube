@@ -1,0 +1,308 @@
+[
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 8.683,
+"frame": 260
+},
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 19.103,
+"frame": 573
+},
+{
+"shot": "0",
+"scene": "01-part1",
+"t": 30.565,
+"frame": 917
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 48.242,
+"frame": 1447
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 64.452,
+"frame": 1934
+},
+{
+"shot": "1",
+"scene": "01-part1",
+"t": 82.283,
+"frame": 2468
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 97.308,
+"frame": 2919
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 107.558,
+"frame": 3227
+},
+{
+"shot": "2",
+"scene": "01-part1",
+"t": 118.833,
+"frame": 3565
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 131.067,
+"frame": 3932
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 140.827,
+"frame": 4225
+},
+{
+"shot": "3",
+"scene": "01-part1",
+"t": 151.563,
+"frame": 4547
+},
+{
+"shot": "4",
+"scene": "02-lab",
+"t": 169.033,
+"frame": 5071
+},
+{
+"shot": "4",
+"scene": "02-lab",
+"t": 185.313,
+"frame": 5559
+},
+{
+"shot": "4",
+"scene": "02-lab",
+"t": 203.221,
+"frame": 6097
+},
+{
+"shot": "5",
+"scene": "02-lab",
+"t": 220.108,
+"frame": 6603
+},
+{
+"shot": "5",
+"scene": "02-lab",
+"t": 232.558,
+"frame": 6977
+},
+{
+"shot": "5",
+"scene": "02-lab",
+"t": 246.253,
+"frame": 7388
+},
+{
+"shot": "6",
+"scene": "02-lab",
+"t": 258.575,
+"frame": 7757
+},
+{
+"shot": "6",
+"scene": "02-lab",
+"t": 267.385,
+"frame": 8022
+},
+{
+"shot": "6",
+"scene": "02-lab",
+"t": 277.076,
+"frame": 8312
+},
+{
+"shot": "7",
+"scene": "02-lab",
+"t": 287.442,
+"frame": 8623
+},
+{
+"shot": "7",
+"scene": "02-lab",
+"t": 295.652,
+"frame": 8870
+},
+{
+"shot": "7",
+"scene": "02-lab",
+"t": 304.683,
+"frame": 9140
+},
+{
+"shot": "8",
+"scene": "03-hooks",
+"t": 321.958,
+"frame": 9659
+},
+{
+"shot": "8",
+"scene": "03-hooks",
+"t": 338.748,
+"frame": 10162
+},
+{
+"shot": "8",
+"scene": "03-hooks",
+"t": 357.217,
+"frame": 10717
+},
+{
+"shot": "9",
+"scene": "03-hooks",
+"t": 375.917,
+"frame": 11278
+},
+{
+"shot": "9",
+"scene": "03-hooks",
+"t": 390.297,
+"frame": 11709
+},
+{
+"shot": "9",
+"scene": "03-hooks",
+"t": 406.115,
+"frame": 12183
+},
+{
+"shot": "10",
+"scene": "03-hooks",
+"t": 422.475,
+"frame": 12674
+},
+{
+"shot": "10",
+"scene": "03-hooks",
+"t": 435.205,
+"frame": 13056
+},
+{
+"shot": "10",
+"scene": "03-hooks",
+"t": 449.208,
+"frame": 13476
+},
+{
+"shot": "11",
+"scene": "04-detect",
+"t": 467.033,
+"frame": 14011
+},
+{
+"shot": "11",
+"scene": "04-detect",
+"t": 482.313,
+"frame": 14469
+},
+{
+"shot": "11",
+"scene": "04-detect",
+"t": 499.121,
+"frame": 14974
+},
+{
+"shot": "12",
+"scene": "04-detect",
+"t": 514.9,
+"frame": 15447
+},
+{
+"shot": "12",
+"scene": "04-detect",
+"t": 526.5,
+"frame": 15795
+},
+{
+"shot": "12",
+"scene": "04-detect",
+"t": 539.26,
+"frame": 16178
+},
+{
+"shot": "13",
+"scene": "05-fix",
+"t": 552.167,
+"frame": 16565
+},
+{
+"shot": "13",
+"scene": "05-fix",
+"t": 562.087,
+"frame": 16863
+},
+{
+"shot": "13",
+"scene": "05-fix",
+"t": 572.999,
+"frame": 17190
+},
+{
+"shot": "14",
+"scene": "05-fix",
+"t": 584.575,
+"frame": 17537
+},
+{
+"shot": "14",
+"scene": "05-fix",
+"t": 593.705,
+"frame": 17811
+},
+{
+"shot": "14",
+"scene": "05-fix",
+"t": 603.748,
+"frame": 18112
+},
+{
+"shot": "15",
+"scene": "05-fix",
+"t": 615.717,
+"frame": 18472
+},
+{
+"shot": "15",
+"scene": "05-fix",
+"t": 625.697,
+"frame": 18771
+},
+{
+"shot": "15",
+"scene": "05-fix",
+"t": 636.675,
+"frame": 19100
+},
+{
+"shot": "16",
+"scene": "06-recap",
+"t": 650.442,
+"frame": 19513
+},
+{
+"shot": "16",
+"scene": "06-recap",
+"t": 662.172,
+"frame": 19865
+},
+{
+"shot": "16",
+"scene": "06-recap",
+"t": 675.075,
+"frame": 20252
+}
+]

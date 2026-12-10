@@ -1,0 +1,62 @@
+[
+ {
+  "id": "001",
+  "text": "Here is an online shop with a Check Stock button. Pick London, click check, and the page answers sixty-eight units. Now intercept that request, append a vertical bar and who am I to the store I.D., and send it again. Instead of stock counts, the page prints the server's Linux account name. That bug is O.S. command injection."
+ },
+ {
+  "id": "002",
+  "text": "Passing untrusted input to a shell has caused massive outages and enterprise breaches. In September two thousand fourteen, St\u00e9phane Chazelas found Shellshock, C.V.E. two thousand fourteen, sixty-two seventy-one, where G.N.U. Bash ran trailing commands inside environment variables across millions of servers. Across the router waves, November two thousand sixteen saw S.O.A.P. command injection on port seven five four seven knock roughly nine hundred thousand Deutsche Telekom home routers offline. In January two thousand twenty-four, C.V.E. two thousand twenty-four, twenty-one eight eighty-seven in Ivanti Connect Secure compromised over one thousand seven hundred V.P.N. gateways and triggered C.I.S.A. Emergency Directive twenty-four zero one."
+ },
+ {
+  "id": "003",
+  "text": "Why does this happen? Look at the seam between your language and the operating system along The Shell Pipeline. Calling Python's os dot system, PHP's shell underscore exec, or Node's child underscore process dot exec does not launch a program directly. Instead, your runtime spawns a command shell like slash bin slash sh or Windows cmd dot exe and passes one flat string. Picture handing one handwritten note to a general contractor whose job is reading punctuation marks as orders to hire extra workers."
+ },
+ {
+  "id": "004",
+  "text": "That seam drives PortSwigger's first lab, O.S. command injection, simple case. The shop glues product I.D. and store I.D. onto stockreport dot pl, three eight one, twenty-nine. Send twenty-nine, pipe, who am I, and the shell treats that pipe as a metacharacter, a symbol with control meaning, runs who am I, and echoes its output right inside the H.T.T.P. response."
+ },
+ {
+  "id": "005",
+  "text": "Each separator in stage three solves a distinct problem. On Unix, a semicolon runs command A, then runs command B whether A succeeded or failed, though Windows cmd ignores semicolons. A single ampersand backgrounds command A on Unix so B starts immediately without waiting, and runs A then B sequentially on Windows. Double ampersand is logical and: B runs only when A exits zero, which fails if your input broke command A. Double pipe is logical or: B runs only when A fails, ideal when dummy input triggers an error. A single pipe starts both commands and feeds A's output into B's input; tools like who am I ignore standard input and print their own output. Finally, a U.R.L.-encoded newline, percent zero a, starts a fresh command line on both systems, slipping past punctuation filters."
+ },
+ {
+  "id": "006",
+  "text": "Separators only fire when you match the surrounding quote context. If input sits unquoted, any separator splits the command right away. Inside double quotes, Bash treats semicolons and pipes as plain text, yet still evaluates inline command substitution: backticks or dollar-sign parentheses run your inner command first and splice its output into the string. Or inject a double quote to close the string, add a separator, and comment out the leftover quote with a hash. Inside single quotes, Bash treats every character, even dollar-sign parentheses, as literal text. There, inject a single quote first to exit the string, chain your command, and close or comment out the trailing quote so the line still parses."
+ },
+ {
+  "id": "007",
+  "text": "Quick check. A Linux app wraps your input in double quotes inside a shell call and strips double quotes and backslashes, leaving dollar signs, parentheses, semicolons, and pipes intact. Which input runs the id command? Take six seconds. The answer is option two. Without closing the double quotes, semicolons and double pipes stay literal text, whereas dollar-sign parentheses still execute inside Bash double quotes."
+ },
+ {
+  "id": "008",
+  "text": "Most real endpoints never echo command output. Take a feedback mailer: succeed or fail, the page returns the exact same Thank you message. That is blind O.S. command injection, spanning four of PortSwigger's five labs. Without echoed output, three channels confirm execution. First, time delays, PortSwigger's second lab: inject double pipe, ping dash c ten one twenty-seven dot zero dot zero dot one, double pipe. Ten loopback packets fire one second apart, delaying the H.T.T.P. response by nearly ten seconds. Second, output redirection, the third lab: use greater-than to write who am I into a web-served folder like slash var slash w w w slash images, then read that file back through the site's image endpoint."
+ },
+ {
+  "id": "009",
+  "text": "What if commands run asynchronously on a background worker so response timing stays flat, and no public folder is writable? Use out-of-band detection, or O.A.S.T., as in PortSwigger's Blind O.S. command injection with out-of-band interaction lab. Firewalls routinely block outbound web requests on ports eighty and four four three, yet servers still resolve hostnames through internal D.N.S. resolvers. Burp Collaborator acts as the authoritative D.N.S. nameserver for a unique domain it assigns you. Run nslookup against that domain, and recursive D.N.S. forwards the lookup straight to your Collaborator log, carrying any prepended subdomain secret along with it."
+ },
+ {
+  "id": "010",
+  "text": "Let's walk through PortSwigger's fifth lab, Blind O.S. command injection with out-of-band data exfiltration. Submit the feedback form and send POST slash feedback slash submit to Burp Repeater. Every test returns an empty status two hundred, with zero echoed output. Step one, grab a unique domain from Burp Collaborator and replace email with x, double pipe, nslookup, plus, your Collaborator domain, double pipe. Click Poll now: a D.N.S. lookup lands in Collaborator, proving blind execution. Step two, exfiltrate data over that same channel. Prepend dollar-sign parentheses who am I dot, or backtick who am I backtick dot, right before your Collaborator domain and send it again. Poll Collaborator: the server now resolves peter dash eight x four q dot your Collaborator domain. Copy that username into Submit solution, and the lab is solved."
+ },
+ {
+  "id": "011",
+  "text": "On an authorized test, target features where developers shell out to command-line utilities: media and P.D.F. converters, legacy mailers, archive helpers, git hooks, and appliance diagnostics. Walk a quiet four-step ladder across parameters, filenames, and headers. Start with inline Collaborator substitution, which works both unquoted and inside double quotes. Next, test single-quote and double-quote closures with comment markers. If egress D.N.S. is blocked, run paired loopback pings using Linux dash c and Windows dash n, plus encoded newlines."
+ },
+ {
+  "id": "012",
+  "text": "Before filing a report, run four verification checks. One, tag each parameter, filename, and header with its own Collaborator subdomain so delayed worker callbacks identify the exact sink. Two, test quote closures and both Linux and Windows ping flags before ruling an endpoint clean. Three, never report one network hiccup; demonstrate repeatable, proportional delays across one, five, and ten packets. Four, prove execution strictly with harmless metadata like who am I or hostname."
+ },
+ {
+  "id": "013",
+  "text": "The best fix is avoiding O.S. commands altogether. Sending mail, compressing archives, fetching U.R.L.s, and resizing images all have language-native libraries that never touch a shell. When you genuinely must run an external binary, cut stage three out of The Shell Pipeline: never concatenate input into a shell string. Call argument-array A.P.I.s like Node's exec file, Java's Process Builder, or Python's subprocess dot run with shell equals false. Those pass discrete arguments straight to O.S. execve with zero shell parsing, and dash dash stops leading hyphens from acting as option flags. Pair that with strict allowlists, such as integer parsing, fixed lookup maps, or alphanumeric-only patterns, instead of brittle shell-escaping functions or character blocklists."
+ },
+ {
+  "id": "014",
+  "text": "Second check. A developer replaces os dot system with Python's subprocess dot run using an f string and shell equals true, while blocking semicolons and vertical bars. Is this endpoint safe? Take six seconds. The answer is option two. Leaving shell equals true invokes slash bin slash sh on a concatenated string, so dollar-sign parentheses, ampersands, double pipes, and newlines still run. Pass an argument list with shell equals false plus an allowlist."
+ },
+ {
+  "id": "015",
+  "text": "Hold The Shell Pipeline in mind and every lab clicks together. Concatenating input into a shell turns separators and inline substitution into extra O.S. processes, whether output reflects on the page, delays the response, writes to a static file, or exits over Collaborator D.N.S. Prefer native A.P.I.s, pass argument arrays with shell disabled, enforce strict allowlists, and user input stays plain data."
+ }
+]

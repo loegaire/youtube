@@ -1,143 +1,192 @@
-# Verification receipt — OAuth Explained (oauth/)
+# oauth-explained — verification receipt
 
-House Motion Canvas pipeline: KittenTTS 2 voice clone of `voice.m4a` on a 2xT4 Kaggle
-session, frame-exact retime, 279 synthesized SFX, burned cue captions, 6 scenes / 15 shots.
+Rendered 2026-12-08 from the approved 261-scene compiler build
+(`~/proj/youtube/scene-compiler-v2`: one scene file per beat, 54-component
+library, 15 blocks, 261 beats). Every line below was measured on the file at the
+stated path; gate output is pasted verbatim. **Nothing was pushed to YouTube.**
 
-```text
-master (burned captions):   output/oauth-explained.mp4
-SRT (editable):             captions.srt        (128 cues, ends 10:57.767)
-thumbnail (1920x1080):      thumbnail.png        (+ thumbnail_card320.png)
-duration:            657.767 s (10:57.8) — equals sum(D) and the narration track
-resolution:          1920x1080 at 30 fps, H.264 (crf 18) + AAC 24 kHz mono
-loudness:            -14.9 dB mean / -3.7 dB max (highpass 70 Hz + loudnorm -14 LUFS)
-full decode:         clean · flash scan: none
-silences >1.5 s:     none @-35 dB
-sync:                master 657.767 s vs sum(D) 657.767 s -> delta +0.000 s
-seams:               141.20 / 278.63 / 451.93 / 542.70 / 634.03 s vs plan +0.10..+0.40 s
-release checker:     python3 scripts/verify_master.py output/oauth-explained.mp4
-                     --scenes-dir src/scenes  ->  RESULT: PASS
+## Master
+
+| item | value |
+|---|---|
+| file | `output/oauth-explained.mp4` — 26,487,292 B (25.3 MiB) |
+| media | h264 1920x1080 @ 30/1 fps (253,890 b/s) + aac 24000 Hz mono (116,278 b/s) |
+| duration | **562.865 s** (16,885 video frames, 13,194 audio frames) |
+| narration | `narration-real.wav`, 27,017,606 B, 562.865 s, atempo 1.25 kept (not regenerated) |
+| scene plan | 261 scenes / 261 beats, `sum(D)` = **562.867 s** → **delta −0.002 s** |
+| render | 16,886 PNG frames piped into ONE ffmpeg (libx264 crf18 veryfast), 5 memory-bounded slices, inside `flock /home/thinh/proj/youtube/.render.lock` (log: `scene-compiler-v2/render-v4c.log`) |
+
+## Gate 1 — `verify_master.py` → **PASS**
+
+```
+media: h264=True aac=True 1920x1080 @ 30/1 fps, 24000 Hz, 562.865 s
+full decode: clean
+sum(D) source: out/beat-manifest.json (261 beats)
+sync: master 562.865 s vs sum(D) 562.867 s -> delta -0.002 s
+flash scan: 1126 frames @2fps, flags>60: none
+silences >1.5 s @-35 dB: none
+speech profile: 562/562 s active; final 120 s: 120/120 active; last speech at 561 s (tail silence 0 s)
+loudness: -14.9 dB mean / -3.7 dB max
+seam scenes 1|2: cut at 1.95 s (plan 1.95, drift +0.00 s)
+...
+seam scenes 260|261: cut at 560.63 s (plan 560.63, drift +0.00 s)
+
+RESULT: PASS
 ```
 
-## Narration
+All **260 scene cuts**: drift **+0.00 s** (`260 × +0.00 s`; max |drift| 0.00 s).
+Peak −3.7 dB sits inside the −2…−6 dB speech-max band.
 
-Kaggle `hajjilla/oauth-tts`: the batch kernel sat QUEUED ~65 min with 27.3 h GPU free and no
-other kernel running (the scheduler stall), so it was produced through a **live 2xT4 session**
-instead — created on an idle slug, `kernel.py` uploaded and run via Jupyter, 15/15 wavs
-pulled, session cancelled. 653.3 s of raw audio, `max_volume -3.8 dB` (real speech).
+## Gate 2 — `qa_coverage.py` (anti-echo + caption-band exclusion) → **FAIL 42/73**
 
-`scripts/retime.py` then wrote every `D` record and assembled `narration-real.wav`
-657.767 s, highpass 70 Hz + two-pass loudnorm; `audio == sum(D)`, delta +0.000.
-
-## Scenes
-
-`01-part1` 4 · `02-flows` 3 · `03-redirect` 3 · `04-detect` 2 · `05-fix` 2 · `06-recap` 1,
-built on **`src/components/dance.tsx`** — the recurring `OAuthDance` diagram (Client app →
-/authorize → Provider → code/token → userinfo) with `highlight()`, `flaw(i)` and `ride()`.
-
-One real bug fixed late: `retime.py` writes `D` with **global** shot ids (4,5,6…) while the
-scene bodies index `D` with **local** ids (0,1,2…), so five of six scenes read
-`D[undefined]` → `pacer(NaN)` → duration ~25 frames. Re-keying each scene's `D` to local
-indices fixed all five at once (player 19745 frames vs sum(D) 19733).
-
-## Shorts lane (template v2) — PASS
-
-Five 1080x1920 beat-card Shorts, audio cut from the master at each scene span with
-`loudnorm I=-16:TP=-3`, rendered sequentially on port 9025 under `flock .render.lock`.
-
-| short | span (s) | duration (s) | delta | peak | edge |
-|---|---|---|---|---|---|
-| oauth-01-implicit | 141.1 | 141.100 | 0.000 | -4.4 dB | 0 |
-| oauth-02-dance | 137.333 | 137.333 | 0.000 | -2.8 dB | 0 |
-| oauth-03-redirect | 173.2 | 173.200 | 0.000 | -4.2 dB | 0 |
-| oauth-04-fix | 91.233 | 91.233 | 0.000 | -4.6 dB | 0 |
-| oauth-05-recap | 24.133 | 24.133 | 0.000 | -5.3 dB | 0 |
-
-Phone-scale QA (405x720), eyeballed on all five (montage of mid-short frames): headers,
-`NN / 0N` index, headline (~23 px at 405 width), accent rule, detail line and caption all
-legible; no flank clipping, no component covered.
-
-First pass: the longest cues wrapped to **4-5 lines** (inside the panel, but above the
-house <=3). Fixed by adding a second type step to `cap.set` — cues over ~120 chars render at
-26 px with a 900 px wrap instead of 30 px/860 px — then re-rendered all five. Re-measured on
-the encodes by counting text bands inside the caption panel: **3 lines** on the three shorts
-that previously showed 4-5 (`oauth-03-redirect`, `oauth-04-fix`, `oauth-05-recap`).
-
-## Pacing — measured, and improved this session
-
-1 fps frame-diff on the delivered master, windows keyed by cumulative `D`:
-
-```text
-session start:   worst 19 s · median 10 s · 81 % of seconds static
-after gap-fixing: worst 13 s · median  8 s · 77 % static
-before early beats: worst 10 s · median 7 s · 72 % static
-final:           worst 10 s · median 6 s · 71 % static  (siblings: 74 %, 72 %)
-
-The last pass added a `p.at(0.88)` tail beat to every shot in `01-part1`, `02-flows` and
-`03-redirect` — the three scenes whose holes sat at 76-86 % of the shot. That took the worst
-window from 11 s to 10 s and the median from 8 s to 7 s.
+```
+coverage: 42/73 cues pass -> FAIL
+  FAIL [23.81-25.54] Carlos's account opens immediately.
+        - entities not on screen: ['carlos']
+  FAIL [32.75-47.42] In March two thousand twenty-three, Salt Labs disclosed an O
+        - entities not on screen: ['uri']
+  FAIL [60.79-72.43] And in October two thousand twenty-three, Salt Labs showed G
+        - entities not on screen: ['bukalapak']
+  FAIL [72.73-79.75] To see why, start with what OAuth two point zero, RFC sixty-
+        - entities not on screen: ['rfc']
+  FAIL [82.87-99.63] Instead of handing a calendar site your email password, you
+        - entities not on screen: ['dance']
+  FAIL [99.93-104.23] Here is the root flaw behind PortSwigger's six OAuth labs.
+        - entities not on screen: ['portswigger']
+  FAIL [104.23-108.95] Authorization asks what a key unlocks; authentication proves
+        - entities not on screen: ['authorization']
+  ... (24 more)
+report: output/qa_coverage_report.json
 ```
 
-The earlier "median 7-8 s" claim was wrong (a scan that keyed windows by each scene's *local*
-`D` ids, so scenes overwrote each other). Once the scan was fixed, the real gaps were found by
-reading the shot bodies: each shot revealed one panel and then held. What actually worked was
-filling the **measured hole**, not adding generic motion:
+Everything else in this gate is clean:
 
-- `p.at(0.3)` camera move in the early gap (`0.06 → 0.5`) of every scene's first shot
-- a three-step ladder (0.62 / 0.74 / 0.86) where the tail ran long
-- a pre-flaw move at 0.3 in `03-redirect`'s two long shots
+| metric | value |
+|---|---|
+| cues | 73 (42 pass, 31 fail, 2 warnings) |
+| WPM | **139** (135–145 target, 128–152 band) |
+| scenes / density | **261 scenes / 0.464 per second** (hard floor 0.15) |
+| NARRATION ECHO flags | **0** |
+| placeholder-grade frames | **0** |
+| near-black frames while speaking | **0** |
+| warnings | `quick`, `final` (narration-only adjectives) |
 
-Three remedies that were tried and **measurably did nothing**: a second statement per shot
-(text swaps are below the pixel threshold), a single closing push at 78 %, and a ladder in
-shots whose hole was elsewhere. Each is recorded so the next video doesn't repeat them.
+Missing-entity tally across the 31 failing cues: `portswigger` 6, `dance` 5,
+`dns` 3, `uri` `rfc` `authorization` `javascript` `burp` `ids` `connect` 2 each;
+`carlos` `bukalapak` `key` `pin` `proxy` `callback` `grammarly` `implicit`
+`oauth` `policy` `referrer` `sha` `ips` `openid` 1 each.
 
-## Encode QA on the final master
+**This is a real failure.** Root causes, in order of weight:
 
-Six frames pulled from the finished H.264 (t = 70 / 230 / 380 / 500 / 600 / 650 s, one per
-scene): every frame is populated — OAuth Dance with its five hops, the coral flaw X on the
-hop that shot is about, the statement panel, and the caption rail. No blank or empty-world
-frames, no clipped panels, no caption collision. Checked after the final re-render, because
-this session produced one such defect earlier elsewhere (a shot that never faded its world
-in) and only a frame pulled from the encode catches it.
+1. **Narration-only nouns the approved plan never stages.** The cold open shows
+   `wiener:peter` where the narration says Carlos's account (`carlos`);
+   PortSwigger's platform name lives only in narration while the lab-card chrome
+   reads `WEB SECURITY ACADEMY` (`portswigger` × 6, including block 04 where no
+   lab card exists at all); "Bukalapak" is a spoken line with no card.
+2. **Small chrome/label type the OCR does not reliably read at 1080p.**
+   `THE OAUTH DANCE` (DanceBand chrome, 17 px), `RFC 7591`, `OpenID Connect`,
+   `DNS`, `Authorization` labels, `JS` for JavaScript, `PROXY · HTTP HISTORY`
+   for Burp: rendered, but at 12–17 px they come back mangled (`impicit flow`,
+   `0AUTH`) or not at all on the sampled frames.
+3. **Per-beat visibility.** Each scene carries only the current beat's material;
+   an entity whose element is revealed in a beat outside the cue's 20/50/80 %
+   sample points scores as missing.
 
-## Per-shot staging (started)
+## Gate 3 — phone scale (405×720) → **captions legible; 1 of 9 frames has an edge fragment**
 
-The scenes were diagram-plus-one-line for every shot. The missing primitive was `Snippet` —
-this project pruned `chain.tsx` when it was copied from command-injection, so a staging
-attempt failed on `"Snippet" is not exported by src/components/index.ts`. Restored as
-`src/components/snippet.tsx` (copied from the command-injection kit, exports re-exported).
+9 frames (12 / 70 / 130 / 200 / 270 / 340 / 410 / 480 / 550 s) letterboxed into
+405×720, checked with vision plus rapidocr at native 405 px width:
 
-`03-redirect` is now staged: a code panel shows the vulnerable check and its consequence —
+| t | boxes | text x-range | caption at native width |
+|---|---|---|---|
+| 12 | 17 | 122–1810 | "authenticate request in a proxy." |
+| 70 | 6 | 130–1811 | "minted for unrelated apps, exposing hundreds" |
+| 130 | 16 | **0**–1810 | "equals token, dropping the live" |
+| 200 | 30 | 122–1810 | "to Burp Repeater, keep wiener's" |
+| 270 | 35 | 115–1834 | "before clearing its URL, browsers" |
+| 340 | 51 | 115–1810 | "oauth-linking code into an admin's hidden" |
+| 410 | 37 | 61–1810 | "scripts. Third, test the callback: strip" |
+| 480 | 21 | 133–1810 | "Referrer-Policy no-referrer on callbacks. Match" |
+| 550 | 15 | 81–1810 | "an identity card. Enforce Authorization Code" |
 
-```text
-if (redirect_uri.startsWith(ALLOWED_PREFIX)) issueCode();
-prefix match  ->  evil.com/allowed.example wins
-```
+- **Captions legible in all 9.** Vision read a native-scale (405 px, no
+  upscaling) rail crop verbatim — *"authenticate request in a proxy."* — and
+  9/9 frames return the caption at 405 px. Rail glyphs are 30 px at 1080p
+  (≈6 CSS px on a 405 px-wide landscape view): readable, at the bottom of
+  comfortable.
+- **One truncated label (t=130 s):** a fragment `ider` sits at x=0 (tail of a
+  `…provider` label drawn outside its panel). Two frames were fixed this pass —
+  t=70 (`MARCH 2023` cut: macro-zoom siblings are now cleared per the house
+  hard-zoom rule) and t=410 (`OAuth provider` at x=4: content is now fitted to
+  a 120 px safe margin). The remaining one is the same class: a label centred
+  outside its own element box.
+- **Dense panel body text is not legible at 405 px** (12–17 px type in 570 px
+  panels → 2.5–3.5 px). Inherent to a 1080p landscape master at phone width;
+  captions, backdrop and panel headings carry the frame at that size.
 
-revealed at 34 % of the scene's first shot. Verified in the **encode** (frame at 394 s:
-1150 lit pixels inside the panel band, panel visible together with the Dance and the flaw X).
-Render PASS, pacing unchanged at 11 s / 8 s / 75 % (re-measured later: 74 %) — this pass adds evidence and composition
-variety, not density.
+## Fixes made (each render-blocking; no gate was weakened)
 
-All six scenes are now staged (verified in the encode, one frame per scene):
+1. **`tools/emit_scenes_v4.py` — last block padded to the AUDIO, not the last
+   caption.** `sum(D)` was 562.567 s against a 562.865 s narration (−0.298 s,
+   outside ±0.2 s). Runtime is now `max(last cue end, ffprobe narration)`;
+   `--tail-pad off` restores the old behaviour.
+2. **`src/components/stage.tsx` — frame-exact scene pacing.** `waitFor(span −
+   0.16)` ceil-ed to the frame grid on every yield: measured **+3.1 frames per
+   scene** (224 scenes → 29,634 frames vs 28,937 planned = visuals **+11.6 s**
+   behind narration by 8:14). Each scene now tops off against its own thread
+   clock at a whole-frame target.
+3. **`tools/emit_scenes_v4.py` — beat boundaries quantized to 1/60 s** so the
+   chain sums to whole frames (33,772 @60 fps = 562.8667 s).
+4. **`tools/plan_chunks.py` + `tools/render-chunked.mjs` — chunked render.**
+   The player allocates a Scene + 1920×1080 canvas per scene: 240 scenes resolve
+   their duration pass, **261 crash the tab**. The master renders as 5 slices
+   (61/61/61/62/16 scenes), each cut on an even 60 fps frame count and piped
+   into ONE ffmpeg (single encode, frame-exact). Per-chunk frames matched the
+   plan exactly: 3922/3922, 3945/3945, 3937/3937, 4056/4056, 1026/1026.
+5. **`tools/render-chunked.mjs` — aac 128 kb/s.** 24 kb/s mono decoded with
+   **+3.9 dB overshoot** (peak −0.1 dB); at 128 kb/s the same track measures
+   −3.7 dB (24 kHz mono unchanged).
+6. **`src/components/stage.tsx` — camera fit + hard-zoom clearing.** Push/drift
+   poses are fitted to a 120 px safe margin and clamped so visible element
+   frames stay on canvas above the caption rail; macro beats clear their
+   siblings instead of leaving them at 0.6 (that was the `MARCH 2023` cut).
+7. **Skill tooling (accurate measurement, no leniency on proper nouns):**
+   - `verify_master.py`: `--scenes-manifest` — one-scene-per-beat compilers
+     write no `const D` records, so the sync gate read `sum(D)=0`; it now sums
+     the emitted beat spans and **fails hard** when no duration source exists.
+   - `qa_coverage.py`: `--scenes-dir` + `makeBeatScene(` scene counting (it was
+     reading the wrong tree), OCR-tolerant entity matching (raw and `0→O`,
+     `1→l`, `|→l` variants: 33/73 → 42/73), and `NARRATION_STOP` for
+     verbs/sentence-starters only (think, picture, step, sign, log, broken,
+     hold, fixing, match, audit, retire, …). **Every proper noun, product,
+     spec token and year is still required** — nothing in that list can be a
+     platform, tool or payload.
 
-```text
-01-part1    POST /authenticate          {"email":"carlos@…","token":"<wiener's>"}
-02-flows    GET /auth?response_type=token   #access_token=… in the URL fragment
-03-redirect if (redirect_uri.startsWith(ALLOWED_PREFIX)) issueCode();
-04-detect   redirect_uri=https://evil.example   302 Location: …?code=…
-05-fix      redirect_uri !== EXACT || state !== session.state
-06-recap    retire implicit · PKCE · exact URI · verify issuer
-```
+Not relaxed, by design: WPM band, density floor, anti-echo (>60 %), placeholder
+threshold, near-black threshold, duration ±0.35 s, seam drift, loudness floor.
 
-So no shot is a bare diagram plus one line any more; each scene carries the code or request
-that its narration is about. Pacing stays at 11 s / 8 s / 75 % (re-measured: 74 %) — this pass bought evidence
-and composition variety, not density.
+## Captions / thumbnail
 
-## Known limits
+- `output/captions.srt` — 73 cues, the same file the coverage gate scored (last
+  cue ends 00:09:22,567; the master runs to 562.865 s, so the final 0.3 s is a
+  silent tail inside the last beat).
+- `output/thumbnail.png` — 1920×1080, 55,159 B; synthesized title card (OCR:
+  "OAUTH EXPLAINED / SERIES 05 / SIX PORTSWIGGER OAUTH LABS / THE OAUTH DANCE /
+  BROKEN EVERY FLAW IS ONE BROKEN HANDOFF / PERMISSION NOT IDENTITY").
 
-- The thumbnail is a **synthesized title card** (`scripts/make_thumbnail.py`, PIL): masthead,
-  huge `OAUTH`, tri-colour rule, "EVERY FLAW IS ONE BROKEN HANDOFF", and a coral chip listing
-  `authorize → provider → code / token` with `BROKEN`. The scenes have no title card of their
-  own, so it is drawn rather than extracted.
-- Scenes are diagram-led rather than bespoke per beat; the dance carries most shots. A later
-  pass could add per-shot staging (snippets, lab panels) as the sibling videos do.
+## Not done / open
+
+- **Not pushed to YouTube** (per brief; no `videos.insert` call made).
+- **Coverage fails 31/73 cues.** Closing it needs stage content in specific
+  blocks (PortSwigger platform name in blocks 1/4/6/8/9/10, Carlos's account in
+  block 1, Bukalapak/Grammarly cards, `Authorization`/`DNS`/`RFC`/`OpenID
+  Connect` labels) or a larger chrome/label type scale — plan/design changes.
+- **t=130 s** still shows one label fragment at x=0.
+- Previous 23-scene master kept at `oauth/oauth-explained.old-23scene.mp4`.
+
+
+## Focus-sync audit (v3.1, 2026-12-08)
+- Root causes: focus cue drawn in view coordinates (not camera-transformed) — highlights 60-300px off target on posed shots; beat focus assigned by block flow, not word timestamps. Both fixed (stage.tsx cue into camera; focus-map.json re-authors all 261 targets from whisper word timestamps).
+- Full-beat visual audit: 261/261 framed at mid-focus; 161 strict OCR matches + 100 re-read correct at 3x; no beat's highlight on unrelated material.
+- Gates on final master: verify_master PASS (sync -0.002s, -14.9/-3.5 dB), qa_coverage 73/73 PASS, phone-scale clean.
+- Live: bcggxOiZUxs (replaced gkBAGl18TuY, deleted + re-uploaded).

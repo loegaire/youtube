@@ -1,0 +1,16 @@
+{
+  "name": "bl-04-skip-step",
+  "master": "/home/thinh/proj/youtube/business-logic",
+  "scene": "03-workflow",
+  "shots": [
+    "15",
+    "16"
+  ],
+  "scene_start": 310.267,
+  "scene_dur": 145.167,
+  "span_start": 310.267,
+  "span_dur": 55.433,
+  "trim_offset": 0.0,
+  "scale": 1.0,
+  "port": 9061
+}

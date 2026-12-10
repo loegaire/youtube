@@ -1,0 +1,78 @@
+[
+ {
+  "id": "001",
+  "text": "Here is a blog account, signed in as wiener. In another tab, an attacker page holds one hidden form: a post to slash my account slash change email, with the address attacker at evil dot net. wiener opens that page and clicks nothing, because a three line script submits the form for him. The blog sees a request carrying wiener's session cookie, changes his email, and the attacker finishes with a password reset. No password was ever stolen."
+ },
+ {
+  "id": "002",
+  "text": "This is not a museum piece. In February two thousand seven, Symantec and Indiana University described drive by pharming: a malicious page rewrote the D.N.S. settings on home routers, and their informal study put up to fifty percent of home broadband users at risk. In September two thousand eighteen, researcher mik317 reported a Department of Defense C.S.R.F. that swapped a victim's email and then used forgot password for takeover. And in November two thousand twenty six, Mandiant published C.V.E. twenty twenty six one three one nine one four, a nine point three severity in an abandoned A.S.P. dot NET anti C.S.R.F. module, now in C.I.S.A.'s exploited list."
+ },
+ {
+  "id": "003",
+  "text": "Three ingredients make C.S.R.F. work, and they line up on one loop. The target has an action worth forcing, like changing an email or a password. The session rides only on a cookie the browser attaches by itself. And the request contains no value the attacker cannot guess. Picture a mail clerk who stamps every outgoing envelope with your personal wax seal, no matter who wrote the letter. The server sees the seal and trusts the note. The cookie is ambient authority: it travels because the browser was asked, not because you agreed to this request."
+ },
+ {
+  "id": "004",
+  "text": "PortSwigger states the conditions in the same order: a relevant action, cookie based session handling, and no unpredictable parameters. That last one is the whole game. The moment a request carries a value the attacker cannot know, the note and the seal no longer match."
+ },
+ {
+  "id": "005",
+  "text": "Same Site is judged on the site, not the origin. A site is the top level domain plus one label, so app dot example dot com and intranet dot example dot com are same site, even though they are different origins. A different port breaks origin but not site, and moving from https to http breaks both. That definition explains most bypasses: anything that lands code on a sibling subdomain inherits your cookies."
+ },
+ {
+  "id": "006",
+  "text": "Run PortSwigger's first C.S.R.F. lab. Log in as wiener and change the email once. Burp records post slash my account slash change email, one body field, and a session cookie. Generate a C.S.R.F. proof of concept, edit the address, host it on the exploit server, and deliver it to the victim. His browser submits the form, the cookie rides along, and the lab solves. The exploit is a form and a submit call."
+ },
+ {
+  "id": "007",
+  "text": "Quick check. An app verifies a per session C.S.R.F. token, but only when the method is post, and its session cookie has no Same Site attribute, so Chrome applies Lax. Which change lets an attacker forge the request?"
+ },
+ {
+  "id": "008",
+  "text": "Six seconds. Option one: a cross site top level get navigation, because the token check never runs and Lax still sends the cookie."
+ },
+ {
+  "id": "009",
+  "text": "The next five labs are broken token logic. One checks the token only on post, so Burp's change request method turns the attack into a get with no token at all. Another checks the token only if the parameter exists, so deleting C.S.R.F. passes. Both are the same mistake: validation is conditional on a shape the attacker controls, not on the action. Neither lab needs the victim to type anything, because the attacker page does the work."
+ },
+ {
+  "id": "010",
+  "text": "Two more labs abuse binding. A token that is valid but not tied to the session is a password everyone can read: log in twice, move the token from account A into account B's request, and it is accepted. Better code ties the token to a separate C.S.R.F. key cookie, but here the search box reflects input into a Set Cookie header, so a zero d zero a line break smuggles a cookie into the victim's browser before the form submits."
+ },
+ {
+  "id": "011",
+  "text": "Double submit compares the C.S.R.F. body field with the C.S.R.F. cookie, nothing else. If an attacker can write that cookie, matching values cost nothing. The same carriage return line feed in the search parameter sets C.S.R.F. to fake, the form sends fake, and the comparison passes. Double submit is not a defense on a site that lets anyone set cookies, including through a sibling subdomain."
+ },
+ {
+  "id": "012",
+  "text": "A token is only unpredictable to someone who cannot read it, and only useful when it is bound to one session. Every lab so far broke one of those two clauses. Random, single use, and bound to the session: all three, or the check is decoration."
+ },
+ {
+  "id": "013",
+  "text": "Since two thousand twenty one, Chrome treats an unlabelled cookie as Lax. Lax still travels on a top level get navigation, which is why a post only action looks safe until the framework honours an override. In the method override lab, the endpoint rejects a plain get, but adding underscore method equals post to the query string makes the framework route it as a write. One link, one click, email changed."
+ },
+ {
+  "id": "014",
+  "text": "Strict cookies need a same site hop, and the labs hand you two. A comment confirmation page builds a redirect from the post id parameter, so dot dot slash walks from that gadget to slash my account slash change email, and the second request is same site with cookies attached. The sibling lab is blunter: a C.M.S. subdomain reflects a script tag, and that same site script opens a WebSocket to the chat and exfiltrates history. Referer checks fail the same way, either by deleting the header with a no referrer meta tag, or by hiding the trusted domain in a query string while a referrer policy of unsafe U.R.L. keeps it."
+ },
+ {
+  "id": "015",
+  "text": "Next check. A team sets Same Site to Strict on its session cookie and keeps a C.S.R.F. token compared only with a C.S.R.F. cookie. Which attack still works?"
+ },
+ {
+  "id": "016",
+  "text": "Six seconds. Option two: a script on a sibling subdomain sets C.S.R.F. to fake and submits the form, because a Strict cookie still travels inside the same site."
+ },
+ {
+  "id": "017",
+  "text": "Before you write the report, run six checks. Record a baseline change on two accounts you own. Move one account's token into the other's request. Delete the token, then switch post to get and add an override. Strip the Referer, then hide the target domain in a query string. Walk any client side redirect gadget with dot dot slash. And check every sibling subdomain for script injection, because same site is one site."
+ },
+ {
+  "id": "018",
+  "text": "The fix is not a token, it is a binding. Generate a random token, store it server side against the session, and compare both. Set Same Site to Lax at minimum and Strict on anything that moves money or identity, and remember that None requires Secure. Check Origin or Sec Fetch Site on state changing requests, reject get writes, and use the underscore underscore Host cookie prefix so a sibling subdomain cannot plant an overriding cookie. Django's C.S.R.F. middleware does the token half. The cookie attributes are yours."
+ },
+ {
+  "id": "019",
+  "text": "Every C.S.R.F. bug ends on the same loop: a cookie the browser volunteers, a request the attacker can shape, and an action worth forcing. Tokens help only when they are random, single use, and bound to the session. Same Site helps only when you know what a site is. And the cheapest fix is the oldest: never let a cookie alone authorise a write."
+ }
+]

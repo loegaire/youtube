@@ -1,0 +1,16 @@
+{
+  "name": "ds-04-signatures-late",
+  "master": "/home/thinh/proj/youtube/deserialization",
+  "scene": "05-fix",
+  "shots": [
+    "14",
+    "15"
+  ],
+  "scene_start": 543.9,
+  "scene_dur": 96.767,
+  "span_start": 576.967,
+  "span_dur": 63.7,
+  "trim_offset": 33.067,
+  "scale": 1.0,
+  "port": 9061
+}

@@ -1,0 +1,15 @@
+{
+  "name": "ds-01-one-byte",
+  "master": "/home/thinh/proj/youtube/deserialization",
+  "scene": "01-part1",
+  "shots": [
+    "0"
+  ],
+  "scene_start": 0.0,
+  "scene_dur": 155.467,
+  "span_start": 0.0,
+  "span_dur": 34.733,
+  "trim_offset": 0.0,
+  "scale": 1.0,
+  "port": 9061
+}

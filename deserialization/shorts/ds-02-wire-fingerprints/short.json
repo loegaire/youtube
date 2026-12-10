@@ -1,0 +1,15 @@
+{
+  "name": "ds-02-wire-fingerprints",
+  "master": "/home/thinh/proj/youtube/deserialization",
+  "scene": "04-detect",
+  "shots": [
+    "11"
+  ],
+  "scene_start": 454.3,
+  "scene_dur": 89.6,
+  "span_start": 454.3,
+  "span_dur": 50.933,
+  "trim_offset": 0.0,
+  "scale": 1.0,
+  "port": 9061
+}
