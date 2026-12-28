@@ -24,9 +24,9 @@
 | 10 | Race conditions | 6 | COMPLETE v3 (compiler race build: 264 beats/0.480 per s, 51 components, 74/74 coverage; master Rrk9UnmshL0 live 2026-12-08; shorts lane pending) |
 | 11 | GraphQL API vulnerabilities | 5 | IN FLIGHT — master re-rendered 2026-12-09 03:20 (274 beats/0.468 per s, verify_master PASS, phone 405x720 PASS); focus audit FAIL (107 MATCH / 89 MISMATCH / 78 NO-FOCUS, 27 cue regions missing — `scene-compiler-graphql/qa-focus/v6/audit.json`); coverage unmeasured; NOT PUSHED |
 | 12 | CSRF | 12 | COMPLETE v3.2 chunky-paced (151 beats/151 scenes, 17 blocks; player duration frame-exact 31682 fr after counter-budget fix in components/core.tsx; verify_master PASS — sync +0.000 s, 149/150 seams +0.00, one detector artifact at 92.72 s; qa_coverage 79/79; phone clean; focus audit 74 MATCH / 0 MISMATCH / 77 NO-FOCUS; Rjn4gbEsTHw live 2026-12-09; captions insert blocked by token scope; shorts lane pending) |
-| 13 | HTTP Host header attacks | 7 | queued |
-| 14 | Web LLM attacks | 7 | queued |
-| 15 | NoSQL injection | 4 | queued |
+| 13 | HTTP Host header attacks | 7 | BUILDING (lane scene-compiler-host; script gate-run; TTS kernel complete; audio+node_modules restored; builder re-dispatched after 429, 2026-12-28) |
+| 14 | Web LLM attacks | 8 | SCRIPT APPROVED 2026-12-28 (8 labs, not 7 — writer verified against all-labs + sitemap; est 8:31); TTS/build queued |
+| 15 | NoSQL injection | 4 | SCRIPT APPROVED 2026-12-28 (est 8:56 after 5 dialogue trims for the 8:00-9:00 span gate); TTS/build queued |
 | 16 | API testing | 5 | queued |
 | 17 | Clickjacking | 5 | queued |
 | 18 | Web cache deception | 5 | queued |

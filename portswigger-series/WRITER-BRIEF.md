@@ -3,9 +3,9 @@
 You write ONE explainer script per invocation. Output: `scripts/<topic-slug>/script.md`.
 
 ## Reference scripts (house style — read at least two before writing)
-- /home/thinh/.hermes/cache/documents/native-inputs/819f9774cb7b7f5aee2a371c983097ef40154f793ba025824a8bbcf6c492c14d/doc_e0b8abe164db_XXE_explainer_video_script_8_min.md
-- /home/thinh/proj/youtube/ssti/*.md and /home/thinh/proj/youtube/dom/*.md (finished siblings — match their structure exactly)
-- /home/thinh/proj/youtube/jwt, /home/thinh/proj/youtube/idor also have scripts.
+- portswigger-series/scripts/host-header/script.md (newest, gate-run 2026-12-08 — match its SOURCES block + gate-notes discipline exactly)
+- portswigger-series/scripts/csrf/script.md and portswigger-series/scripts/file-upload/script.md (both passed every 2026-12 gate incl. qa_coverage + focus sync)
+- Older published siblings (ssti, dom, jwt, idor, xxe) were archived in git commit 4aaa3f0 of the youtube repo — `git show 4aaa3f0:<path>` if needed.
 
 ## Format (non-negotiable — the build agents parse this)
 - `## Production notes` header: runtime target 8:00–9:00, visual style, layout zones (FULL, L/R SPLIT, LOWER THIRD, QUIZ CARD), one recurring diagram asset that is built once and re-highlighted across parts.
