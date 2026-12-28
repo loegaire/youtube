@@ -194,8 +194,8 @@ export const BLOCK: BlockSpec = {
     ],
     "id": "b01",
     "t0": 102.767,
-    "t1": 106.133,
-    "cap": "Http 1 .1 made host mandatory,",
+    "t1": 106.083,
+    "cap": "HTTP 1 .1 made host mandatory,",
     "visible": [
       "stamp"
     ],
@@ -223,9 +223,9 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b02",
-    "t0": 106.133,
-    "t1": 110.183,
-    "cap": "and every browser, proxy, and script can rewrite it.",
+    "t0": 106.083,
+    "t1": 109.883,
+    "cap": "and every browser, proxy, and script can rewrite it. Portswigger's",
     "visible": [
       "stamp",
       "stack"
@@ -264,7 +264,7 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b03",
-    "t0": 110.183,
+    "t0": 109.883,
     "t1": 113.883,
     "cap": "Portswigger's guidance is blunt. The flaw is the assumption that",
     "visible": [
@@ -307,7 +307,7 @@ export const BLOCK: BlockSpec = {
     ],
     "id": "b04",
     "t0": 113.883,
-    "t1": 117.6,
+    "t1": 117.617,
     "cap": "the header is not user -controlled. Cache, balancer,",
     "visible": [
       "stack",
@@ -344,7 +344,7 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b05",
-    "t0": 117.6,
+    "t0": 117.617,
     "t1": 121.283,
     "cap": "and app each read it, and none of them has to agree.",
     "visible": [

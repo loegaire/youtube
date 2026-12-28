@@ -167,7 +167,7 @@ export const BLOCK: BlockSpec = {
     "id": "b01",
     "t0": 409.583,
     "t1": 412.95,
-    "cap": "Next check. A CDN keys on path",
+    "cap": "check. A CDN keys on path",
     "visible": [
       "quiz"
     ],
@@ -192,8 +192,8 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b02",
     "t0": 412.95,
-    "t1": 416.317,
-    "cap": "only validates host at the edge and passes",
+    "t1": 415.9,
+    "cap": "only, validates host at the edge,",
     "visible": [
       "quiz"
     ],
@@ -221,9 +221,9 @@ export const BLOCK: BlockSpec = {
     "trans": "sweep",
     "extra": [],
     "id": "b03",
-    "t0": 416.317,
+    "t0": 415.9,
     "t1": 419.267,
-    "cap": "X forwarded host to the origin,",
+    "cap": "and passes X Forwarded Host to the origin,",
     "visible": [
       "quiz",
       "ev"
@@ -334,7 +334,7 @@ export const BLOCK: BlockSpec = {
     "id": "b07",
     "t0": 432.417,
     "t1": 436.633,
-    "cap": "Option 2. Send the valid host with an attacker forwarded host",
+    "cap": "2. Send the valid host with an attacker forwarded host",
     "visible": [
       "flow",
       "rule",

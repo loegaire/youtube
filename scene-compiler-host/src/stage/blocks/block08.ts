@@ -249,7 +249,7 @@ export const BLOCK: BlockSpec = {
     "id": "b01",
     "t0": 217.467,
     "t1": 220.833,
-    "cap": "Routing is the second half of the story. In the authentication",
+    "cap": "is the second half of the story. In the authentication",
     "visible": [
       "sess",
       "lab"
@@ -312,7 +312,7 @@ export const BLOCK: BlockSpec = {
     "id": "b03",
     "t0": 224.183,
     "t1": 227.55,
-    "cap": "at slash admin and slash admin answers that",
+    "cap": "at slash admin, and slash admin answers that",
     "visible": [
       "sess",
       "lab",
@@ -377,7 +377,7 @@ export const BLOCK: BlockSpec = {
     "id": "b05",
     "t0": 230.9,
     "t1": 234.267,
-    "cap": "same request with host localhost and the backend treats",
+    "cap": "same request with host localhost, and the back -end",
     "visible": [
       "robots",
       "ev",
@@ -410,7 +410,7 @@ export const BLOCK: BlockSpec = {
     "id": "b06",
     "t0": 234.267,
     "t1": 237.617,
-    "cap": "you as local. The access check was a",
+    "cap": "treats you as local. The access check was a",
     "visible": [
       "ev",
       "denied",
@@ -514,7 +514,7 @@ export const BLOCK: BlockSpec = {
     "id": "b09",
     "t0": 244.317,
     "t1": 247.7,
-    "cap": "just a word. One getTo slash admin",
+    "cap": "just a word. One get to slash admin",
     "visible": [
       "rep",
       "gate",

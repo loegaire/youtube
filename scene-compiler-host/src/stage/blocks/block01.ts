@@ -346,11 +346,9 @@ export const BLOCK: BlockSpec = {
     "cap": "Send it for Carlos, but change one header,",
     "visible": [
       "mail",
-      "req",
-      "login"
+      "req"
     ],
-    "focus": "title",
-    "focusEl": "login"
+    "focus": "line.1"
   },
   {
     "el": "login",
@@ -428,7 +426,7 @@ export const BLOCK: BlockSpec = {
     ],
     "id": "b04",
     "t0": 9.867,
-    "t1": 12.8,
+    "t1": 12.817,
     "cap": "reset link from that header and mails it.",
     "visible": [
       "req",
@@ -470,7 +468,7 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b05",
-    "t0": 12.8,
+    "t0": 12.817,
     "t1": 16.45,
     "cap": "Carlos clicks, the token lands in the attacker's access",
     "visible": [
@@ -514,7 +512,7 @@ export const BLOCK: BlockSpec = {
     ],
     "id": "b06",
     "t0": 16.45,
-    "t1": 19.917,
+    "t1": 19.883,
     "cap": "log, and the attacker sets a new password.",
     "visible": [
       "lab",
@@ -538,30 +536,30 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
-        "el": "ptl",
-        "reveals": [
-          [
-            "event.0",
-            "sweep"
-          ],
-          [
-            "event.1",
-            "sweep"
-          ]
-        ]
-      },
-      {
         "el": "log",
         "reveals": [
           [
             "line.0",
             "type"
+          ],
+          [
+            "line.1",
+            "type"
+          ]
+        ]
+      },
+      {
+        "el": "ptl",
+        "reveals": [
+          [
+            "event.0",
+            "sweep"
           ]
         ]
       }
     ],
     "id": "b07",
-    "t0": 19.917,
+    "t0": 19.883,
     "t1": 23.233,
     "cap": "The server did nothing wrong by its own logic.",
     "visible": [
@@ -572,17 +570,17 @@ export const BLOCK: BlockSpec = {
     "focus": "row.0"
   },
   {
-    "el": "log",
-    "reveal": "line.1",
+    "el": "ptl",
+    "reveal": "event.1",
     "reveals": [
       [
-        "line.1",
-        "type"
+        "event.1",
+        "sweep"
       ]
     ],
-    "kind": "type",
+    "kind": "sweep",
     "shot": "wide",
-    "trans": "push",
+    "trans": "sweep",
     "extra": [
       {
         "el": "count",

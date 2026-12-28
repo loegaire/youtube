@@ -319,7 +319,7 @@ export const BLOCK: BlockSpec = {
     "kind": "wipe",
     "shot": "push-l",
     "trans": "sweep",
-    "focusEl": "url"
+    "focusEl": "console"
   },
   {
     "id": "b11",

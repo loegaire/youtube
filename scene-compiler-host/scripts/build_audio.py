@@ -28,7 +28,7 @@ import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TTS = Path("/home/thinh/proj/youtube/host-header/kaggle-tts/batch-out/audio")
+TTS = ROOT / "kaggle-tts/batch-out/audio"
 SR = 24000
 FPS = 60
 GAP = 0.3

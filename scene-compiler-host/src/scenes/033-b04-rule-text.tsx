@@ -1,4 +1,4 @@
-// beat 33 · block04 · rule:text · 3.70s
+// beat 33 · block04 · rule:text · 4.00s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block04";
 

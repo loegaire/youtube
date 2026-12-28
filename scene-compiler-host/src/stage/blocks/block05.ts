@@ -304,8 +304,8 @@ export const BLOCK: BlockSpec = {
     ],
     "id": "b02",
     "t0": 125.033,
-    "t1": 128.133,
-    "cap": "The app needs an absolute URL. well,",
+    "t1": 128.067,
+    "cap": "The app needs an absolute URL,",
     "visible": [
       "diff",
       "code"
@@ -334,8 +334,8 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b03",
-    "t0": 128.133,
-    "t1": 132.25,
+    "t0": 128.067,
+    "t1": 132.233,
     "cap": "so it reads host, appends slash forgot password,",
     "visible": [
       "diff",
@@ -366,7 +366,7 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b04",
-    "t0": 132.25,
+    "t0": 132.233,
     "t1": 135.55,
     "cap": "and adds the token. Nothing in that flow looks",
     "visible": [
@@ -557,7 +557,7 @@ export const BLOCK: BlockSpec = {
     "id": "b09",
     "t0": 149.817,
     "t1": 153.383,
-    "cap": "real, and only the domain is the attackers. port",
+    "cap": "real, and only the domain is the attackers.",
     "visible": [
       "url",
       "steps",

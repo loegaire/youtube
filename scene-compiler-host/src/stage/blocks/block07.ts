@@ -174,7 +174,7 @@ export const BLOCK: BlockSpec = {
     "id": "b01",
     "t0": 186.6,
     "t1": 189.783,
-    "cap": "Quick check. A front end validates host against the",
+    "cap": "check, a front -end validates host against the",
     "visible": [
       "quiz"
     ],
@@ -356,7 +356,7 @@ export const BLOCK: BlockSpec = {
     "id": "b08",
     "t0": 211.4,
     "t1": 214.433,
-    "cap": "header never passed the same check, the edge",
+    "cap": "header never passed the same check. The edge",
     "visible": [
       "flow",
       "ev",
@@ -392,10 +392,9 @@ export const BLOCK: BlockSpec = {
     "visible": [
       "ev",
       "count",
-      "quiz"
+      "verdict"
     ],
-    "focus": "question",
-    "focusEl": "quiz"
+    "focus": "detail"
   }
 ],
 };

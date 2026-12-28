@@ -391,7 +391,7 @@ export const BLOCK: BlockSpec = {
     "id": "b04",
     "t0": 292.8,
     "t1": 296.417,
-    "cap": "-end roots wherever host points. And if the front -end",
+    "cap": "-end routes wherever host points. And if the front -end",
     "visible": [
       "lane",
       "route",
@@ -427,15 +427,14 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b05",
     "t0": 296.417,
-    "t1": 300.3,
-    "cap": "validates only the first request on a keep -alive connection,",
+    "t1": 300.283,
+    "cap": "validates only the first request on a keep alive connection,",
     "visible": [
       "route",
       "rep",
       "time"
     ],
-    "focus": "pass.1",
-    "focusEl": "route"
+    "focus": "slot"
   },
   {
     "el": "time",
@@ -474,7 +473,7 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b06",
-    "t0": 300.3,
+    "t0": 300.283,
     "t1": 303.317,
     "cap": "send a harmless request with the real host,",
     "visible": [
@@ -562,7 +561,7 @@ export const BLOCK: BlockSpec = {
     "id": "b08",
     "t0": 307.283,
     "t1": 310.9,
-    "cap": ".0 .1 down the same socket.",
+    "cap": ".0 .1 down the same socket. The",
     "visible": [
       "time",
       "exch",

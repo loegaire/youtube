@@ -1,4 +1,4 @@
-// beat 38 · block05 · kill:step.1 · 4.12s
+// beat 38 · block05 · kill:step.1 · 4.17s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block05";
 

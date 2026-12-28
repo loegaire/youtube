@@ -319,8 +319,7 @@
     {
      "el": "req",
      "reveal": "line.1",
-     "focus": "title",
-     "focusEl": "login",
+     "focus": "line.1",
      "kind": "type",
      "shot": "push-l",
      "trans": "push",
@@ -354,8 +353,7 @@
      ],
      "visible": [
       "mail",
-      "req",
-      "login"
+      "req"
      ]
     },
     {
@@ -410,7 +408,7 @@
      "trans": "sweep",
      "cap": "reset link from that header and mails it.",
      "t0": 9.867,
-     "t1": 12.8,
+     "t1": 12.817,
      "reveals": [
       [
        "creds",
@@ -451,7 +449,7 @@
      "shot": "drift",
      "trans": "push",
      "cap": "Carlos clicks, the token lands in the attacker's access",
-     "t0": 12.8,
+     "t0": 12.817,
      "t1": 16.45,
      "reveals": [
       [
@@ -494,7 +492,7 @@
      "trans": "push",
      "cap": "log, and the attacker sets a new password.",
      "t0": 16.45,
-     "t1": 19.917,
+     "t1": 19.883,
      "reveals": [
       [
        "stop.1",
@@ -534,7 +532,7 @@
      "shot": "push-l",
      "trans": "push",
      "cap": "The server did nothing wrong by its own logic.",
-     "t0": 19.917,
+     "t0": 19.883,
      "t1": 23.233,
      "reveals": [
       [
@@ -544,24 +542,24 @@
      ],
      "extra": [
       {
-       "el": "ptl",
-       "reveals": [
-        [
-         "event.0",
-         "sweep"
-        ],
-        [
-         "event.1",
-         "sweep"
-        ]
-       ]
-      },
-      {
        "el": "log",
        "reveals": [
         [
          "line.0",
          "type"
+        ],
+        [
+         "line.1",
+         "type"
+        ]
+       ]
+      },
+      {
+       "el": "ptl",
+       "reveals": [
+        [
+         "event.0",
+         "sweep"
         ]
        ]
       }
@@ -573,20 +571,20 @@
      ]
     },
     {
-     "el": "log",
-     "reveal": "line.1",
+     "el": "ptl",
+     "reveal": "event.1",
      "focus": "count.1",
      "focusEl": "count",
-     "kind": "type",
+     "kind": "sweep",
      "shot": "wide",
-     "trans": "push",
+     "trans": "sweep",
      "cap": "It believed a header the client wrote. The",
      "t0": 23.233,
      "t1": 26.317,
      "reveals": [
       [
-       "line.1",
-       "type"
+       "event.1",
+       "sweep"
       ]
      ],
      "extra": [
@@ -927,7 +925,7 @@
      "kind": "reveal",
      "shot": "push-l",
      "trans": "glide",
-     "cap": "-8295 describes wordpress",
+     "cap": "8295 describes WordPress",
      "t0": 29.833,
      "t1": 33.367,
      "reveals": [
@@ -1063,7 +1061,7 @@
      "kind": "sweep",
      "shot": "push-l",
      "trans": "sweep",
-     "cap": "IDRAC -8 under CVE -2021 -21510,",
+     "cap": "IDRAC 8 under CVE 2021 21510,",
      "t0": 47.45,
      "t1": 50.983,
      "reveals": [
@@ -1123,7 +1121,7 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "a webcache or trigger redirects, and in October 2021,",
+     "cap": "a web cache or trigger redirects. And in October 2021,",
      "t0": 54.5,
      "t1": 58.017,
      "reveals": [
@@ -1182,7 +1180,7 @@
      "kind": "reveal",
      "shot": "push-r",
      "trans": "glide",
-     "cap": ".0 for CVE -2021 -41114,",
+     "cap": ".0 for CVE 2021 41114,",
      "t0": 61.55,
      "t1": 65.067,
      "reveals": [
@@ -1237,12 +1235,12 @@
     {
      "el": "count",
      "reveal": "count.0",
-     "focus": "line.1",
+     "focus": "line.0",
      "focusEl": "typo",
      "kind": "count",
      "shot": "drift",
      "trans": "push",
-     "cap": "the trusted host setting stopped being checked and absolute",
+     "cap": "where the trusted host setting stopped being checked and absolute",
      "t0": 68.583,
      "t1": 72.117,
      "reveals": [
@@ -1619,7 +1617,7 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "Pikchan Apartment building with one street address and a hundred",
+     "cap": "Pikchan Apartment building with one street address and 100",
      "t0": 75.633,
      "t1": 79.033,
      "reveals": [
@@ -1691,7 +1689,7 @@
      "kind": "snap",
      "shot": "push-r",
      "trans": "push",
-     "cap": "and the mail room slides it under that door without",
+     "cap": "and the mailroom slides it under that door",
      "t0": 82.417,
      "t1": 85.8,
      "reveals": [
@@ -1852,8 +1850,7 @@
     {
      "el": "stack",
      "reveal": "node.3",
-     "focus": "step.3",
-     "focusEl": "steps",
+     "focus": "flaw.0",
      "kind": "reveal",
      "shot": "push-l",
      "trans": "push",
@@ -2147,9 +2144,9 @@
      "kind": "stamp",
      "shot": "wide",
      "trans": "pulse",
-     "cap": "Http 1 .1 made host mandatory,",
+     "cap": "HTTP 1 .1 made host mandatory,",
      "t0": 102.767,
-     "t1": 106.133,
+     "t1": 106.083,
      "reveals": [
       [
        "stamp",
@@ -2186,9 +2183,9 @@
      "kind": "reveal",
      "shot": "push-l",
      "trans": "push",
-     "cap": "and every browser, proxy, and script can rewrite it.",
-     "t0": 106.133,
-     "t1": 110.183,
+     "cap": "and every browser, proxy, and script can rewrite it. Portswigger's",
+     "t0": 106.083,
+     "t1": 109.883,
      "reveals": [
       [
        "node.3",
@@ -2217,7 +2214,7 @@
      "shot": "push-r",
      "trans": "sweep",
      "cap": "Portswigger's guidance is blunt. The flaw is the assumption that",
-     "t0": 110.183,
+     "t0": 109.883,
      "t1": 113.883,
      "reveals": [
       [
@@ -2259,7 +2256,7 @@
      "trans": "push",
      "cap": "the header is not user -controlled. Cache, balancer,",
      "t0": 113.883,
-     "t1": 117.6,
+     "t1": 117.617,
      "reveals": [
       [
        "actor.1",
@@ -2299,7 +2296,7 @@
      "shot": "drift",
      "trans": "push",
      "cap": "and app each read it, and none of them has to agree.",
-     "t0": 117.6,
+     "t0": 117.617,
      "t1": 121.283,
      "reveals": [
       [
@@ -2636,9 +2633,9 @@
      "kind": "type",
      "shot": "push-l",
      "trans": "push",
-     "cap": "The app needs an absolute URL. well,",
+     "cap": "The app needs an absolute URL,",
      "t0": 125.033,
-     "t1": 128.133,
+     "t1": 128.067,
      "reveals": [
       [
        "line.1",
@@ -2673,8 +2670,8 @@
      "shot": "push-r",
      "trans": "push",
      "cap": "so it reads host, appends slash forgot password,",
-     "t0": 128.133,
-     "t1": 132.25,
+     "t0": 128.067,
+     "t1": 132.233,
      "reveals": [
       [
        "step.1",
@@ -2705,7 +2702,7 @@
      "shot": "top",
      "trans": "push",
      "cap": "and adds the token. Nothing in that flow looks",
-     "t0": 132.25,
+     "t0": 132.233,
      "t1": 135.55,
      "reveals": [
       [
@@ -2881,7 +2878,7 @@
      "kind": "stamp",
      "shot": "wide",
      "trans": "push",
-     "cap": "real, and only the domain is the attackers. port",
+     "cap": "real, and only the domain is the attackers.",
      "t0": 149.817,
      "t1": 153.383,
      "reveals": [
@@ -3233,7 +3230,7 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "swickers basic password reset poisoning lab walks",
+     "cap": "Portswigger's basic password reset poisoning lab walks",
      "t0": 153.383,
      "t1": 156.7,
      "reveals": [
@@ -3262,11 +3259,12 @@
     {
      "el": "lab",
      "reveal": "cta",
-     "focus": "title",
+     "focus": "step.0",
+     "focusEl": "steps",
      "kind": "snap",
      "shot": "push-l",
      "trans": "pulse",
-     "cap": "it end to end request a reset for your own",
+     "cap": "it end -to -end. Request a reset for your own",
      "t0": 156.7,
      "t1": 160.033,
      "reveals": [
@@ -3291,7 +3289,8 @@
       }
      ],
      "visible": [
-      "lab"
+      "lab",
+      "steps"
      ]
     },
     {
@@ -3301,7 +3300,7 @@
      "kind": "slide",
      "shot": "push-r",
      "trans": "push",
-     "cap": "account and read the mail the link carries temp forgot",
+     "cap": "account and read the mail. The link carries temp forgot",
      "t0": 160.033,
      "t1": 163.35,
      "reveals": [
@@ -3331,9 +3330,9 @@
      "kind": "wipe",
      "shot": "top",
      "trans": "sweep",
-     "cap": "password token in repeater swap",
+     "cap": "password token. In Repeater,",
      "t0": 163.35,
-     "t1": 166.667,
+     "t1": 166.317,
      "reveals": [
       [
        "url",
@@ -3366,8 +3365,8 @@
      "kind": "snap",
      "shot": "drift",
      "trans": "pulse",
-     "cap": "host for your exploit server change username",
-     "t0": 166.667,
+     "cap": "swap host for your exploit server, change username to",
+     "t0": 166.317,
      "t1": 170.0,
      "reveals": [
       [
@@ -3408,7 +3407,7 @@
      "kind": "reveal",
      "shot": "bottom",
      "trans": "push",
-     "cap": "to Carlos and send Carlos clicks your",
+     "cap": "to Carlos and send. Carlos clicks your",
      "t0": 170.0,
      "t1": 173.317,
      "reveals": [
@@ -3419,19 +3418,19 @@
      ],
      "extra": [
       {
-       "el": "status",
+       "el": "count",
        "reveals": [
         [
-         "row.0",
-         "reveal"
+         "count.0",
+         "count"
         ],
         [
-         "row.1",
-         "reveal"
+         "count.1",
+         "count"
         ],
         [
-         "row.2",
-         "reveal"
+         "count.2",
+         "count"
         ]
        ]
       }
@@ -3443,79 +3442,15 @@
      ]
     },
     {
-     "el": "ev",
-     "reveal": "row.0",
-     "focus": "row.2",
-     "kind": "sweep",
-     "shot": "push-l",
-     "trans": "sweep",
-     "cap": "access log records the token and you paste it into",
-     "t0": 173.317,
-     "t1": 176.633,
-     "reveals": [
-      [
-       "row.0",
-       "sweep"
-      ],
-      [
-       "row.1",
-       "sweep"
-      ],
-      [
-       "row.2",
-       "sweep"
-      ]
-     ],
-     "extra": [],
-     "visible": [
-      "rep",
-      "hist",
-      "ev"
-     ]
-    },
-    {
-     "el": "count",
-     "reveal": "count.0",
-     "focus": "title",
-     "focusEl": "lab",
-     "kind": "count",
-     "shot": "wide",
-     "trans": "push",
-     "cap": "the genuine reset URL the mail was",
-     "t0": 176.633,
-     "t1": 179.95,
-     "reveals": [
-      [
-       "count.0",
-       "count"
-      ],
-      [
-       "count.1",
-       "count"
-      ],
-      [
-       "count.2",
-       "count"
-      ]
-     ],
-     "extra": [],
-     "visible": [
-      "hist",
-      "ev",
-      "lab"
-     ]
-    },
-    {
      "el": "login",
      "reveal": "url",
-     "focus": "row.1",
-     "focusEl": "ev",
+     "focus": "url",
      "kind": "wipe",
-     "shot": "wide",
+     "shot": "push-l",
      "trans": "sweep",
-     "cap": "never forged. Only the domain inside it moved.",
-     "t0": 179.95,
-     "t1": 183.667,
+     "cap": "access log records the token, and you paste it into",
+     "t0": 173.317,
+     "t1": 176.633,
      "reveals": [
       [
        "url",
@@ -3532,21 +3467,84 @@
      ],
      "extra": [],
      "visible": [
-      "ev",
-      "count",
+      "rep",
+      "hist",
       "login"
+     ]
+    },
+    {
+     "el": "status",
+     "reveal": "row.0",
+     "focus": "blurb",
+     "focusEl": "lab",
+     "kind": "reveal",
+     "shot": "wide",
+     "trans": "push",
+     "cap": "the genuine reset URL. The mail was",
+     "t0": 176.633,
+     "t1": 179.95,
+     "reveals": [
+      [
+       "row.0",
+       "reveal"
+      ],
+      [
+       "row.1",
+       "reveal"
+      ],
+      [
+       "row.2",
+       "reveal"
+      ]
+     ],
+     "extra": [],
+     "visible": [
+      "hist",
+      "login",
+      "lab"
+     ]
+    },
+    {
+     "el": "ev",
+     "reveal": "row.0",
+     "focus": "row.1",
+     "kind": "sweep",
+     "shot": "wide",
+     "trans": "sweep",
+     "cap": "never forged. Only the domain inside it moved.",
+     "t0": 179.95,
+     "t1": 183.633,
+     "reveals": [
+      [
+       "row.0",
+       "sweep"
+      ],
+      [
+       "row.1",
+       "sweep"
+      ],
+      [
+       "row.2",
+       "sweep"
+      ]
+     ],
+     "extra": [],
+     "visible": [
+      "login",
+      "status",
+      "ev"
      ]
     },
     {
      "el": "log",
      "reveal": "line.0",
-     "focus": "tab.1",
+     "focus": "note",
      "focusEl": "rep",
      "kind": "type",
      "shot": "push-l",
      "trans": "push",
      "cap": "One header from account takeover. Quick",
-     "t0": 183.667,
+     "t0": 183.633,
      "t1": 186.6,
      "reveals": [
       [
@@ -3570,8 +3568,8 @@
       }
      ],
      "visible": [
-      "count",
-      "login",
+      "status",
+      "ev",
       "rep"
      ]
     }
@@ -3783,7 +3781,7 @@
      "kind": "type",
      "shot": "wide",
      "trans": "glide",
-     "cap": "Quick check. A front end validates host against the",
+     "cap": "check, a front -end validates host against the",
      "t0": 186.6,
      "t1": 189.783,
      "reveals": [
@@ -3954,7 +3952,7 @@
      "kind": "count",
      "shot": "wide",
      "trans": "push",
-     "cap": "header never passed the same check, the edge",
+     "cap": "header never passed the same check. The edge",
      "t0": 211.4,
      "t1": 214.433,
      "reveals": [
@@ -3981,8 +3979,7 @@
     {
      "el": "verdict",
      "reveal": "verdict",
-     "focus": "question",
-     "focusEl": "quiz",
+     "focus": "detail",
      "kind": "stamp",
      "shot": "wide",
      "trans": "push",
@@ -4007,7 +4004,7 @@
      "visible": [
       "ev",
       "count",
-      "quiz"
+      "verdict"
      ]
     }
    ],
@@ -4280,7 +4277,7 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "Routing is the second half of the story. In the authentication",
+     "cap": "is the second half of the story. In the authentication",
      "t0": 217.467,
      "t1": 220.833,
      "reveals": [
@@ -4351,7 +4348,7 @@
      "kind": "wipe",
      "shot": "push-r",
      "trans": "sweep",
-     "cap": "at slash admin and slash admin answers that",
+     "cap": "at slash admin, and slash admin answers that",
      "t0": 224.183,
      "t1": 227.55,
      "reveals": [
@@ -4414,7 +4411,7 @@
      "kind": "wipe",
      "shot": "drift",
      "trans": "sweep",
-     "cap": "same request with host localhost and the backend treats",
+     "cap": "same request with host localhost, and the back -end",
      "t0": 230.9,
      "t1": 234.267,
      "reveals": [
@@ -4446,7 +4443,7 @@
      "kind": "wipe",
      "shot": "bottom",
      "trans": "sweep",
-     "cap": "you as local. The access check was a",
+     "cap": "treats you as local. The access check was a",
      "t0": 234.267,
      "t1": 237.617,
      "reveals": [
@@ -4541,7 +4538,7 @@
      "kind": "type",
      "shot": "wide",
      "trans": "push",
-     "cap": "just a word. One getTo slash admin",
+     "cap": "just a word. One get to slash admin",
      "t0": 244.317,
      "t1": 247.7,
      "reveals": [
@@ -4878,7 +4875,7 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "the same trick inward. Third, replace host with a collaborator",
+     "cap": "the same trick inward. Replace host with a collaborator",
      "t0": 251.05,
      "t1": 254.483,
      "reveals": [
@@ -5005,9 +5002,9 @@
      "kind": "reveal",
      "shot": "drift",
      "trans": "push",
-     "cap": "from 0 through 255.",
+     "cap": ".0 from 0 through 255.",
      "t0": 264.783,
-     "t1": 267.867,
+     "t1": 267.883,
      "reveals": [
       [
        "title",
@@ -5040,8 +5037,8 @@
      "kind": "count",
      "shot": "bottom",
      "trans": "push",
-     "cap": "One address answers with a 302 .2 slash",
-     "t0": 267.867,
+     "cap": "One address answers with a 302 to slash",
+     "t0": 267.883,
      "t1": 271.65,
      "reveals": [
       [
@@ -5071,7 +5068,7 @@
      "kind": "wipe",
      "shot": "push-l",
      "trans": "sweep",
-     "cap": "admin, an internet panel that was never meant to",
+     "cap": "admin, an intranet panel that was never meant to",
      "t0": 271.65,
      "t1": 275.083,
      "reveals": [
@@ -5102,12 +5099,12 @@
     {
      "el": "intr",
      "reveal": "note",
-     "focus": "title",
+     "focus": "blurb",
      "focusEl": "lab",
      "kind": "wipe",
      "shot": "wide",
      "trans": "sweep",
-     "cap": "face the internet. That is routing -based SSRF,",
+     "cap": "face the intranet. That is routing -based SSRF,",
      "t0": 275.083,
      "t1": 278.517,
      "reveals": [
@@ -5118,14 +5115,46 @@
      ],
      "extra": [
       {
-       "el": "req",
+       "el": "probe",
        "reveals": [
         [
-         "line.0",
-         "type"
+         "probe.0",
+         "sweep"
+        ],
+        [
+         "probe.1",
+         "sweep"
+        ],
+        [
+         "probe.2",
+         "sweep"
         ]
        ]
-      },
+      }
+     ],
+     "visible": [
+      "lab",
+      "count",
+      "intr"
+     ]
+    },
+    {
+     "el": "req",
+     "reveal": "line.0",
+     "focus": "line.0",
+     "kind": "type",
+     "shot": "wide",
+     "trans": "push",
+     "cap": "and the only input was host. Two",
+     "t0": 278.517,
+     "t1": 281.95,
+     "reveals": [
+      [
+       "line.0",
+       "type"
+      ]
+     ],
+     "extra": [
       {
        "el": "collab",
        "reveals": [
@@ -5141,40 +5170,9 @@
       }
      ],
      "visible": [
-      "lab",
-      "count",
-      "intr"
-     ]
-    },
-    {
-     "el": "probe",
-     "reveal": "probe.0",
-     "focus": "probe.0",
-     "kind": "sweep",
-     "shot": "wide",
-     "trans": "sweep",
-     "cap": "and the only input was host. host. Two",
-     "t0": 278.517,
-     "t1": 281.95,
-     "reveals": [
-      [
-       "probe.0",
-       "sweep"
-      ],
-      [
-       "probe.1",
-       "sweep"
-      ],
-      [
-       "probe.2",
-       "sweep"
-      ]
-     ],
-     "extra": [],
-     "visible": [
       "count",
       "intr",
-      "probe"
+      "req"
      ]
     }
    ],
@@ -5588,7 +5586,7 @@
      "kind": "reveal",
      "shot": "top",
      "trans": "push",
-     "cap": "-end roots wherever host points. And if the front -end",
+     "cap": "-end routes wherever host points. And if the front -end",
      "t0": 292.8,
      "t1": 296.417,
      "reveals": [
@@ -5625,14 +5623,13 @@
     {
      "el": "time",
      "reveal": "step.1",
-     "focus": "pass.1",
-     "focusEl": "route",
+     "focus": "slot",
      "kind": "stamp",
      "shot": "drift",
      "trans": "push",
-     "cap": "validates only the first request on a keep -alive connection,",
+     "cap": "validates only the first request on a keep alive connection,",
      "t0": 296.417,
-     "t1": 300.3,
+     "t1": 300.283,
      "reveals": [
       [
        "step.1",
@@ -5666,7 +5663,7 @@
      "shot": "bottom",
      "trans": "pulse",
      "cap": "send a harmless request with the real host,",
-     "t0": 300.3,
+     "t0": 300.283,
      "t1": 303.317,
      "reveals": [
       [
@@ -5759,7 +5756,7 @@
      "kind": "snap",
      "shot": "wide",
      "trans": "push",
-     "cap": ".0 .1 down the same socket.",
+     "cap": ".0 .1 down the same socket. The",
      "t0": 307.283,
      "t1": 310.9,
      "reveals": [
@@ -6059,9 +6056,9 @@
      "kind": "type",
      "shot": "wide",
      "trans": "glide",
-     "cap": "The lust -reset bug hides in the mail body.",
+     "cap": "last reset bug hides in the mail body.",
      "t0": 310.9,
-     "t1": 314.1,
+     "t1": 314.117,
      "reveals": [
       [
        "line.0",
@@ -6082,7 +6079,7 @@
      "shot": "push-l",
      "trans": "push",
      "cap": "This lab no longer mails a token. It mails a new",
-     "t0": 314.1,
+     "t0": 314.117,
      "t1": 317.9,
      "reveals": [
       [
@@ -6214,11 +6211,12 @@
     {
      "el": "payload",
      "reveal": "line.0",
-     "focus": "line",
+     "focus": "line.0",
+     "focusEl": "code",
      "kind": "type",
      "shot": "push-l",
      "trans": "push",
-     "cap": "Put a quote and an anchor in the port, and everything Everything after",
+     "cap": "Put a quote and an anchor in the port, and everything after",
      "t0": 331.917,
      "t1": 335.417,
      "reveals": [
@@ -6235,7 +6233,7 @@
      "visible": [
       "lab",
       "flow",
-      "payload"
+      "code"
      ]
     },
     {
@@ -6337,7 +6335,7 @@
      "kind": "type",
      "shot": "push-r",
      "trans": "push",
-     "cap": "to steal. The password itself is the payload.",
+     "cap": "steal. The password itself is the payload.",
      "t0": 345.933,
      "t1": 349.433,
      "reveals": [
@@ -6689,7 +6687,7 @@
      "trans": "push",
      "cap": "a response under a key, often just the path,",
      "t0": 353.017,
-     "t1": 356.8,
+     "t1": 356.783,
      "reveals": [
       [
        "difficulty",
@@ -6724,8 +6722,8 @@
      "shot": "push-r",
      "trans": "push",
      "cap": "and serves it to everyone for the next minute or hour.",
-     "t0": 356.8,
-     "t1": 360.1,
+     "t0": 356.783,
+     "t1": 360.117,
      "reveals": [
       [
        "laneB",
@@ -6755,7 +6753,7 @@
      "shot": "top",
      "trans": "glide",
      "cap": "In the ambiguous requests lab, send two host headers.",
-     "t0": 360.1,
+     "t0": 360.117,
      "t1": 363.783,
      "reveals": [
       [
@@ -6786,7 +6784,7 @@
      "kind": "stamp",
      "shot": "drift",
      "trans": "push",
-     "cap": "headers. One hop trusts the first header and keeps the page,",
+     "cap": "headers. One hop trusts the first header and keeps the page.",
      "t0": 363.783,
      "t1": 367.683,
      "reveals": [
@@ -6828,7 +6826,7 @@
      "kind": "sweep",
      "shot": "bottom",
      "trans": "sweep",
-     "cap": "another trusts the second and writes your exploit server",
+     "cap": "Another trusts the second and writes your exploit server",
      "t0": 367.683,
      "t1": 370.967,
      "reveals": [
@@ -6872,7 +6870,7 @@
      "trans": "push",
      "cap": "into a script tag. Request it twice for a cache hit,",
      "t0": 370.967,
-     "t1": 374.983,
+     "t1": 375.017,
      "reveals": [
       [
        "count.2",
@@ -6880,15 +6878,6 @@
       ]
      ],
      "extra": [
-      {
-       "el": "code",
-       "reveals": [
-        [
-         "line.0",
-         "type"
-        ]
-       ]
-      },
       {
        "el": "req",
        "reveals": [
@@ -6899,6 +6888,10 @@
         [
          "line.1",
          "type"
+        ],
+        [
+         "edit",
+         "stamp"
         ]
        ]
       }
@@ -6910,20 +6903,20 @@
      ]
     },
     {
-     "el": "req",
-     "reveal": "edit",
+     "el": "code",
+     "reveal": "line.0",
      "focus": "row.2",
      "focusEl": "ev",
-     "kind": "stamp",
+     "kind": "type",
      "shot": "wide",
      "trans": "push",
      "cap": "and every visitor loads your JavaScript. James",
-     "t0": 374.983,
+     "t0": 375.017,
      "t1": 378.15,
      "reveals": [
       [
-       "edit",
-       "stamp"
+       "line.0",
+       "type"
       ]
      ],
      "extra": [
@@ -6953,7 +6946,7 @@
      "visible": [
       "ev",
       "count",
-      "req"
+      "code"
      ]
     }
    ],
@@ -7275,7 +7268,7 @@
      "trans": "sweep",
      "cap": "Kittel's 2018 paper made this mainstream.",
      "t0": 378.15,
-     "t1": 381.933,
+     "t1": 381.7,
      "reveals": [
       [
        "src.0",
@@ -7307,8 +7300,8 @@
      "kind": "stamp",
      "shot": "push-l",
      "trans": "push",
-     "cap": "On Red Hat's homepage, a canary in X",
-     "t0": 381.933,
+     "cap": "On Red Hat's home page, a canary in X",
+     "t0": 381.7,
      "t1": 385.133,
      "reveals": [
       [
@@ -7338,7 +7331,7 @@
      "kind": "reveal",
      "shot": "push-r",
      "trans": "glide",
-     "cap": "-forwarded host appeared inside the open graph image URL",
+     "cap": "Forwarded Host appeared inside the open graph image URL",
      "t0": 385.133,
      "t1": 388.633,
      "reveals": [
@@ -7369,7 +7362,7 @@
      "kind": "sweep",
      "shot": "top",
      "trans": "sweep",
-     "cap": "on Unity3D .com,",
+     "cap": "on unity3d .com.",
      "t0": 388.633,
      "t1": 391.733,
      "reveals": [
@@ -7410,7 +7403,7 @@
      "kind": "type",
      "shot": "drift",
      "trans": "push",
-     "cap": "an ex -host header rewrote a script import, and the varnish",
+     "cap": "An X Host header rewrote a script import, and the varnish",
      "t0": 391.733,
      "t1": 395.617,
      "reveals": [
@@ -7446,9 +7439,9 @@
      "kind": "type",
      "shot": "bottom",
      "trans": "push",
-     "cap": "cache served it to everyone. On good hire,",
+     "cap": "cache served it to everyone, on good hire.",
      "t0": 395.617,
-     "t1": 398.783,
+     "t1": 398.767,
      "reveals": [
       [
        "line.0",
@@ -7481,8 +7474,8 @@
      "kind": "type",
      "shot": "push-l",
      "trans": "glide",
-     "cap": "an ex -forwarded host pointing at a HubSpot site got Cloudflare",
-     "t0": 398.783,
+     "cap": "An X Forwarded Host pointing at a HubSpot site got Cloudflare",
+     "t0": 398.767,
      "t1": 402.6,
      "reveals": [
       [
@@ -7805,7 +7798,7 @@
      "kind": "type",
      "shot": "wide",
      "trans": "glide",
-     "cap": "Next check. A CDN keys on path",
+     "cap": "check. A CDN keys on path",
      "t0": 409.583,
      "t1": 412.95,
      "reveals": [
@@ -7830,9 +7823,9 @@
      "kind": "snap",
      "shot": "push-l",
      "trans": "pulse",
-     "cap": "only validates host at the edge and passes",
+     "cap": "only, validates host at the edge,",
      "t0": 412.95,
-     "t1": 416.317,
+     "t1": 415.9,
      "reveals": [
       [
        "option.1",
@@ -7856,8 +7849,8 @@
      "kind": "sweep",
      "shot": "push-r",
      "trans": "sweep",
-     "cap": "X forwarded host to the origin,",
-     "t0": 416.317,
+     "cap": "and passes X Forwarded Host to the origin,",
+     "t0": 415.9,
      "t1": 419.267,
      "reveals": [
       [
@@ -7962,7 +7955,7 @@
      "kind": "stamp",
      "shot": "push-l",
      "trans": "push",
-     "cap": "Option 2. Send the valid host with an attacker forwarded host",
+     "cap": "2. Send the valid host with an attacker forwarded host",
      "t0": 432.417,
      "t1": 436.633,
      "reveals": [
@@ -8320,11 +8313,12 @@
     {
      "el": "count",
      "reveal": "count.0",
-     "focus": "count.0",
+     "focus": "step.0",
+     "focusEl": "steps",
      "kind": "count",
      "shot": "wide",
      "trans": "pulse",
-     "cap": "Audit with 6 probes. Stop host for a collaborator",
+     "cap": "with 6 probes. Swap host for a collaborator",
      "t0": 440.833,
      "t1": 444.25,
      "reveals": [
@@ -8353,7 +8347,8 @@
       }
      ],
      "visible": [
-      "count"
+      "count",
+      "steps"
      ]
     },
     {
@@ -8364,7 +8359,7 @@
      "kind": "slide",
      "shot": "push-l",
      "trans": "push",
-     "cap": "domain and watch for an outbound fetch.",
+     "cap": "domain, and watch for an outbound fetch.",
      "t0": 444.25,
      "t1": 447.283,
      "reveals": [
@@ -8461,7 +8456,7 @@
      "kind": "reveal",
      "shot": "drift",
      "trans": "push",
-     "cap": "x -forwarded host, x -host, and x",
+     "cap": "X Forwarded Host, X Host, and X",
      "t0": 454.483,
      "t1": 457.9,
      "reveals": [
@@ -8493,7 +8488,7 @@
      "kind": "sweep",
      "shot": "bottom",
      "trans": "sweep",
-     "cap": "-original URL, fuzz the last octet of 192",
+     "cap": "Original URL fuzz the last octet of 192",
      "t0": 457.9,
      "t1": 461.317,
      "reveals": [
@@ -8585,7 +8580,7 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "reset with a forged host every time. time.",
+     "cap": "reset with a forged host every time. The",
      "t0": 468.133,
      "t1": 471.55,
      "reveals": [
@@ -8941,9 +8936,9 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "The fix is configuration, not cleverness.",
+     "cap": "fix is configuration, not cleverness.",
      "t0": 471.55,
-     "t1": 474.55,
+     "t1": 474.567,
      "reveals": [
       [
        "left.0",
@@ -8970,8 +8965,8 @@
      "kind": "reveal",
      "shot": "push-l",
      "trans": "glide",
-     "cap": "Never build absolute urls from host,",
-     "t0": 474.55,
+     "cap": "Never build absolute URLs from host.",
+     "t0": 474.567,
      "t1": 478.033,
      "reveals": [
       [
@@ -8999,7 +8994,7 @@
      "kind": "reveal",
      "shot": "push-r",
      "trans": "push",
-     "cap": "set one canonical base url and use",
+     "cap": "Set one canonical base URL, and use",
      "t0": 478.033,
      "t1": 480.867,
      "reveals": [
@@ -9103,7 +9098,7 @@
      "kind": "stamp",
      "shot": "bottom",
      "trans": "push",
-     "cap": "Strip x forwarded host at the edge,",
+     "cap": "Strip X Forwarded Host at the edge,",
      "t0": 487.067,
      "t1": 490.183,
      "reveals": [
@@ -9146,7 +9141,7 @@
      "trans": "push",
      "cap": "edge, root only to whitelisted upstreams,",
      "t0": 490.183,
-     "t1": 493.333,
+     "t1": 493.317,
      "reveals": [
       [
        "line.1",
@@ -9181,7 +9176,7 @@
      "shot": "wide",
      "trans": "push",
      "cap": "and keep internal admin virtual hosts off the public",
-     "t0": 493.333,
+     "t0": 493.317,
      "t1": 496.383,
      "reveals": [
       [
@@ -9215,9 +9210,9 @@
      "kind": "reveal",
      "shot": "wide",
      "trans": "glide",
-     "cap": "public IP. If the The cache key omits the host,",
+     "cap": "public IP. If the cache key omits the host,",
      "t0": 496.383,
-     "t1": 499.833,
+     "t1": 499.8,
      "reveals": [
       [
        "transport.1",
@@ -9246,8 +9241,8 @@
      "kind": "wipe",
      "shot": "push-l",
      "trans": "sweep",
-     "cap": "fix the cache, too, then test that a forged",
-     "t0": 499.833,
+     "cap": "fix the cache too, then test that a forged",
+     "t0": 499.8,
      "t1": 502.6,
      "reveals": [
       [
@@ -9281,7 +9276,7 @@
      "kind": "sweep",
      "shot": "push-r",
      "trans": "sweep",
-     "cap": "host is rejected, not reflected. Every",
+     "cap": "host is rejected, not reflected.",
      "t0": 502.6,
      "t1": 505.7,
      "reveals": [
@@ -9624,14 +9619,13 @@
     {
      "el": "stack",
      "reveal": "node.4",
-     "focus": "row.0",
-     "focusEl": "sign",
+     "focus": "node.4",
      "kind": "reveal",
      "shot": "push-l",
      "trans": "glide",
      "cap": "as routing. The client writes the envelope,",
      "t0": 508.667,
-     "t1": 511.667,
+     "t1": 511.65,
      "reveals": [
       [
        "node.4",
@@ -9658,8 +9652,7 @@
       }
      ],
      "visible": [
-      "stack",
-      "sign"
+      "stack"
      ]
     },
     {
@@ -9670,7 +9663,7 @@
      "shot": "push-r",
      "trans": "push",
      "cap": "and the cache, the balancer, and the app all",
-     "t0": 511.667,
+     "t0": 511.65,
      "t1": 514.617,
      "reveals": [
       [
@@ -9766,7 +9759,7 @@
      "kind": "reveal",
      "shot": "bottom",
      "trans": "push",
-     "cap": "the base URL, and stop letting one string",
+     "cap": "base URL, and stop letting one string",
      "t0": 520.55,
      "t1": 523.533,
      "reveals": [
@@ -9797,12 +9790,12 @@
     {
      "el": "stamp",
      "reveal": "stamp",
-     "focus": "row.2",
-     "focusEl": "check",
+     "focus": "actor.1",
+     "focusEl": "actors",
      "kind": "stamp",
      "shot": "push-l",
      "trans": "push",
-     "cap": "pick the door and make the cash key include",
+     "cap": "pick the door, and make the cache key include",
      "t0": 523.533,
      "t1": 526.5,
      "reveals": [
@@ -9813,19 +9806,19 @@
      ],
      "extra": [
       {
-       "el": "src",
+       "el": "count",
        "reveals": [
         [
-         "src.0",
-         "sweep"
+         "count.0",
+         "count"
         ],
         [
-         "src.1",
-         "sweep"
+         "count.1",
+         "count"
         ],
         [
-         "src.2",
-         "sweep"
+         "count.2",
+         "count"
         ]
        ]
       }
@@ -9837,28 +9830,27 @@
      ]
     },
     {
-     "el": "count",
-     "reveal": "count.0",
-     "focus": "row.0",
-     "focusEl": "check",
-     "kind": "count",
+     "el": "src",
+     "reveal": "src.0",
+     "focus": "src.0",
+     "kind": "sweep",
      "shot": "wide",
-     "trans": "push",
-     "cap": "the host or none of it holds.",
+     "trans": "sweep",
+     "cap": "the host, or none of it holds.",
      "t0": 526.5,
      "t1": 529.467,
      "reveals": [
       [
-       "count.0",
-       "count"
+       "src.0",
+       "sweep"
       ],
       [
-       "count.1",
-       "count"
+       "src.1",
+       "sweep"
       ],
       [
-       "count.2",
-       "count"
+       "src.2",
+       "sweep"
       ]
      ],
      "extra": [
@@ -9875,7 +9867,7 @@
      "visible": [
       "check",
       "stamp",
-      "count"
+      "src"
      ]
     }
    ],

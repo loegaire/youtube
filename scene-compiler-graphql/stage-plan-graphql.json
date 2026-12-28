@@ -411,7 +411,7 @@
    "zone": "FULL",
    "name": "Real-world impact: HackerOne introspection, HackerOne SQLi, graphql-java DoS",
    "layout": "b02",
-   "context": "18 November 2017 · 6 November 2018 · 30 July 2024",
+   "context": "18 November 2017 · 6 November 2018 · 30 July 2024 · PostgreSQL SET SESSION · HackerOne",
    "elements": [
     {
      "id": "a291",
@@ -936,7 +936,7 @@
    "zone": "L/R SPLIT",
    "name": "Building The GraphQL Request Path and the no-menu restaurant",
    "layout": "b03",
-   "context": "query + variables · one endpoint · validate · resolver · database",
+   "context": "query + variables · dozens of REST routes to one endpoint · validate · resolver · database",
    "elements": [
     {
      "id": "path",
@@ -2380,7 +2380,7 @@
    "zone": "L/R SPLIT",
    "name": "Lab one: a field the interface never used",
    "layout": "b07",
-   "context": "POST /graphql/v1 · id 3 missing · postPassword · BlogPost",
+   "context": "POST /graphql/v1 · id 3 missing · postPassword · BlogPost · Burp Repeater",
    "elements": [
     {
      "id": "lab",
@@ -2982,7 +2982,7 @@
    "zone": "L/R SPLIT",
    "name": "Introspection as a self-describing schema",
    "layout": "b09",
-   "context": "{ __schema { queryType { name } } } · IntrospectionQuery",
+   "context": "{ __schema { queryType { name } } } · IntrospectionQuery · descriptions · deprecation reasons",
    "elements": [
     {
      "id": "probe",
@@ -3384,7 +3384,7 @@
    "zone": "L/R SPLIT",
    "name": "Lab two: credentials in a resolver nobody guarded",
    "layout": "b10",
-   "context": "login mutation · getUser · id 0 · id 1 · administrator",
+   "context": "Burp site map · login mutation · getUser · id 0 · id 1",
    "elements": [
     {
      "id": "lab",
@@ -3728,7 +3728,7 @@
    "zone": "LOWER THIRD",
    "name": "Suggestions are a schema oracle",
    "layout": "b11",
-   "context": "Did you mean \"password\"? · Clairvoyance · hideSchemaDetailsFromClientErrors",
+   "context": "PortSwigger fix · suggestions · Apollo Server 4 · Clairvoyance",
    "elements": [
     {
      "id": "err1",
@@ -4347,7 +4347,7 @@
    "zone": "L/R SPLIT",
    "name": "Array batching and the one-time password",
    "layout": "b13",
-   "context": "JSON array of operations · one POST · 000000 to 999999",
+   "context": "aliases · JSON array of operations · one POST · Imperva · Checkmarx · WAFs",
    "elements": [
     {
      "id": "console",
@@ -5318,7 +5318,7 @@
    "zone": "L/R SPLIT",
    "name": "Injection behind an argument: HackerOne report 435066",
    "layout": "b16",
-   "context": "embedded_submission_form_uuid · SET SESSION · pg_sleep(5)",
+   "context": "embedded_submission_form_uuid · SET SESSION · pg_sleep(5) · PortSwigger · unsanitized arguments",
    "elements": [
     {
      "id": "term",
@@ -5637,7 +5637,7 @@
    "zone": "LOWER THIRD",
    "name": "Why this track stops short of SQL injection",
    "layout": "b17",
-   "context": "ALLOWED_KEYS · exec_params · no SQL injection lab in this track",
+   "context": "PortSwigger · 5 labs · CSRF · ALLOWED_KEYS · exec_params · no SQL injection lab here",
    "elements": [
     {
      "id": "rule",
@@ -5927,7 +5927,7 @@
    "zone": "FULL",
    "name": "Detection checklist and the fix",
    "layout": "b18",
-   "context": "{__typename} · introspection · suggestions · 100 aliases",
+   "context": "{__typename} · introspection · suggestions · 100 aliases · PortSwigger · 5 labs · CSRF",
    "elements": [
     {
      "id": "rule",
@@ -6294,7 +6294,7 @@
    "zone": "FULL",
    "name": "Recap: a menu, a door, and a resolver",
    "layout": "b19",
-   "context": "one endpoint · a public schema · many operations · arguments reach the database",
+   "context": "one endpoint · a public schema · many operations · arguments reach the database · CSRF",
    "elements": [
     {
      "id": "path",

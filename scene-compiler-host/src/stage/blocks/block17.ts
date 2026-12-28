@@ -294,14 +294,12 @@ export const BLOCK: BlockSpec = {
     ],
     "id": "b02",
     "t0": 508.667,
-    "t1": 511.667,
+    "t1": 511.65,
     "cap": "as routing. The client writes the envelope,",
     "visible": [
-      "stack",
-      "sign"
+      "stack"
     ],
-    "focus": "row.0",
-    "focusEl": "sign"
+    "focus": "node.4"
   },
   {
     "el": "sign",
@@ -325,7 +323,7 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b03",
-    "t0": 511.667,
+    "t0": 511.65,
     "t1": 514.617,
     "cap": "and the cache, the balancer, and the app all",
     "visible": [
@@ -430,7 +428,7 @@ export const BLOCK: BlockSpec = {
     "id": "b06",
     "t0": 520.55,
     "t1": 523.533,
-    "cap": "the base URL, and stop letting one string",
+    "cap": "base URL, and stop letting one string",
     "visible": [
       "sign",
       "actors",
@@ -453,19 +451,19 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
-        "el": "src",
+        "el": "count",
         "reveals": [
           [
-            "src.0",
-            "sweep"
+            "count.0",
+            "count"
           ],
           [
-            "src.1",
-            "sweep"
+            "count.1",
+            "count"
           ],
           [
-            "src.2",
-            "sweep"
+            "count.2",
+            "count"
           ]
         ]
       }
@@ -473,35 +471,35 @@ export const BLOCK: BlockSpec = {
     "id": "b07",
     "t0": 523.533,
     "t1": 526.5,
-    "cap": "pick the door and make the cash key include",
+    "cap": "pick the door, and make the cache key include",
     "visible": [
       "actors",
       "check",
       "stamp"
     ],
-    "focus": "row.2",
-    "focusEl": "check"
+    "focus": "actor.1",
+    "focusEl": "actors"
   },
   {
-    "el": "count",
-    "reveal": "count.0",
+    "el": "src",
+    "reveal": "src.0",
     "reveals": [
       [
-        "count.0",
-        "count"
+        "src.0",
+        "sweep"
       ],
       [
-        "count.1",
-        "count"
+        "src.1",
+        "sweep"
       ],
       [
-        "count.2",
-        "count"
+        "src.2",
+        "sweep"
       ]
     ],
-    "kind": "count",
+    "kind": "sweep",
     "shot": "wide",
-    "trans": "push",
+    "trans": "sweep",
     "extra": [
       {
         "el": "rule",
@@ -516,14 +514,13 @@ export const BLOCK: BlockSpec = {
     "id": "b08",
     "t0": 526.5,
     "t1": 529.467,
-    "cap": "the host or none of it holds.",
+    "cap": "the host, or none of it holds.",
     "visible": [
       "check",
       "stamp",
-      "count"
+      "src"
     ],
-    "focus": "row.0",
-    "focusEl": "check"
+    "focus": "src.0"
   }
 ],
 };

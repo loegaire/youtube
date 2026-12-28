@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 9, part: 3, zone: "L/R SPLIT", name: "Introspection as a self-describing schema", layout: "b09", context: "{ __schema { queryType { name } } } \u00b7 IntrospectionQuery",
+  idx: 9, part: 3, zone: "L/R SPLIT", name: "Introspection as a self-describing schema", layout: "b09", context: "{ __schema { queryType { name } } } \u00b7 IntrospectionQuery \u00b7 descriptions \u00b7 deprecation reasons",
   elements: [
   {
     "id": "probe",

@@ -22,5 +22,10 @@
     "chrome-remote-interface": "^0.34.0",
     "typescript": "^5.7.3",
     "vite": "^5.4.21"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true,
+    "@ffmpeg-installer/linux-x64@4.1.0": true,
+    "@ffprobe-installer/linux-x64@5.2.0": true
   }
 }

@@ -1,4 +1,4 @@
-// beat 111 · block13 · art:masthead · 3.20s
+// beat 111 · block13 · art:masthead · 3.43s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block13";
 

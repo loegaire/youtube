@@ -1,4 +1,4 @@
-// beat 87 · block10 · time:step.1 · 3.88s
+// beat 87 · block10 · time:step.1 · 3.87s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block10";
 

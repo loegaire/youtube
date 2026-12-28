@@ -219,8 +219,8 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b01",
     "t0": 310.9,
-    "t1": 314.1,
-    "cap": "The lust -reset bug hides in the mail body.",
+    "t1": 314.117,
+    "cap": "last reset bug hides in the mail body.",
     "visible": [
       "code"
     ],
@@ -244,7 +244,7 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b02",
-    "t0": 314.1,
+    "t0": 314.117,
     "t1": 317.9,
     "cap": "This lab no longer mails a token. It mails a new",
     "visible": [
@@ -389,13 +389,14 @@ export const BLOCK: BlockSpec = {
     "id": "b07",
     "t0": 331.917,
     "t1": 335.417,
-    "cap": "Put a quote and an anchor in the port, and everything Everything after",
+    "cap": "Put a quote and an anchor in the port, and everything after",
     "visible": [
       "lab",
       "flow",
-      "payload"
+      "code"
     ],
-    "focus": "line"
+    "focus": "line.0",
+    "focusEl": "code"
   },
   {
     "el": "pay",
@@ -507,7 +508,7 @@ export const BLOCK: BlockSpec = {
     "id": "b11",
     "t0": 345.933,
     "t1": 349.433,
-    "cap": "to steal. The password itself is the payload.",
+    "cap": "steal. The password itself is the payload.",
     "visible": [
       "attack",
       "raw",

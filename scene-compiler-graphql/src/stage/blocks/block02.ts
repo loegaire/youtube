@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 2, part: 1, zone: "FULL", name: "Real-world impact: HackerOne introspection, HackerOne SQLi, graphql-java DoS", layout: "b02", context: "18 November 2017 \u00b7 6 November 2018 \u00b7 30 July 2024",
+  idx: 2, part: 1, zone: "FULL", name: "Real-world impact: HackerOne introspection, HackerOne SQLi, graphql-java DoS", layout: "b02", context: "18 November 2017 \u00b7 6 November 2018 \u00b7 30 July 2024 \u00b7 PostgreSQL SET SESSION \u00b7 HackerOne",
   elements: [
   {
     "id": "a291",

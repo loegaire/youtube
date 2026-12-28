@@ -311,7 +311,7 @@ export const BLOCK: BlockSpec = {
     ],
     "id": "b02",
     "t0": 353.017,
-    "t1": 356.8,
+    "t1": 356.783,
     "cap": "a response under a key, often just the path,",
     "visible": [
       "visitor",
@@ -341,8 +341,8 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b03",
-    "t0": 356.8,
-    "t1": 360.1,
+    "t0": 356.783,
+    "t1": 360.117,
     "cap": "and serves it to everyone for the next minute or hour.",
     "visible": [
       "visitor",
@@ -373,7 +373,7 @@ export const BLOCK: BlockSpec = {
     "trans": "glide",
     "extra": [],
     "id": "b04",
-    "t0": 360.1,
+    "t0": 360.117,
     "t1": 363.783,
     "cap": "In the ambiguous requests lab, send two host headers.",
     "visible": [
@@ -417,7 +417,7 @@ export const BLOCK: BlockSpec = {
     "id": "b05",
     "t0": 363.783,
     "t1": 367.683,
-    "cap": "headers. One hop trusts the first header and keeps the page,",
+    "cap": "headers. One hop trusts the first header and keeps the page.",
     "visible": [
       "lab",
       "lane",
@@ -460,7 +460,7 @@ export const BLOCK: BlockSpec = {
     "id": "b06",
     "t0": 367.683,
     "t1": 370.967,
-    "cap": "another trusts the second and writes your exploit server",
+    "cap": "Another trusts the second and writes your exploit server",
     "visible": [
       "lane",
       "resp",
@@ -483,15 +483,6 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
-        "el": "code",
-        "reveals": [
-          [
-            "line.0",
-            "type"
-          ]
-        ]
-      },
-      {
         "el": "req",
         "reveals": [
           [
@@ -501,13 +492,17 @@ export const BLOCK: BlockSpec = {
           [
             "line.1",
             "type"
+          ],
+          [
+            "edit",
+            "stamp"
           ]
         ]
       }
     ],
     "id": "b07",
     "t0": 370.967,
-    "t1": 374.983,
+    "t1": 375.017,
     "cap": "into a script tag. Request it twice for a cache hit,",
     "visible": [
       "resp",
@@ -518,15 +513,15 @@ export const BLOCK: BlockSpec = {
     "focusEl": "resp"
   },
   {
-    "el": "req",
-    "reveal": "edit",
+    "el": "code",
+    "reveal": "line.0",
     "reveals": [
       [
-        "edit",
-        "stamp"
+        "line.0",
+        "type"
       ]
     ],
-    "kind": "stamp",
+    "kind": "type",
     "shot": "wide",
     "trans": "push",
     "extra": [
@@ -554,13 +549,13 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b08",
-    "t0": 374.983,
+    "t0": 375.017,
     "t1": 378.15,
     "cap": "and every visitor loads your JavaScript. James",
     "visible": [
       "ev",
       "count",
-      "req"
+      "code"
     ],
     "focus": "row.2",
     "focusEl": "ev"

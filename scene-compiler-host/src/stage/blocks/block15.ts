@@ -264,11 +264,13 @@ export const BLOCK: BlockSpec = {
     "id": "b01",
     "t0": 440.833,
     "t1": 444.25,
-    "cap": "Audit with 6 probes. Stop host for a collaborator",
+    "cap": "with 6 probes. Swap host for a collaborator",
     "visible": [
-      "count"
+      "count",
+      "steps"
     ],
-    "focus": "count.0"
+    "focus": "step.0",
+    "focusEl": "steps"
   },
   {
     "el": "steps",
@@ -298,7 +300,7 @@ export const BLOCK: BlockSpec = {
     "id": "b02",
     "t0": 444.25,
     "t1": 447.283,
-    "cap": "domain and watch for an outbound fetch.",
+    "cap": "domain, and watch for an outbound fetch.",
     "visible": [
       "count",
       "steps"
@@ -394,7 +396,7 @@ export const BLOCK: BlockSpec = {
     "id": "b05",
     "t0": 454.483,
     "t1": 457.9,
-    "cap": "x -forwarded host, x -host, and x",
+    "cap": "X Forwarded Host, X Host, and X",
     "visible": [
       "steps",
       "check",
@@ -427,7 +429,7 @@ export const BLOCK: BlockSpec = {
     "id": "b06",
     "t0": 457.9,
     "t1": 461.317,
-    "cap": "-original URL, fuzz the last octet of 192",
+    "cap": "Original URL fuzz the last octet of 192",
     "visible": [
       "check",
       "hdr",
@@ -528,7 +530,7 @@ export const BLOCK: BlockSpec = {
     "id": "b09",
     "t0": 468.133,
     "t1": 471.55,
-    "cap": "reset with a forged host every time. time.",
+    "cap": "reset with a forged host every time. The",
     "visible": [
       "hdr",
       "probe",

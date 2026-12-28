@@ -255,7 +255,7 @@ export const BLOCK: BlockSpec = {
     "id": "b01",
     "t0": 251.05,
     "t1": 254.483,
-    "cap": "the same trick inward. Third, replace host with a collaborator",
+    "cap": "the same trick inward. Replace host with a collaborator",
     "visible": [
       "hist"
     ],
@@ -383,8 +383,8 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b05",
     "t0": 264.783,
-    "t1": 267.867,
-    "cap": "from 0 through 255.",
+    "t1": 267.883,
+    "cap": ".0 from 0 through 255.",
     "visible": [
       "admin",
       "stack",
@@ -414,9 +414,9 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b06",
-    "t0": 267.867,
+    "t0": 267.883,
     "t1": 271.65,
-    "cap": "One address answers with a 302 .2 slash",
+    "cap": "One address answers with a 302 to slash",
     "visible": [
       "stack",
       "lab",
@@ -452,7 +452,7 @@ export const BLOCK: BlockSpec = {
     "id": "b07",
     "t0": 271.65,
     "t1": 275.083,
-    "cap": "admin, an internet panel that was never meant to",
+    "cap": "admin, an intranet panel that was never meant to",
     "visible": [
       "lab",
       "count",
@@ -474,14 +474,48 @@ export const BLOCK: BlockSpec = {
     "trans": "sweep",
     "extra": [
       {
-        "el": "req",
+        "el": "probe",
         "reveals": [
           [
-            "line.0",
-            "type"
+            "probe.0",
+            "sweep"
+          ],
+          [
+            "probe.1",
+            "sweep"
+          ],
+          [
+            "probe.2",
+            "sweep"
           ]
         ]
-      },
+      }
+    ],
+    "id": "b08",
+    "t0": 275.083,
+    "t1": 278.517,
+    "cap": "face the intranet. That is routing -based SSRF,",
+    "visible": [
+      "lab",
+      "count",
+      "intr"
+    ],
+    "focus": "blurb",
+    "focusEl": "lab"
+  },
+  {
+    "el": "req",
+    "reveal": "line.0",
+    "reveals": [
+      [
+        "line.0",
+        "type"
+      ]
+    ],
+    "kind": "type",
+    "shot": "wide",
+    "trans": "push",
+    "extra": [
       {
         "el": "collab",
         "reveals": [
@@ -496,49 +530,16 @@ export const BLOCK: BlockSpec = {
         ]
       }
     ],
-    "id": "b08",
-    "t0": 275.083,
-    "t1": 278.517,
-    "cap": "face the internet. That is routing -based SSRF,",
-    "visible": [
-      "lab",
-      "count",
-      "intr"
-    ],
-    "focus": "title",
-    "focusEl": "lab"
-  },
-  {
-    "el": "probe",
-    "reveal": "probe.0",
-    "reveals": [
-      [
-        "probe.0",
-        "sweep"
-      ],
-      [
-        "probe.1",
-        "sweep"
-      ],
-      [
-        "probe.2",
-        "sweep"
-      ]
-    ],
-    "kind": "sweep",
-    "shot": "wide",
-    "trans": "sweep",
-    "extra": [],
     "id": "b09",
     "t0": 278.517,
     "t1": 281.95,
-    "cap": "and the only input was host. host. Two",
+    "cap": "and the only input was host. Two",
     "visible": [
       "count",
       "intr",
-      "probe"
+      "req"
     ],
-    "focus": "probe.0"
+    "focus": "line.0"
   }
 ],
 };

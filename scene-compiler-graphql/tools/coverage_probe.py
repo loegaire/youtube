@@ -47,7 +47,7 @@ def build_chunk(start: int, end: int, full: str, lines: list[str], ids: list[str
         'import { makeProject } from "@motion-canvas/core";\n'
         + "\n".join(lines[start:end])
         + f"\n\nexport default makeProject({{\n  scenes: [{', '.join(ids[start:end])}],\n"
-        '  audio: "../oauth/narration-real.wav",\n});\n'
+        '  audio: "../narration-real.wav",\n});\n'
     )
     (HERE / "src/project.ts").write_text(chunk)
     r = subprocess.run(["npm", "run", "build"], cwd=HERE, capture_output=True, text=True)
@@ -101,7 +101,7 @@ def main():
             build_chunk(cstart, cend, full, lines, ids)
             frames = [round((t - t0) * 60) for t in sel]
             r = subprocess.run(
-                ["node", "../oauth/scripts/capture-frames.mjs", "--url", "http://127.0.0.1:9032/",
+                ["node", "scripts/capture-frames.mjs", "--url", "http://127.0.0.1:9047/",
                  "--frames", ",".join(str(f) for f in frames), "--out", str(out)],
                 cwd=HERE, capture_output=True, text=True, timeout=900,
             )

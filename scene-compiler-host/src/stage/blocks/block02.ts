@@ -276,7 +276,7 @@ export const BLOCK: BlockSpec = {
     "id": "b02",
     "t0": 29.833,
     "t1": 33.367,
-    "cap": "-8295 describes wordpress",
+    "cap": "8295 describes WordPress",
     "visible": [
       "tl"
     ],
@@ -424,7 +424,7 @@ export const BLOCK: BlockSpec = {
     "id": "b07",
     "t0": 47.45,
     "t1": 50.983,
-    "cap": "IDRAC -8 under CVE -2021 -21510,",
+    "cap": "IDRAC 8 under CVE 2021 21510,",
     "visible": [
       "src",
       "wp",
@@ -482,7 +482,7 @@ export const BLOCK: BlockSpec = {
     "id": "b09",
     "t0": 54.5,
     "t1": 58.017,
-    "cap": "a webcache or trigger redirects, and in October 2021,",
+    "cap": "a web cache or trigger redirects. And in October 2021,",
     "visible": [
       "wp",
       "ev",
@@ -543,7 +543,7 @@ export const BLOCK: BlockSpec = {
     "id": "b11",
     "t0": 61.55,
     "t1": 65.067,
-    "cap": ".0 for CVE -2021 -41114,",
+    "cap": ".0 for CVE 2021 41114,",
     "visible": [
       "ev",
       "dell",
@@ -609,13 +609,13 @@ export const BLOCK: BlockSpec = {
     "id": "b13",
     "t0": 68.583,
     "t1": 72.117,
-    "cap": "the trusted host setting stopped being checked and absolute",
+    "cap": "where the trusted host setting stopped being checked and absolute",
     "visible": [
       "typo",
       "impact",
       "count"
     ],
-    "focus": "line.1",
+    "focus": "line.0",
     "focusEl": "typo"
   },
   {

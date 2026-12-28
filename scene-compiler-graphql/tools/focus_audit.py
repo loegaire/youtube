@@ -322,7 +322,7 @@ def main():
             part = sorted(need_frames[start:start + BATCH])
             sel = "+".join(f"eq(n\\,{int(round(times[i] * fps_src))})" for i in part)
             subprocess.run(["ffmpeg", "-v", "error", "-i", str(master),
-                            "-vf", f"select='{sel}'", "-vsync", "0",
+                            "-vf", f"select={sel}", 
                             "-y", str(frames / "sel_%06d.png")], check=True)
             for k, i in enumerate(part, 1):
                 src = frames / f"sel_{k:06d}.png"

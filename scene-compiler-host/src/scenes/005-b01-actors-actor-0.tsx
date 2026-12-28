@@ -1,4 +1,4 @@
-// beat 5 · block01 · actors:actor.0 · 3.65s
+// beat 5 · block01 · actors:actor.0 · 3.63s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block01";
 

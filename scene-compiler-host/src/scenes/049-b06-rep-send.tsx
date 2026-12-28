@@ -1,4 +1,4 @@
-// beat 49 · block06 · rep:send · 3.33s
+// beat 49 · block06 · rep:send · 3.68s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block06";
 

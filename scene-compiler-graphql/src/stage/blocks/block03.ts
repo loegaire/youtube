@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 3, part: 1, zone: "L/R SPLIT", name: "Building The GraphQL Request Path and the no-menu restaurant", layout: "b03", context: "query + variables \u00b7 one endpoint \u00b7 validate \u00b7 resolver \u00b7 database",
+  idx: 3, part: 1, zone: "L/R SPLIT", name: "Building The GraphQL Request Path and the no-menu restaurant", layout: "b03", context: "query + variables \u00b7 dozens of REST routes to one endpoint \u00b7 validate \u00b7 resolver \u00b7 database",
   elements: [
   {
     "id": "path",

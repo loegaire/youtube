@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 16, part: 5, zone: "L/R SPLIT", name: "Injection behind an argument: HackerOne report 435066", layout: "b16", context: "embedded_submission_form_uuid \u00b7 SET SESSION \u00b7 pg_sleep(5)",
+  idx: 16, part: 5, zone: "L/R SPLIT", name: "Injection behind an argument: HackerOne report 435066", layout: "b16", context: "embedded_submission_form_uuid \u00b7 SET SESSION \u00b7 pg_sleep(5) \u00b7 PortSwigger \u00b7 unsanitized arguments",
   elements: [
   {
     "id": "term",

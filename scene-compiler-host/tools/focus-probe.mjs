@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const url = 'http://127.0.0.1:9036/';
+const url = 'http://127.0.0.1:9048/';
 const projectPath = path.join(root, 'src/project.ts');
 const fullText = readFileSync(projectPath, 'utf8');
 const importLines = fullText.split('\n').filter((l) => l.startsWith('import s'));
@@ -28,7 +28,7 @@ writeFileSync(
     'import { makeProject } from "@motion-canvas/core";\n' +
     firsts.map((i) => importLines[i]).join('\n') +
     '\n\nexport default makeProject({\n  scenes: [' + firsts.map((i) => ids[i]).join(', ') +
-    '],\n  audio: "narration-real.wav",\n});\n',
+    '],\n  audio: "../narration-real.wav",\n});\n',
 );
 execFileSync('npm', ['run', 'build'], { cwd: root, stdio: 'pipe' });
 console.log('probe build done');

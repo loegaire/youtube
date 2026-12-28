@@ -1,4 +1,4 @@
-// beat 105 · block12 · lane:write · 3.68s
+// beat 105 · block12 · lane:write · 3.67s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block12";
 

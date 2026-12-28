@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 19, part: 6, zone: "FULL", name: "Recap: a menu, a door, and a resolver", layout: "b19", context: "one endpoint \u00b7 a public schema \u00b7 many operations \u00b7 arguments reach the database",
+  idx: 19, part: 6, zone: "FULL", name: "Recap: a menu, a door, and a resolver", layout: "b19", context: "one endpoint \u00b7 a public schema \u00b7 many operations \u00b7 arguments reach the database \u00b7 CSRF",
   elements: [
   {
     "id": "path",

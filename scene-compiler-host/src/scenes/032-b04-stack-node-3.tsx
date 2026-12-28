@@ -1,4 +1,4 @@
-// beat 32 · block04 · stack:node.3 · 4.05s
+// beat 32 · block04 · stack:node.3 · 3.80s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block04";
 

@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 11, part: 3, zone: "LOWER THIRD", name: "Suggestions are a schema oracle", layout: "b11", context: "Did you mean \"password\"? \u00b7 Clairvoyance \u00b7 hideSchemaDetailsFromClientErrors",
+  idx: 11, part: 3, zone: "LOWER THIRD", name: "Suggestions are a schema oracle", layout: "b11", context: "PortSwigger fix \u00b7 suggestions \u00b7 Apollo Server 4 \u00b7 Clairvoyance",
   elements: [
   {
     "id": "err1",

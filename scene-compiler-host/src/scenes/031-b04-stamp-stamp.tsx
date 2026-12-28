@@ -1,4 +1,4 @@
-// beat 31 · block04 · stamp:stamp · 3.37s
+// beat 31 · block04 · stamp:stamp · 3.32s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block04";
 

@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 18, part: 5, zone: "FULL", name: "Detection checklist and the fix", layout: "b18", context: "{__typename} \u00b7 introspection \u00b7 suggestions \u00b7 100 aliases",
+  idx: 18, part: 5, zone: "FULL", name: "Detection checklist and the fix", layout: "b18", context: "{__typename} \u00b7 introspection \u00b7 suggestions \u00b7 100 aliases \u00b7 PortSwigger \u00b7 5 labs \u00b7 CSRF",
   elements: [
   {
     "id": "rule",

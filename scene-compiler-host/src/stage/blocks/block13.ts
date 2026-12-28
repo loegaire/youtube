@@ -268,7 +268,7 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b01",
     "t0": 378.15,
-    "t1": 381.933,
+    "t1": 381.7,
     "cap": "Kittel's 2018 paper made this mainstream.",
     "visible": [
       "src"
@@ -297,9 +297,9 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b02",
-    "t0": 381.933,
+    "t0": 381.7,
     "t1": 385.133,
-    "cap": "On Red Hat's homepage, a canary in X",
+    "cap": "On Red Hat's home page, a canary in X",
     "visible": [
       "src",
       "art"
@@ -331,7 +331,7 @@ export const BLOCK: BlockSpec = {
     "id": "b03",
     "t0": 385.133,
     "t1": 388.633,
-    "cap": "-forwarded host appeared inside the open graph image URL",
+    "cap": "Forwarded Host appeared inside the open graph image URL",
     "visible": [
       "src",
       "art"
@@ -373,7 +373,7 @@ export const BLOCK: BlockSpec = {
     "id": "b04",
     "t0": 388.633,
     "t1": 391.733,
-    "cap": "on Unity3D .com,",
+    "cap": "on unity3d .com.",
     "visible": [
       "src",
       "art",
@@ -410,7 +410,7 @@ export const BLOCK: BlockSpec = {
     "id": "b05",
     "t0": 391.733,
     "t1": 395.617,
-    "cap": "an ex -host header rewrote a script import, and the varnish",
+    "cap": "An X Host header rewrote a script import, and the varnish",
     "visible": [
       "art",
       "ev",
@@ -445,8 +445,8 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b06",
     "t0": 395.617,
-    "t1": 398.783,
-    "cap": "cache served it to everyone. On good hire,",
+    "t1": 398.767,
+    "cap": "cache served it to everyone, on good hire.",
     "visible": [
       "ev",
       "unity",
@@ -487,9 +487,9 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b07",
-    "t0": 398.783,
+    "t0": 398.767,
     "t1": 402.6,
-    "cap": "an ex -forwarded host pointing at a HubSpot site got Cloudflare",
+    "cap": "An X Forwarded Host pointing at a HubSpot site got Cloudflare",
     "visible": [
       "ev",
       "unity",

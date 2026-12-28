@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 10, part: 3, zone: "L/R SPLIT", name: "Lab two: credentials in a resolver nobody guarded", layout: "b10", context: "login mutation \u00b7 getUser \u00b7 id 0 \u00b7 id 1 \u00b7 administrator",
+  idx: 10, part: 3, zone: "L/R SPLIT", name: "Lab two: credentials in a resolver nobody guarded", layout: "b10", context: "Burp site map \u00b7 login mutation \u00b7 getUser \u00b7 id 0 \u00b7 id 1",
   elements: [
   {
     "id": "lab",

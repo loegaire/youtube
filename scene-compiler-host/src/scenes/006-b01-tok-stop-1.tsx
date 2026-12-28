@@ -1,4 +1,4 @@
-// beat 6 · block01 · tok:stop.1 · 3.47s
+// beat 6 · block01 · tok:stop.1 · 3.43s
 import { makeBeatScene } from "../components";
 import { BLOCK } from "../stage/blocks/block01";
 

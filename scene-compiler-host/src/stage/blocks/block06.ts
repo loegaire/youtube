@@ -296,7 +296,7 @@ export const BLOCK: BlockSpec = {
     "id": "b01",
     "t0": 153.383,
     "t1": 156.7,
-    "cap": "swickers basic password reset poisoning lab walks",
+    "cap": "Portswigger's basic password reset poisoning lab walks",
     "visible": [
       "lab"
     ],
@@ -332,11 +332,13 @@ export const BLOCK: BlockSpec = {
     "id": "b02",
     "t0": 156.7,
     "t1": 160.033,
-    "cap": "it end to end request a reset for your own",
+    "cap": "it end -to -end. Request a reset for your own",
     "visible": [
-      "lab"
+      "lab",
+      "steps"
     ],
-    "focus": "title"
+    "focus": "step.0",
+    "focusEl": "steps"
   },
   {
     "el": "steps",
@@ -362,7 +364,7 @@ export const BLOCK: BlockSpec = {
     "id": "b03",
     "t0": 160.033,
     "t1": 163.35,
-    "cap": "account and read the mail the link carries temp forgot",
+    "cap": "account and read the mail. The link carries temp forgot",
     "visible": [
       "lab",
       "steps"
@@ -396,8 +398,8 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b04",
     "t0": 163.35,
-    "t1": 166.667,
-    "cap": "password token in repeater swap",
+    "t1": 166.317,
+    "cap": "password token. In Repeater,",
     "visible": [
       "lab",
       "steps",
@@ -437,9 +439,9 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b05",
-    "t0": 166.667,
+    "t0": 166.317,
     "t1": 170.0,
-    "cap": "host for your exploit server change username",
+    "cap": "swap host for your exploit server, change username to",
     "visible": [
       "lab",
       "steps",
@@ -461,19 +463,19 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
-        "el": "status",
+        "el": "count",
         "reveals": [
           [
-            "row.0",
-            "reveal"
+            "count.0",
+            "count"
           ],
           [
-            "row.1",
-            "reveal"
+            "count.1",
+            "count"
           ],
           [
-            "row.2",
-            "reveal"
+            "count.2",
+            "count"
           ]
         ]
       }
@@ -481,7 +483,7 @@ export const BLOCK: BlockSpec = {
     "id": "b06",
     "t0": 170.0,
     "t1": 173.317,
-    "cap": "to Carlos and send Carlos clicks your",
+    "cap": "to Carlos and send. Carlos clicks your",
     "visible": [
       "steps",
       "rep",
@@ -489,71 +491,6 @@ export const BLOCK: BlockSpec = {
     ],
     "focus": "step.3",
     "focusEl": "steps"
-  },
-  {
-    "el": "ev",
-    "reveal": "row.0",
-    "reveals": [
-      [
-        "row.0",
-        "sweep"
-      ],
-      [
-        "row.1",
-        "sweep"
-      ],
-      [
-        "row.2",
-        "sweep"
-      ]
-    ],
-    "kind": "sweep",
-    "shot": "push-l",
-    "trans": "sweep",
-    "extra": [],
-    "id": "b07",
-    "t0": 173.317,
-    "t1": 176.633,
-    "cap": "access log records the token and you paste it into",
-    "visible": [
-      "rep",
-      "hist",
-      "ev"
-    ],
-    "focus": "row.2"
-  },
-  {
-    "el": "count",
-    "reveal": "count.0",
-    "reveals": [
-      [
-        "count.0",
-        "count"
-      ],
-      [
-        "count.1",
-        "count"
-      ],
-      [
-        "count.2",
-        "count"
-      ]
-    ],
-    "kind": "count",
-    "shot": "wide",
-    "trans": "push",
-    "extra": [],
-    "id": "b08",
-    "t0": 176.633,
-    "t1": 179.95,
-    "cap": "the genuine reset URL the mail was",
-    "visible": [
-      "hist",
-      "ev",
-      "lab"
-    ],
-    "focus": "title",
-    "focusEl": "lab"
   },
   {
     "el": "login",
@@ -573,20 +510,84 @@ export const BLOCK: BlockSpec = {
       ]
     ],
     "kind": "wipe",
+    "shot": "push-l",
+    "trans": "sweep",
+    "extra": [],
+    "id": "b07",
+    "t0": 173.317,
+    "t1": 176.633,
+    "cap": "access log records the token, and you paste it into",
+    "visible": [
+      "rep",
+      "hist",
+      "login"
+    ],
+    "focus": "url"
+  },
+  {
+    "el": "status",
+    "reveal": "row.0",
+    "reveals": [
+      [
+        "row.0",
+        "reveal"
+      ],
+      [
+        "row.1",
+        "reveal"
+      ],
+      [
+        "row.2",
+        "reveal"
+      ]
+    ],
+    "kind": "reveal",
+    "shot": "wide",
+    "trans": "push",
+    "extra": [],
+    "id": "b08",
+    "t0": 176.633,
+    "t1": 179.95,
+    "cap": "the genuine reset URL. The mail was",
+    "visible": [
+      "hist",
+      "login",
+      "lab"
+    ],
+    "focus": "blurb",
+    "focusEl": "lab"
+  },
+  {
+    "el": "ev",
+    "reveal": "row.0",
+    "reveals": [
+      [
+        "row.0",
+        "sweep"
+      ],
+      [
+        "row.1",
+        "sweep"
+      ],
+      [
+        "row.2",
+        "sweep"
+      ]
+    ],
+    "kind": "sweep",
     "shot": "wide",
     "trans": "sweep",
     "extra": [],
     "id": "b09",
     "t0": 179.95,
-    "t1": 183.667,
+    "t1": 183.633,
     "cap": "never forged. Only the domain inside it moved.",
     "visible": [
-      "ev",
-      "count",
-      "login"
+      "login",
+      "status",
+      "ev"
     ],
-    "focus": "row.1",
-    "focusEl": "ev"
+    "focus": "row.1"
   },
   {
     "el": "log",
@@ -616,15 +617,15 @@ export const BLOCK: BlockSpec = {
       }
     ],
     "id": "b10",
-    "t0": 183.667,
+    "t0": 183.633,
     "t1": 186.6,
     "cap": "One header from account takeover. Quick",
     "visible": [
-      "count",
-      "login",
+      "status",
+      "ev",
       "rep"
     ],
-    "focus": "tab.1",
+    "focus": "note",
     "focusEl": "rep"
   }
 ],

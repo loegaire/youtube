@@ -276,8 +276,8 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b01",
     "t0": 471.55,
-    "t1": 474.55,
-    "cap": "The fix is configuration, not cleverness.",
+    "t1": 474.567,
+    "cap": "fix is configuration, not cleverness.",
     "visible": [
       "lanes"
     ],
@@ -305,9 +305,9 @@ export const BLOCK: BlockSpec = {
     "trans": "glide",
     "extra": [],
     "id": "b02",
-    "t0": 474.55,
+    "t0": 474.567,
     "t1": 478.033,
-    "cap": "Never build absolute urls from host,",
+    "cap": "Never build absolute URLs from host.",
     "visible": [
       "lanes"
     ],
@@ -341,7 +341,7 @@ export const BLOCK: BlockSpec = {
     "id": "b03",
     "t0": 478.033,
     "t1": 480.867,
-    "cap": "set one canonical base url and use",
+    "cap": "Set one canonical base URL, and use",
     "visible": [
       "lanes",
       "stack"
@@ -453,7 +453,7 @@ export const BLOCK: BlockSpec = {
     "id": "b06",
     "t0": 487.067,
     "t1": 490.183,
-    "cap": "Strip x forwarded host at the edge,",
+    "cap": "Strip X Forwarded Host at the edge,",
     "visible": [
       "stack",
       "check",
@@ -489,7 +489,7 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b07",
     "t0": 490.183,
-    "t1": 493.333,
+    "t1": 493.317,
     "cap": "edge, root only to whitelisted upstreams,",
     "visible": [
       "check",
@@ -524,7 +524,7 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [],
     "id": "b08",
-    "t0": 493.333,
+    "t0": 493.317,
     "t1": 496.383,
     "cap": "and keep internal admin virtual hosts off the public",
     "visible": [
@@ -558,8 +558,8 @@ export const BLOCK: BlockSpec = {
     "extra": [],
     "id": "b09",
     "t0": 496.383,
-    "t1": 499.833,
-    "cap": "public IP. If the The cache key omits the host,",
+    "t1": 499.8,
+    "cap": "public IP. If the cache key omits the host,",
     "visible": [
       "resp",
       "code",
@@ -593,9 +593,9 @@ export const BLOCK: BlockSpec = {
     "trans": "sweep",
     "extra": [],
     "id": "b10",
-    "t0": 499.833,
+    "t0": 499.8,
     "t1": 502.6,
-    "cap": "fix the cache, too, then test that a forged",
+    "cap": "fix the cache too, then test that a forged",
     "visible": [
       "code",
       "lock",
@@ -637,7 +637,7 @@ export const BLOCK: BlockSpec = {
     "id": "b11",
     "t0": 502.6,
     "t1": 505.7,
-    "cap": "host is rejected, not reflected. Every",
+    "cap": "host is rejected, not reflected.",
     "visible": [
       "lock",
       "atom",

@@ -282,7 +282,7 @@ export const BLOCK: BlockSpec = {
     "cap": "underscore underscore schema",
     "el": "payload",
     "reveal": "variant.0",
-    "focus": "footer",
+    "focus": "title",
     "kind": "reveal",
     "shot": "push-l",
     "trans": "push",

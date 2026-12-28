@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 7, part: 2, zone: "L/R SPLIT", name: "Lab one: a field the interface never used", layout: "b07", context: "POST /graphql/v1 \u00b7 id 3 missing \u00b7 postPassword \u00b7 BlogPost",
+  idx: 7, part: 2, zone: "L/R SPLIT", name: "Lab one: a field the interface never used", layout: "b07", context: "POST /graphql/v1 \u00b7 id 3 missing \u00b7 postPassword \u00b7 BlogPost \u00b7 Burp Repeater",
   elements: [
   {
     "id": "lab",

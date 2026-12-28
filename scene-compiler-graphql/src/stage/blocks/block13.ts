@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 13, part: 4, zone: "L/R SPLIT", name: "Array batching and the one-time password", layout: "b13", context: "JSON array of operations \u00b7 one POST \u00b7 000000 to 999999",
+  idx: 13, part: 4, zone: "L/R SPLIT", name: "Array batching and the one-time password", layout: "b13", context: "aliases \u00b7 JSON array of operations \u00b7 one POST \u00b7 Imperva \u00b7 Checkmarx \u00b7 WAFs",
   elements: [
   {
     "id": "console",

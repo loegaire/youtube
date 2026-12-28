@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 17, part: 5, zone: "LOWER THIRD", name: "Why this track stops short of SQL injection", layout: "b17", context: "ALLOWED_KEYS \u00b7 exec_params \u00b7 no SQL injection lab in this track",
+  idx: 17, part: 5, zone: "LOWER THIRD", name: "Why this track stops short of SQL injection", layout: "b17", context: "PortSwigger \u00b7 5 labs \u00b7 CSRF \u00b7 ALLOWED_KEYS \u00b7 exec_params \u00b7 no SQL injection lab here",
   elements: [
   {
     "id": "rule",

@@ -272,7 +272,7 @@ export const BLOCK: BlockSpec = {
     "id": "b01",
     "t0": 75.633,
     "t1": 79.033,
-    "cap": "Pikchan Apartment building with one street address and a hundred",
+    "cap": "Pikchan Apartment building with one street address and 100",
     "visible": [
       "lsplit"
     ],
@@ -352,7 +352,7 @@ export const BLOCK: BlockSpec = {
     "id": "b03",
     "t0": 82.417,
     "t1": 85.8,
-    "cap": "and the mail room slides it under that door without",
+    "cap": "and the mailroom slides it under that door",
     "visible": [
       "lsplit",
       "mail"
@@ -521,8 +521,7 @@ export const BLOCK: BlockSpec = {
       "status",
       "stack"
     ],
-    "focus": "step.3",
-    "focusEl": "steps"
+    "focus": "flaw.0"
   },
   {
     "el": "count",
