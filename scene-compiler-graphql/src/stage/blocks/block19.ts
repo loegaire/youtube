@@ -208,10 +208,11 @@ export const BLOCK: BlockSpec = {
     "cap": "GraphQL hands the client a",
     "el": "path",
     "reveal": "node.0",
-    "focus": "node.0",
+    "focus": "title",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "path"
   },
   {
     "id": "b02",

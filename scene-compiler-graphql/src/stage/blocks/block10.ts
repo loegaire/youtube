@@ -168,7 +168,7 @@ export const BLOCK: BlockSpec = {
     "cap": "exposure of private GraphQL fields. Login is",
     "el": "lab",
     "reveal": "blurb",
-    "focus": "title",
+    "focus": "blurb",
     "kind": "reveal",
     "shot": "push-l",
     "trans": "glide",
@@ -181,11 +181,11 @@ export const BLOCK: BlockSpec = {
     "cap": "a GraphQL mutation carrying username",
     "el": "lab",
     "reveal": "creds",
-    "focus": "title",
+    "focus": "difficulty",
     "kind": "wipe",
     "shot": "push-r",
     "trans": "sweep",
-    "focusEl": "login"
+    "focusEl": "lab"
   },
   {
     "id": "b04",
@@ -218,10 +218,11 @@ export const BLOCK: BlockSpec = {
     "cap": "map, and read them. A getUser",
     "el": "login",
     "reveal": "title",
-    "focus": "title",
+    "focus": "caption",
     "kind": "reveal",
     "shot": "bottom",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "map"
   },
   {
     "id": "b07",
@@ -328,11 +329,11 @@ export const BLOCK: BlockSpec = {
     "cap": "and delete carlos. The resolver",
     "el": "sess",
     "reveal": "row.0",
-    "focus": "cta",
+    "focus": "stamp",
     "kind": "reveal",
     "shot": "push-l",
     "trans": "push",
-    "focusEl": "lab"
+    "focusEl": "stamp"
   },
   {
     "id": "b16",
@@ -341,10 +342,11 @@ export const BLOCK: BlockSpec = {
     "cap": "had no field-level authorization.",
     "el": "stamp",
     "reveal": "stamp",
-    "focus": "stamp",
+    "focus": "title",
     "kind": "stamp",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "lab"
   }
 ],
 };

@@ -536,24 +536,24 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
-        "el": "log",
-        "reveals": [
-          [
-            "line.0",
-            "type"
-          ],
-          [
-            "line.1",
-            "type"
-          ]
-        ]
-      },
-      {
         "el": "ptl",
         "reveals": [
           [
             "event.0",
             "sweep"
+          ],
+          [
+            "event.1",
+            "sweep"
+          ]
+        ]
+      },
+      {
+        "el": "log",
+        "reveals": [
+          [
+            "line.0",
+            "type"
           ]
         ]
       }
@@ -570,17 +570,17 @@ export const BLOCK: BlockSpec = {
     "focus": "row.0"
   },
   {
-    "el": "ptl",
-    "reveal": "event.1",
+    "el": "log",
+    "reveal": "line.1",
     "reveals": [
       [
-        "event.1",
-        "sweep"
+        "line.1",
+        "type"
       ]
     ],
-    "kind": "sweep",
+    "kind": "type",
     "shot": "wide",
-    "trans": "sweep",
+    "trans": "push",
     "extra": [
       {
         "el": "count",

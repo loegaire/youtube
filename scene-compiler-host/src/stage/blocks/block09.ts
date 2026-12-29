@@ -474,19 +474,24 @@ export const BLOCK: BlockSpec = {
     "trans": "sweep",
     "extra": [
       {
-        "el": "probe",
+        "el": "req",
         "reveals": [
           [
-            "probe.0",
-            "sweep"
+            "line.0",
+            "type"
+          ]
+        ]
+      },
+      {
+        "el": "collab",
+        "reveals": [
+          [
+            "line.0",
+            "type"
           ],
           [
-            "probe.1",
-            "sweep"
-          ],
-          [
-            "probe.2",
-            "sweep"
+            "line.1",
+            "type"
           ]
         ]
       }
@@ -504,32 +509,26 @@ export const BLOCK: BlockSpec = {
     "focusEl": "lab"
   },
   {
-    "el": "req",
-    "reveal": "line.0",
+    "el": "probe",
+    "reveal": "probe.0",
     "reveals": [
       [
-        "line.0",
-        "type"
+        "probe.0",
+        "sweep"
+      ],
+      [
+        "probe.1",
+        "sweep"
+      ],
+      [
+        "probe.2",
+        "sweep"
       ]
     ],
-    "kind": "type",
+    "kind": "sweep",
     "shot": "wide",
-    "trans": "push",
-    "extra": [
-      {
-        "el": "collab",
-        "reveals": [
-          [
-            "line.0",
-            "type"
-          ],
-          [
-            "line.1",
-            "type"
-          ]
-        ]
-      }
-    ],
+    "trans": "sweep",
+    "extra": [],
     "id": "b09",
     "t0": 278.517,
     "t1": 281.95,
@@ -537,9 +536,9 @@ export const BLOCK: BlockSpec = {
     "visible": [
       "count",
       "intr",
-      "req"
+      "probe"
     ],
-    "focus": "line.0"
+    "focus": "probe.0"
   }
 ],
 };

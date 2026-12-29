@@ -451,19 +451,19 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
-        "el": "count",
+        "el": "src",
         "reveals": [
           [
-            "count.0",
-            "count"
+            "src.0",
+            "sweep"
           ],
           [
-            "count.1",
-            "count"
+            "src.1",
+            "sweep"
           ],
           [
-            "count.2",
-            "count"
+            "src.2",
+            "sweep"
           ]
         ]
       }
@@ -481,25 +481,25 @@ export const BLOCK: BlockSpec = {
     "focusEl": "actors"
   },
   {
-    "el": "src",
-    "reveal": "src.0",
+    "el": "count",
+    "reveal": "count.0",
     "reveals": [
       [
-        "src.0",
-        "sweep"
+        "count.0",
+        "count"
       ],
       [
-        "src.1",
-        "sweep"
+        "count.1",
+        "count"
       ],
       [
-        "src.2",
-        "sweep"
+        "count.2",
+        "count"
       ]
     ],
-    "kind": "sweep",
+    "kind": "count",
     "shot": "wide",
-    "trans": "sweep",
+    "trans": "push",
     "extra": [
       {
         "el": "rule",
@@ -518,9 +518,10 @@ export const BLOCK: BlockSpec = {
     "visible": [
       "check",
       "stamp",
-      "src"
+      "count"
     ],
-    "focus": "src.0"
+    "focus": "row.0",
+    "focusEl": "check"
   }
 ],
 };

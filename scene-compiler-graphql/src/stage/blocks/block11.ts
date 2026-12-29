@@ -135,10 +135,11 @@ export const BLOCK: BlockSpec = {
     "cap": "Suggestions appear when a query",
     "el": "err1",
     "reveal": "error",
-    "focus": "error",
+    "focus": "title",
     "kind": "type",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "err2"
   },
   {
     "id": "b02",

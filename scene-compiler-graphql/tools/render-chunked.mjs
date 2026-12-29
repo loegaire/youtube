@@ -95,9 +95,27 @@ async function renderChunk(ci, chunk, fromFrame) {
       const sourceFrame = Math.min(info.durationFrames - 1, Math.round((i * info.playerFps) / fps));
       const dataUrl = await page.evaluate(async (frame) => {
         const element = document.querySelector('motion-canvas-player');
+        // A paused/stalled player never fires rAF, so an unbounded rAF loop hangs
+        // page.evaluate forever. Bound every frame by wall clock, re-kick
+        // playback when the frame stops advancing, and THROW on a dead player so
+        // the chunk retry recovers with a fresh page instead of hanging.
+        const deadline = performance.now() + 15000;
+        let last = null, stalls = 0;
         element.player.requestSeek(frame);
-        for (let attempt = 0; attempt < 1200; attempt++) {
-          if (Math.abs(element.player.frame.current - frame) <= 1) break;
+        for (;;) {
+          const cur = element.player.frame.current;
+          if (Math.abs(cur - frame) <= 1) break;
+          if (performance.now() > deadline) {
+            throw new Error(`seek stalled: player frame ${cur} != ${frame}`);
+          }
+          if (cur === last) {
+            if (++stalls > 30) {
+              element.player.play();
+              element.player.requestSeek(frame);
+              stalls = 0;
+            }
+          } else stalls = 0;
+          last = cur;
           await new Promise((resolve) => requestAnimationFrame(resolve));
         }
         const canvas = [...element.shadowRoot.querySelectorAll('canvas')]

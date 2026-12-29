@@ -206,10 +206,11 @@ export const BLOCK: BlockSpec = {
     "cap": "field and argument, and",
     "el": "dance",
     "reveal": "node.0",
-    "focus": "node.0",
+    "focus": "text",
     "kind": "reveal",
     "shot": "top",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "band"
   },
   {
     "id": "b05",
@@ -218,10 +219,11 @@ export const BLOCK: BlockSpec = {
     "cap": "a single HTTP request",
     "el": "check",
     "reveal": "row.0",
-    "focus": "row.0",
+    "focus": "title",
     "kind": "reveal",
     "shot": "drift",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "path"
   },
   {
     "id": "b06",

@@ -126,10 +126,11 @@ export const BLOCK: BlockSpec = {
     "cap": "Quick check. Introspection is disabled, but the server still returns Did",
     "el": "quiz",
     "reveal": "question",
-    "focus": "question",
+    "focus": "reason",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "verdict"
   },
   {
     "id": "b02",
@@ -163,10 +164,11 @@ export const BLOCK: BlockSpec = {
     "cap": "rebuild most of the schema. Three, the database password. Six seconds.",
     "el": "quiz",
     "reveal": "option.2",
-    "focus": "option.2",
+    "focus": "reason",
     "kind": "reveal",
     "shot": "top",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "verdict"
   },
   {
     "id": "b05",
@@ -235,10 +237,11 @@ export const BLOCK: BlockSpec = {
     "cap": "automates",
     "el": "src",
     "reveal": "src.0",
-    "focus": "src.0",
+    "focus": "reason",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "verdict"
   },
   {
     "id": "b11",

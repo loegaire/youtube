@@ -167,7 +167,7 @@ export const BLOCK: BlockSpec = {
     "cap": "for the key and a bound",
     "el": "rule",
     "reveal": "source",
-    "focus": "title",
+    "focus": "footer",
     "kind": "reveal",
     "shot": "push-l",
     "trans": "glide",

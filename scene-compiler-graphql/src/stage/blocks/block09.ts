@@ -188,11 +188,11 @@ export const BLOCK: BlockSpec = {
     "cap": "Introspection is GraphQL describing itself.",
     "el": "probe",
     "reveal": "req.0",
-    "focus": "command",
+    "focus": "title",
     "kind": "type",
     "shot": "wide",
     "trans": "glide",
-    "focusEl": "menu"
+    "focusEl": "probe"
   },
   {
     "id": "b02",
@@ -213,10 +213,11 @@ export const BLOCK: BlockSpec = {
     "cap": "open brace underscore underscore schema",
     "el": "probe",
     "reveal": "status",
-    "focus": "status",
+    "focus": "title",
     "kind": "stamp",
     "shot": "push-r",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "anno"
   },
   {
     "id": "b04",
@@ -225,10 +226,11 @@ export const BLOCK: BlockSpec = {
     "cap": "open brace queryType open brace",
     "el": "full",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "anchor",
     "kind": "type",
     "shot": "top",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "anno"
   },
   {
     "id": "b05",
@@ -237,10 +239,11 @@ export const BLOCK: BlockSpec = {
     "cap": "name close brace close brace",
     "el": "full",
     "reveal": "line.1",
-    "focus": "line.1",
+    "focus": "title",
     "kind": "type",
     "shot": "drift",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "anno"
   },
   {
     "id": "b06",
@@ -285,11 +288,11 @@ export const BLOCK: BlockSpec = {
     "cap": "deprecations. Descriptions and deprecation reasons",
     "el": "tree",
     "reveal": "field.0",
-    "focus": "title",
+    "focus": "command",
     "kind": "reveal",
     "shot": "wide",
     "trans": "glide",
-    "focusEl": "full"
+    "focusEl": "menu"
   },
   {
     "id": "b10",
@@ -298,10 +301,11 @@ export const BLOCK: BlockSpec = {
     "cap": "come back too,",
     "el": "tree",
     "reveal": "field.1",
-    "focus": "field.1",
+    "focus": "footer",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "full"
   },
   {
     "id": "b11",
@@ -334,10 +338,11 @@ export const BLOCK: BlockSpec = {
     "cap": "inserts the query from the",
     "el": "tree",
     "reveal": "field.3",
-    "focus": "field.3",
+    "focus": "title",
     "kind": "stamp",
     "shot": "drift",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "menu"
   },
   {
     "id": "b14",
@@ -346,10 +351,11 @@ export const BLOCK: BlockSpec = {
     "cap": "right-click menu, and",
     "el": "menu",
     "reveal": "cmd",
-    "focus": "cmd",
+    "focus": "title",
     "kind": "type",
     "shot": "bottom",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "anno"
   },
   {
     "id": "b15",
@@ -370,10 +376,11 @@ export const BLOCK: BlockSpec = {
     "cap": "it finds. On a",
     "el": "note",
     "reveal": "pair.0",
-    "focus": "pair.0",
+    "focus": "title",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "anno"
   },
   {
     "id": "b17",

@@ -454,19 +454,14 @@ export const BLOCK: BlockSpec = {
     "trans": "pulse",
     "extra": [
       {
-        "el": "rule",
-        "reveals": [
-          [
-            "text",
-            "wipe"
-          ]
-        ]
-      },
-      {
         "el": "exch",
         "reveals": [
           [
             "request.0",
+            "reveal"
+          ],
+          [
+            "response.0",
             "reveal"
           ]
         ]
@@ -484,12 +479,16 @@ export const BLOCK: BlockSpec = {
     "focus": "swap"
   },
   {
-    "el": "exch",
-    "reveal": "response.0",
+    "el": "chain",
+    "reveal": "hop.0",
     "reveals": [
       [
-        "response.0",
+        "hop.0",
         "reveal"
+      ],
+      [
+        "hop.1",
+        "snap"
       ]
     ],
     "kind": "reveal",
@@ -508,15 +507,6 @@ export const BLOCK: BlockSpec = {
             "type"
           ]
         ]
-      },
-      {
-        "el": "chain",
-        "reveals": [
-          [
-            "hop.0",
-            "reveal"
-          ]
-        ]
       }
     ],
     "id": "b07",
@@ -528,21 +518,20 @@ export const BLOCK: BlockSpec = {
       "time",
       "chain"
     ],
-    "focus": "hop.1",
-    "focusEl": "chain"
+    "focus": "hop.1"
   },
   {
-    "el": "chain",
-    "reveal": "hop.1",
+    "el": "rule",
+    "reveal": "text",
     "reveals": [
       [
-        "hop.1",
-        "snap"
+        "text",
+        "wipe"
       ]
     ],
-    "kind": "snap",
+    "kind": "wipe",
     "shot": "wide",
-    "trans": "push",
+    "trans": "sweep",
     "extra": [
       {
         "el": "hist",
@@ -564,8 +553,8 @@ export const BLOCK: BlockSpec = {
     "cap": ".0 .1 down the same socket. The",
     "visible": [
       "time",
-      "exch",
-      "chain"
+      "chain",
+      "rule"
     ],
     "focus": "mail",
     "focusEl": "time"

@@ -260,11 +260,11 @@ export const BLOCK: BlockSpec = {
     "cap": "statements in Ruby, and",
     "el": "quote",
     "reveal": "quote",
-    "focus": "title",
+    "focus": "headline",
     "kind": "reveal",
     "shot": "top",
     "trans": "push",
-    "focusEl": "code"
+    "focusEl": "art"
   },
   {
     "id": "b13",

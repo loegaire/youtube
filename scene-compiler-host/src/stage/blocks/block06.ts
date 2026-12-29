@@ -463,19 +463,19 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
-        "el": "count",
+        "el": "login",
         "reveals": [
           [
-            "count.0",
-            "count"
+            "url",
+            "wipe"
           ],
           [
-            "count.1",
-            "count"
+            "title",
+            "slide"
           ],
           [
-            "count.2",
-            "count"
+            "line.0",
+            "reveal"
           ]
         ]
       }
@@ -491,38 +491,6 @@ export const BLOCK: BlockSpec = {
     ],
     "focus": "step.3",
     "focusEl": "steps"
-  },
-  {
-    "el": "login",
-    "reveal": "url",
-    "reveals": [
-      [
-        "url",
-        "wipe"
-      ],
-      [
-        "title",
-        "slide"
-      ],
-      [
-        "line.0",
-        "reveal"
-      ]
-    ],
-    "kind": "wipe",
-    "shot": "push-l",
-    "trans": "sweep",
-    "extra": [],
-    "id": "b07",
-    "t0": 173.317,
-    "t1": 176.633,
-    "cap": "access log records the token, and you paste it into",
-    "visible": [
-      "rep",
-      "hist",
-      "login"
-    ],
-    "focus": "url"
   },
   {
     "el": "status",
@@ -542,20 +510,19 @@ export const BLOCK: BlockSpec = {
       ]
     ],
     "kind": "reveal",
-    "shot": "wide",
+    "shot": "push-l",
     "trans": "push",
     "extra": [],
-    "id": "b08",
-    "t0": 176.633,
-    "t1": 179.95,
-    "cap": "the genuine reset URL. The mail was",
+    "id": "b07",
+    "t0": 173.317,
+    "t1": 176.633,
+    "cap": "access log records the token, and you paste it into",
     "visible": [
+      "rep",
       "hist",
-      "login",
-      "lab"
+      "status"
     ],
-    "focus": "blurb",
-    "focusEl": "lab"
+    "focus": "row.1"
   },
   {
     "el": "ev",
@@ -578,16 +545,17 @@ export const BLOCK: BlockSpec = {
     "shot": "wide",
     "trans": "sweep",
     "extra": [],
-    "id": "b09",
-    "t0": 179.95,
-    "t1": 183.633,
-    "cap": "never forged. Only the domain inside it moved.",
+    "id": "b08",
+    "t0": 176.633,
+    "t1": 179.95,
+    "cap": "the genuine reset URL. The mail was",
     "visible": [
-      "login",
+      "hist",
       "status",
-      "ev"
+      "lab"
     ],
-    "focus": "row.1"
+    "focus": "blurb",
+    "focusEl": "lab"
   },
   {
     "el": "log",
@@ -603,7 +571,7 @@ export const BLOCK: BlockSpec = {
       ]
     ],
     "kind": "type",
-    "shot": "push-l",
+    "shot": "wide",
     "trans": "push",
     "extra": [
       {
@@ -616,17 +584,49 @@ export const BLOCK: BlockSpec = {
         ]
       }
     ],
+    "id": "b09",
+    "t0": 179.95,
+    "t1": 183.633,
+    "cap": "never forged. Only the domain inside it moved.",
+    "visible": [
+      "status",
+      "ev",
+      "log"
+    ],
+    "focus": "row.1",
+    "focusEl": "ev"
+  },
+  {
+    "el": "count",
+    "reveal": "count.0",
+    "reveals": [
+      [
+        "count.0",
+        "count"
+      ],
+      [
+        "count.1",
+        "count"
+      ],
+      [
+        "count.2",
+        "count"
+      ]
+    ],
+    "kind": "count",
+    "shot": "push-l",
+    "trans": "push",
+    "extra": [],
     "id": "b10",
     "t0": 183.633,
     "t1": 186.6,
     "cap": "One header from account takeover. Quick",
     "visible": [
-      "status",
       "ev",
-      "rep"
+      "log",
+      "count"
     ],
-    "focus": "note",
-    "focusEl": "rep"
+    "focus": "count.1"
   }
 ],
 };

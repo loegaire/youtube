@@ -469,19 +469,19 @@ export const BLOCK: BlockSpec = {
     "trans": "glide",
     "extra": [
       {
-        "el": "impact",
+        "el": "redhat",
         "reveals": [
           [
-            "bar.0",
-            "wipe"
+            "pair.0",
+            "reveal"
           ],
           [
-            "bar.1",
-            "wipe"
+            "pair.1",
+            "reveal"
           ],
           [
-            "bar.2",
-            "wipe"
+            "pair.2",
+            "reveal"
           ]
         ]
       }
@@ -498,32 +498,32 @@ export const BLOCK: BlockSpec = {
     "focus": "line.2"
   },
   {
-    "el": "redhat",
-    "reveal": "pair.0",
+    "el": "tl",
+    "reveal": "card.0",
     "reveals": [
       [
-        "pair.0",
+        "card.0",
+        "stamp"
+      ],
+      [
+        "card.1",
         "reveal"
       ],
       [
-        "pair.1",
-        "reveal"
-      ],
-      [
-        "pair.2",
+        "card.2",
         "reveal"
       ]
     ],
-    "kind": "reveal",
+    "kind": "stamp",
     "shot": "wide",
     "trans": "push",
     "extra": [
       {
-        "el": "tl",
+        "el": "impact",
         "reveals": [
           [
-            "card.0",
-            "stamp"
+            "bar.0",
+            "wipe"
           ]
         ]
       }
@@ -535,27 +535,27 @@ export const BLOCK: BlockSpec = {
     "visible": [
       "unity",
       "good",
-      "redhat"
+      "tl"
     ],
     "focus": "line.3",
     "focusEl": "good"
   },
   {
-    "el": "tl",
-    "reveal": "card.1",
+    "el": "impact",
+    "reveal": "bar.1",
     "reveals": [
       [
-        "card.1",
-        "reveal"
+        "bar.1",
+        "wipe"
       ],
       [
-        "card.2",
-        "reveal"
+        "bar.2",
+        "wipe"
       ]
     ],
-    "kind": "reveal",
+    "kind": "wipe",
     "shot": "wide",
-    "trans": "push",
+    "trans": "sweep",
     "extra": [
       {
         "el": "quote",
@@ -577,8 +577,8 @@ export const BLOCK: BlockSpec = {
     "cap": "One header family, three different caches.",
     "visible": [
       "good",
-      "redhat",
-      "tl"
+      "tl",
+      "impact"
     ],
     "focus": "line.4",
     "focusEl": "good"

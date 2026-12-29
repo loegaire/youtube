@@ -237,10 +237,11 @@ export const BLOCK: BlockSpec = {
     "cap": "Repeater, run introspection, and the BlogPost",
     "el": "posts",
     "reveal": "row.1",
-    "focus": "row.1",
+    "focus": "title",
     "kind": "stamp",
     "shot": "bottom",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "schema"
   },
   {
     "id": "b07",

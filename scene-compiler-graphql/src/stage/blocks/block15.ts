@@ -209,10 +209,11 @@ export const BLOCK: BlockSpec = {
     "cap": "dash w w w",
     "el": "body",
     "reveal": "line.1",
-    "focus": "line.1",
+    "focus": "blurb",
     "kind": "type",
     "shot": "bottom",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "lab"
   },
   {
     "id": "b07",
@@ -245,10 +246,11 @@ export const BLOCK: BlockSpec = {
     "cap": "without a preflight. Build an",
     "el": "html",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "title",
     "kind": "type",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "html"
   },
   {
     "id": "b10",

@@ -407,10 +407,11 @@ export const BLOCK: BlockSpec = {
     "cap": "rated it critical, fixed",
     "el": "tl",
     "reveal": "card.1",
-    "focus": "card.1",
+    "focus": "kicker",
     "kind": "pulse",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "a291"
   },
   {
     "id": "b18",

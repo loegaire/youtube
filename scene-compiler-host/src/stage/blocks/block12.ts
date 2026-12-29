@@ -483,6 +483,15 @@ export const BLOCK: BlockSpec = {
     "trans": "push",
     "extra": [
       {
+        "el": "code",
+        "reveals": [
+          [
+            "line.0",
+            "type"
+          ]
+        ]
+      },
+      {
         "el": "req",
         "reveals": [
           [
@@ -492,10 +501,6 @@ export const BLOCK: BlockSpec = {
           [
             "line.1",
             "type"
-          ],
-          [
-            "edit",
-            "stamp"
           ]
         ]
       }
@@ -513,15 +518,15 @@ export const BLOCK: BlockSpec = {
     "focusEl": "resp"
   },
   {
-    "el": "code",
-    "reveal": "line.0",
+    "el": "req",
+    "reveal": "edit",
     "reveals": [
       [
-        "line.0",
-        "type"
+        "edit",
+        "stamp"
       ]
     ],
-    "kind": "type",
+    "kind": "stamp",
     "shot": "wide",
     "trans": "push",
     "extra": [
@@ -555,7 +560,7 @@ export const BLOCK: BlockSpec = {
     "visible": [
       "ev",
       "count",
-      "code"
+      "req"
     ],
     "focus": "row.2",
     "focusEl": "ev"

@@ -295,10 +295,11 @@ export const BLOCK: BlockSpec = {
     "cap": "open brace. Insert a newline after",
     "el": "payload",
     "reveal": "variant.1",
-    "focus": "variant.1",
+    "focus": "footer",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "regex"
   },
   {
     "id": "b12",
@@ -344,10 +345,11 @@ export const BLOCK: BlockSpec = {
     "cap": "it. With the schema",
     "el": "resp",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "footer",
     "kind": "type",
     "shot": "push-l",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "regex"
   },
   {
     "id": "b16",

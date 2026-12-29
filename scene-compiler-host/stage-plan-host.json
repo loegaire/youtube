@@ -542,24 +542,24 @@
      ],
      "extra": [
       {
-       "el": "log",
-       "reveals": [
-        [
-         "line.0",
-         "type"
-        ],
-        [
-         "line.1",
-         "type"
-        ]
-       ]
-      },
-      {
        "el": "ptl",
        "reveals": [
         [
          "event.0",
          "sweep"
+        ],
+        [
+         "event.1",
+         "sweep"
+        ]
+       ]
+      },
+      {
+       "el": "log",
+       "reveals": [
+        [
+         "line.0",
+         "type"
         ]
        ]
       }
@@ -571,20 +571,20 @@
      ]
     },
     {
-     "el": "ptl",
-     "reveal": "event.1",
+     "el": "log",
+     "reveal": "line.1",
      "focus": "count.1",
      "focusEl": "count",
-     "kind": "sweep",
+     "kind": "type",
      "shot": "wide",
-     "trans": "sweep",
+     "trans": "push",
      "cap": "It believed a header the client wrote. The",
      "t0": 23.233,
      "t1": 26.317,
      "reveals": [
       [
-       "event.1",
-       "sweep"
+       "line.1",
+       "type"
       ]
      ],
      "extra": [
@@ -3418,19 +3418,19 @@
      ],
      "extra": [
       {
-       "el": "count",
+       "el": "login",
        "reveals": [
         [
-         "count.0",
-         "count"
+         "url",
+         "wipe"
         ],
         [
-         "count.1",
-         "count"
+         "title",
+         "slide"
         ],
         [
-         "count.2",
-         "count"
+         "line.0",
+         "reveal"
         ]
        ]
       }
@@ -3442,26 +3442,26 @@
      ]
     },
     {
-     "el": "login",
-     "reveal": "url",
-     "focus": "url",
-     "kind": "wipe",
+     "el": "status",
+     "reveal": "row.0",
+     "focus": "row.1",
+     "kind": "reveal",
      "shot": "push-l",
-     "trans": "sweep",
+     "trans": "push",
      "cap": "access log records the token, and you paste it into",
      "t0": 173.317,
      "t1": 176.633,
      "reveals": [
       [
-       "url",
-       "wipe"
+       "row.0",
+       "reveal"
       ],
       [
-       "title",
-       "slide"
+       "row.1",
+       "reveal"
       ],
       [
-       "line.0",
+       "row.2",
        "reveal"
       ]
      ],
@@ -3469,83 +3469,52 @@
      "visible": [
       "rep",
       "hist",
-      "login"
+      "status"
      ]
     },
     {
-     "el": "status",
+     "el": "ev",
      "reveal": "row.0",
      "focus": "blurb",
      "focusEl": "lab",
-     "kind": "reveal",
+     "kind": "sweep",
      "shot": "wide",
-     "trans": "push",
+     "trans": "sweep",
      "cap": "the genuine reset URL. The mail was",
      "t0": 176.633,
      "t1": 179.95,
      "reveals": [
       [
        "row.0",
-       "reveal"
+       "sweep"
       ],
       [
        "row.1",
-       "reveal"
+       "sweep"
       ],
       [
        "row.2",
-       "reveal"
+       "sweep"
       ]
      ],
      "extra": [],
      "visible": [
       "hist",
-      "login",
-      "lab"
-     ]
-    },
-    {
-     "el": "ev",
-     "reveal": "row.0",
-     "focus": "row.1",
-     "kind": "sweep",
-     "shot": "wide",
-     "trans": "sweep",
-     "cap": "never forged. Only the domain inside it moved.",
-     "t0": 179.95,
-     "t1": 183.633,
-     "reveals": [
-      [
-       "row.0",
-       "sweep"
-      ],
-      [
-       "row.1",
-       "sweep"
-      ],
-      [
-       "row.2",
-       "sweep"
-      ]
-     ],
-     "extra": [],
-     "visible": [
-      "login",
       "status",
-      "ev"
+      "lab"
      ]
     },
     {
      "el": "log",
      "reveal": "line.0",
-     "focus": "note",
-     "focusEl": "rep",
+     "focus": "row.1",
+     "focusEl": "ev",
      "kind": "type",
-     "shot": "push-l",
+     "shot": "wide",
      "trans": "push",
-     "cap": "One header from account takeover. Quick",
-     "t0": 183.633,
-     "t1": 186.6,
+     "cap": "never forged. Only the domain inside it moved.",
+     "t0": 179.95,
+     "t1": 183.633,
      "reveals": [
       [
        "line.0",
@@ -3570,7 +3539,38 @@
      "visible": [
       "status",
       "ev",
-      "rep"
+      "log"
+     ]
+    },
+    {
+     "el": "count",
+     "reveal": "count.0",
+     "focus": "count.1",
+     "kind": "count",
+     "shot": "push-l",
+     "trans": "push",
+     "cap": "One header from account takeover. Quick",
+     "t0": 183.633,
+     "t1": 186.6,
+     "reveals": [
+      [
+       "count.0",
+       "count"
+      ],
+      [
+       "count.1",
+       "count"
+      ],
+      [
+       "count.2",
+       "count"
+      ]
+     ],
+     "extra": [],
+     "visible": [
+      "ev",
+      "log",
+      "count"
      ]
     }
    ],
@@ -5115,46 +5115,14 @@
      ],
      "extra": [
       {
-       "el": "probe",
+       "el": "req",
        "reveals": [
         [
-         "probe.0",
-         "sweep"
-        ],
-        [
-         "probe.1",
-         "sweep"
-        ],
-        [
-         "probe.2",
-         "sweep"
+         "line.0",
+         "type"
         ]
        ]
-      }
-     ],
-     "visible": [
-      "lab",
-      "count",
-      "intr"
-     ]
-    },
-    {
-     "el": "req",
-     "reveal": "line.0",
-     "focus": "line.0",
-     "kind": "type",
-     "shot": "wide",
-     "trans": "push",
-     "cap": "and the only input was host. Two",
-     "t0": 278.517,
-     "t1": 281.95,
-     "reveals": [
-      [
-       "line.0",
-       "type"
-      ]
-     ],
-     "extra": [
+      },
       {
        "el": "collab",
        "reveals": [
@@ -5170,9 +5138,40 @@
       }
      ],
      "visible": [
+      "lab",
+      "count",
+      "intr"
+     ]
+    },
+    {
+     "el": "probe",
+     "reveal": "probe.0",
+     "focus": "probe.0",
+     "kind": "sweep",
+     "shot": "wide",
+     "trans": "sweep",
+     "cap": "and the only input was host. Two",
+     "t0": 278.517,
+     "t1": 281.95,
+     "reveals": [
+      [
+       "probe.0",
+       "sweep"
+      ],
+      [
+       "probe.1",
+       "sweep"
+      ],
+      [
+       "probe.2",
+       "sweep"
+      ]
+     ],
+     "extra": [],
+     "visible": [
       "count",
       "intr",
-      "req"
+      "probe"
      ]
     }
    ],
@@ -5677,19 +5676,14 @@
      ],
      "extra": [
       {
-       "el": "rule",
-       "reveals": [
-        [
-         "text",
-         "wipe"
-        ]
-       ]
-      },
-      {
        "el": "exch",
        "reveals": [
         [
          "request.0",
+         "reveal"
+        ],
+        [
+         "response.0",
          "reveal"
         ]
        ]
@@ -5702,10 +5696,9 @@
      ]
     },
     {
-     "el": "exch",
-     "reveal": "response.0",
+     "el": "chain",
+     "reveal": "hop.0",
      "focus": "hop.1",
-     "focusEl": "chain",
      "kind": "reveal",
      "shot": "push-l",
      "trans": "push",
@@ -5714,8 +5707,12 @@
      "t1": 307.283,
      "reveals": [
       [
-       "response.0",
+       "hop.0",
        "reveal"
+      ],
+      [
+       "hop.1",
+       "snap"
       ]
      ],
      "extra": [
@@ -5731,15 +5728,6 @@
          "type"
         ]
        ]
-      },
-      {
-       "el": "chain",
-       "reveals": [
-        [
-         "hop.0",
-         "reveal"
-        ]
-       ]
       }
      ],
      "visible": [
@@ -5749,20 +5737,20 @@
      ]
     },
     {
-     "el": "chain",
-     "reveal": "hop.1",
+     "el": "rule",
+     "reveal": "text",
      "focus": "mail",
      "focusEl": "time",
-     "kind": "snap",
+     "kind": "wipe",
      "shot": "wide",
-     "trans": "push",
+     "trans": "sweep",
      "cap": ".0 .1 down the same socket. The",
      "t0": 307.283,
      "t1": 310.9,
      "reveals": [
       [
-       "hop.1",
-       "snap"
+       "text",
+       "wipe"
       ]
      ],
      "extra": [
@@ -5782,8 +5770,8 @@
      ],
      "visible": [
       "time",
-      "exch",
-      "chain"
+      "chain",
+      "rule"
      ]
     }
    ],
@@ -6879,6 +6867,15 @@
      ],
      "extra": [
       {
+       "el": "code",
+       "reveals": [
+        [
+         "line.0",
+         "type"
+        ]
+       ]
+      },
+      {
        "el": "req",
        "reveals": [
         [
@@ -6888,10 +6885,6 @@
         [
          "line.1",
          "type"
-        ],
-        [
-         "edit",
-         "stamp"
         ]
        ]
       }
@@ -6903,11 +6896,11 @@
      ]
     },
     {
-     "el": "code",
-     "reveal": "line.0",
+     "el": "req",
+     "reveal": "edit",
      "focus": "row.2",
      "focusEl": "ev",
-     "kind": "type",
+     "kind": "stamp",
      "shot": "wide",
      "trans": "push",
      "cap": "and every visitor loads your JavaScript. James",
@@ -6915,8 +6908,8 @@
      "t1": 378.15,
      "reveals": [
       [
-       "line.0",
-       "type"
+       "edit",
+       "stamp"
       ]
      ],
      "extra": [
@@ -6946,7 +6939,7 @@
      "visible": [
       "ev",
       "count",
-      "code"
+      "req"
      ]
     }
    ],
@@ -7485,19 +7478,19 @@
      ],
      "extra": [
       {
-       "el": "impact",
+       "el": "redhat",
        "reveals": [
         [
-         "bar.0",
-         "wipe"
+         "pair.0",
+         "reveal"
         ],
         [
-         "bar.1",
-         "wipe"
+         "pair.1",
+         "reveal"
         ],
         [
-         "bar.2",
-         "wipe"
+         "pair.2",
+         "reveal"
         ]
        ]
       }
@@ -7509,11 +7502,11 @@
      ]
     },
     {
-     "el": "redhat",
-     "reveal": "pair.0",
+     "el": "tl",
+     "reveal": "card.0",
      "focus": "line.3",
      "focusEl": "good",
-     "kind": "reveal",
+     "kind": "stamp",
      "shot": "wide",
      "trans": "push",
      "cap": "to cache attacker JavaScript under the real domain.",
@@ -7521,47 +7514,9 @@
      "t1": 406.183,
      "reveals": [
       [
-       "pair.0",
-       "reveal"
+       "card.0",
+       "stamp"
       ],
-      [
-       "pair.1",
-       "reveal"
-      ],
-      [
-       "pair.2",
-       "reveal"
-      ]
-     ],
-     "extra": [
-      {
-       "el": "tl",
-       "reveals": [
-        [
-         "card.0",
-         "stamp"
-        ]
-       ]
-      }
-     ],
-     "visible": [
-      "unity",
-      "good",
-      "redhat"
-     ]
-    },
-    {
-     "el": "tl",
-     "reveal": "card.1",
-     "focus": "line.4",
-     "focusEl": "good",
-     "kind": "reveal",
-     "shot": "wide",
-     "trans": "push",
-     "cap": "One header family, three different caches.",
-     "t0": 406.183,
-     "t1": 409.583,
-     "reveals": [
       [
        "card.1",
        "reveal"
@@ -7569,6 +7524,44 @@
       [
        "card.2",
        "reveal"
+      ]
+     ],
+     "extra": [
+      {
+       "el": "impact",
+       "reveals": [
+        [
+         "bar.0",
+         "wipe"
+        ]
+       ]
+      }
+     ],
+     "visible": [
+      "unity",
+      "good",
+      "tl"
+     ]
+    },
+    {
+     "el": "impact",
+     "reveal": "bar.1",
+     "focus": "line.4",
+     "focusEl": "good",
+     "kind": "wipe",
+     "shot": "wide",
+     "trans": "sweep",
+     "cap": "One header family, three different caches.",
+     "t0": 406.183,
+     "t1": 409.583,
+     "reveals": [
+      [
+       "bar.1",
+       "wipe"
+      ],
+      [
+       "bar.2",
+       "wipe"
       ]
      ],
      "extra": [
@@ -7588,8 +7581,8 @@
      ],
      "visible": [
       "good",
-      "redhat",
-      "tl"
+      "tl",
+      "impact"
      ]
     }
    ],
@@ -9806,19 +9799,19 @@
      ],
      "extra": [
       {
-       "el": "count",
+       "el": "src",
        "reveals": [
         [
-         "count.0",
-         "count"
+         "src.0",
+         "sweep"
         ],
         [
-         "count.1",
-         "count"
+         "src.1",
+         "sweep"
         ],
         [
-         "count.2",
-         "count"
+         "src.2",
+         "sweep"
         ]
        ]
       }
@@ -9830,27 +9823,28 @@
      ]
     },
     {
-     "el": "src",
-     "reveal": "src.0",
-     "focus": "src.0",
-     "kind": "sweep",
+     "el": "count",
+     "reveal": "count.0",
+     "focus": "row.0",
+     "focusEl": "check",
+     "kind": "count",
      "shot": "wide",
-     "trans": "sweep",
+     "trans": "push",
      "cap": "the host, or none of it holds.",
      "t0": 526.5,
      "t1": 529.467,
      "reveals": [
       [
-       "src.0",
-       "sweep"
+       "count.0",
+       "count"
       ],
       [
-       "src.1",
-       "sweep"
+       "count.1",
+       "count"
       ],
       [
-       "src.2",
-       "sweep"
+       "count.2",
+       "count"
       ]
      ],
      "extra": [
@@ -9867,7 +9861,7 @@
      "visible": [
       "check",
       "stamp",
-      "src"
+      "count"
      ]
     }
    ],
