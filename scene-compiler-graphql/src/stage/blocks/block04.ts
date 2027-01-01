@@ -194,10 +194,11 @@ export const BLOCK: BlockSpec = {
     "cap": "URL, the schema describes every",
     "el": "path",
     "reveal": "node.0",
-    "focus": "node.0",
+    "focus": "text",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "band"
   },
   {
     "id": "b04",
@@ -206,11 +207,11 @@ export const BLOCK: BlockSpec = {
     "cap": "field and argument, and",
     "el": "dance",
     "reveal": "node.0",
-    "focus": "text",
+    "focus": "node.0",
     "kind": "reveal",
     "shot": "top",
     "trans": "push",
-    "focusEl": "band"
+    "focusEl": "path"
   },
   {
     "id": "b05",
@@ -232,10 +233,11 @@ export const BLOCK: BlockSpec = {
     "cap": "can carry many operations. Each property",
     "el": "anno",
     "reveal": "anchor",
-    "focus": "anchor",
+    "focus": "text",
     "kind": "reveal",
     "shot": "bottom",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "band"
   },
   {
     "id": "b07",

@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 4, part: 1, zone: "LOWER THIRD", name: "Host is input, not identity", layout: "b04", context: "HTTP/1.1 \u00b7 Host: shop.example.com \u00b7 client-controlled \u00b7 PortSwigger \u00b7 CDN cache",
+  idx: 4, part: 1, zone: "LOWER THIRD", name: "Host is input, not identity", layout: "b04", context: "HTTP/1.1 \u00b7 Host: shop.example.com \u00b7 client-controlled \u00b7 PortSwigger",
   elements: [
   {
     "id": "stack",

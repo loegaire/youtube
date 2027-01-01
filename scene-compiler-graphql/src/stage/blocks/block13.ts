@@ -302,10 +302,11 @@ export const BLOCK: BlockSpec = {
     "cap": "HTTP requests. Against a",
     "el": "meter",
     "reveal": "bar.0",
-    "focus": "bar.0",
+    "focus": "req.0",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "console"
   },
   {
     "id": "b10",
@@ -314,10 +315,11 @@ export const BLOCK: BlockSpec = {
     "cap": "one-time password it turns a six",
     "el": "src",
     "reveal": "src.0",
-    "focus": "src.0",
+    "focus": "element",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "otp"
   },
   {
     "id": "b11",
@@ -326,10 +328,11 @@ export const BLOCK: BlockSpec = {
     "cap": "digit code into one",
     "el": "proxy",
     "reveal": "event.0",
-    "focus": "event.0",
+    "focus": "count.0",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "otp"
   },
   {
     "id": "b12",

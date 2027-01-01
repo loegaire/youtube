@@ -1,0 +1,265 @@
+{
+ "name": "host-03-bypass",
+ "lane": "scene-compiler-host",
+ "block_idx": 8,
+ "block_title": "Host header authentication bypass",
+ "block_context": null,
+ "start": 217.467,
+ "dur": 33.583,
+ "beats": [
+  {
+   "id": "b01",
+   "t0": 0.0,
+   "t1": 3.366,
+   "cap": "is the second half of the story. In the authentication",
+   "el": "sess",
+   "reveal": "row.0",
+   "focusEl": "lab",
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b02",
+   "t0": 3.366,
+   "t1": 6.716,
+   "cap": "bypass lab, robots .txt points",
+   "el": "lab",
+   "reveal": "blurb",
+   "focusEl": null,
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b03",
+   "t0": 6.716,
+   "t1": 10.083,
+   "cap": "at slash admin, and slash admin answers that",
+   "el": "robots",
+   "reveal": "url",
+   "focusEl": "lab",
+   "focus": "cta",
+   "kind": "wipe",
+   "shot": "push-r",
+   "trans": "sweep"
+  },
+  {
+   "id": "b04",
+   "t0": 10.083,
+   "t1": 13.433,
+   "cap": "the panel is for local users only. Send the",
+   "el": "ev",
+   "reveal": "row.0",
+   "focusEl": null,
+   "focus": "row.0",
+   "kind": "sweep",
+   "shot": "top",
+   "trans": "sweep"
+  },
+  {
+   "id": "b05",
+   "t0": 13.433,
+   "t1": 16.8,
+   "cap": "same request with host localhost, and the back -end",
+   "el": "denied",
+   "reveal": "url",
+   "focusEl": "ev",
+   "focus": "row.1",
+   "kind": "wipe",
+   "shot": "drift",
+   "trans": "sweep"
+  },
+  {
+   "id": "b06",
+   "t0": 16.8,
+   "t1": 20.15,
+   "cap": "treats you as local. The access check was a",
+   "el": "rep",
+   "reveal": "url",
+   "focusEl": "lab",
+   "focus": "blurb",
+   "kind": "wipe",
+   "shot": "bottom",
+   "trans": "sweep"
+  },
+  {
+   "id": "b07",
+   "t0": 20.15,
+   "t1": 23.316,
+   "cap": "string comparison against a header you control.",
+   "el": "rep",
+   "reveal": "send",
+   "focusEl": "lab",
+   "focus": "title",
+   "kind": "snap",
+   "shot": "push-l",
+   "trans": "pulse"
+  },
+  {
+   "id": "b08",
+   "t0": 23.316,
+   "t1": 26.85,
+   "cap": "No password, no token, no exploit file,",
+   "el": "gate",
+   "reveal": "token",
+   "focusEl": null,
+   "focus": "token",
+   "kind": "slide",
+   "shot": "wide",
+   "trans": "push"
+  },
+  {
+   "id": "b09",
+   "t0": 26.85,
+   "t1": 30.233,
+   "cap": "just a word. One get to slash admin",
+   "el": "del",
+   "reveal": "line.0",
+   "focusEl": "gate",
+   "focus": "id",
+   "kind": "type",
+   "shot": "wide",
+   "trans": "push"
+  },
+  {
+   "id": "b10",
+   "t0": 30.233,
+   "t1": 33.583,
+   "cap": "slash delete removes Carlos. Push",
+   "el": "hist",
+   "reveal": "row.1",
+   "focusEl": "sess",
+   "focus": "row.0",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "push"
+  }
+ ],
+ "elements": [
+  {
+   "id": "lab",
+   "type": "LabCard",
+   "frame": {
+    "x": 0.0,
+    "y": -295.0,
+    "w": 1740.0,
+    "h": 270
+   }
+  },
+  {
+   "id": "robots",
+   "type": "BrowserPage",
+   "frame": {
+    "x": -658.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "denied",
+   "type": "BrowserPage",
+   "frame": {
+    "x": -219.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "rep",
+   "type": "RepeaterTabs",
+   "frame": {
+    "x": 219.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "gate",
+   "type": "GateScene",
+   "frame": {
+    "x": 658.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "hist",
+   "type": "HttpHistory",
+   "frame": {
+    "x": -658.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "del",
+   "type": "RequestEditor",
+   "frame": {
+    "x": -219.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "sess",
+   "type": "SessionTable",
+   "frame": {
+    "x": 219.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "ev",
+   "type": "EvidenceTable",
+   "frame": {
+    "x": 658.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 3.414,
+   "text": "Routing is the second half of the story."
+  },
+  {
+   "t0": 3.414,
+   "t1": 13.657,
+   "text": "In the authentication bypass lab, robots dot txt points at slash admin, and slash admin answers that the panel is for local users only."
+  },
+  {
+   "t0": 13.657,
+   "t1": 20.059,
+   "text": "Send the same request with Host localhost, and the back end treats you as local."
+  },
+  {
+   "t0": 20.059,
+   "t1": 25.181,
+   "text": "The access check was a string comparison against a header you control."
+  },
+  {
+   "t0": 25.181,
+   "t1": 29.448,
+   "text": "No password, no token, no exploit file, just a word."
+  },
+  {
+   "t0": 29.448,
+   "t1": 33.29,
+   "text": "One GET to slash admin slash delete removes carlos."
+  }
+ ]
+}

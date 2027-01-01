@@ -312,10 +312,11 @@ export const BLOCK: BlockSpec = {
     "cap": "JSON POST only with",
     "el": "route",
     "reveal": "pass.2",
-    "focus": "pass.2",
+    "focus": "row.0",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "check"
   },
   {
     "id": "b10",
@@ -324,10 +325,11 @@ export const BLOCK: BlockSpec = {
     "cap": "a validated content type,",
     "el": "route",
     "reveal": "pass.3",
-    "focus": "pass.3",
+    "focus": "row.1",
     "kind": "stamp",
     "shot": "push-l",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "evid"
   },
   {
     "id": "b11",
@@ -336,10 +338,11 @@ export const BLOCK: BlockSpec = {
     "cap": "introspection and suggestions off, depth",
     "el": "sign",
     "reveal": "row.0",
-    "focus": "row.0",
+    "focus": "pass.3",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "route"
   },
   {
     "id": "b12",
@@ -372,11 +375,11 @@ export const BLOCK: BlockSpec = {
     "cap": "queries in every resolver.",
     "el": "step",
     "reveal": "step.0",
-    "focus": "title",
+    "focus": "pass.0",
     "kind": "reveal",
     "shot": "bottom",
     "trans": "push",
-    "focusEl": "step"
+    "focusEl": "route"
   }
 ],
 };

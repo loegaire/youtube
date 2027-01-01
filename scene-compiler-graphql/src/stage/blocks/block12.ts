@@ -214,10 +214,11 @@ export const BLOCK: BlockSpec = {
     "cap": "After a few wrong passwords the",
     "el": "lab",
     "reveal": "cta",
-    "focus": "cta",
+    "focus": "element",
     "kind": "snap",
     "shot": "top",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "alias"
   },
   {
     "id": "b05",
@@ -250,11 +251,11 @@ export const BLOCK: BlockSpec = {
     "cap": "one hundred aliases, each",
     "el": "alias",
     "reveal": "alias.0",
-    "focus": "title",
+    "focus": "stat.0",
     "kind": "reveal",
     "shot": "push-l",
     "trans": "push",
-    "focusEl": "resp"
+    "focusEl": "count"
   },
   {
     "id": "b08",
@@ -312,10 +313,11 @@ export const BLOCK: BlockSpec = {
     "cap": "or the batch will not parse.",
     "el": "resp",
     "reveal": "req.0",
-    "focus": "req.0",
+    "focus": "alias.0",
     "kind": "type",
     "shot": "top",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "alias"
   },
   {
     "id": "b13",

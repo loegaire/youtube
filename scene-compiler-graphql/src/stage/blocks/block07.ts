@@ -199,11 +199,11 @@ export const BLOCK: BlockSpec = {
     "cap": "query returns posts with sequential ids,",
     "el": "lab",
     "reveal": "creds",
-    "focus": "caption",
+    "focus": "title",
     "kind": "wipe",
     "shot": "push-r",
     "trans": "sweep",
-    "focusEl": "posts"
+    "focusEl": "lab"
   },
   {
     "id": "b04",
@@ -263,10 +263,11 @@ export const BLOCK: BlockSpec = {
     "cap": "postPassword that the front",
     "el": "schema",
     "reveal": "field.0",
-    "focus": "field.0",
+    "focus": "blurb",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "lab"
   },
   {
     "id": "b09",
@@ -275,10 +276,11 @@ export const BLOCK: BlockSpec = {
     "cap": "end never requests. Query",
     "el": "schema",
     "reveal": "field.1",
-    "focus": "field.1",
+    "focus": "title",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "req"
   },
   {
     "id": "b10",
@@ -299,10 +301,11 @@ export const BLOCK: BlockSpec = {
     "cap": "field added, and the response hands",
     "el": "req",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "element",
     "kind": "type",
     "shot": "push-r",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "resp"
   },
   {
     "id": "b12",
@@ -311,10 +314,11 @@ export const BLOCK: BlockSpec = {
     "cap": "you the hidden post's",
     "el": "resp",
     "reveal": "req.0",
-    "focus": "req.0",
+    "focus": "blurb",
     "kind": "type",
     "shot": "top",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "lab"
   },
   {
     "id": "b13",

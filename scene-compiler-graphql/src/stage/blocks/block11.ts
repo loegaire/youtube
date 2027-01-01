@@ -185,10 +185,11 @@ export const BLOCK: BlockSpec = {
     "cap": "leaks a real field",
     "el": "err2",
     "reveal": "chip.1",
-    "focus": "chip.1",
+    "focus": "error",
     "kind": "reveal",
     "shot": "drift",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "err1"
   },
   {
     "id": "b06",
@@ -221,11 +222,11 @@ export const BLOCK: BlockSpec = {
     "cap": "PortSwigger's fix is to disable",
     "el": "src",
     "reveal": "src.0",
-    "focus": "text",
+    "focus": "src.0",
     "kind": "reveal",
     "shot": "wide",
     "trans": "push",
-    "focusEl": "rule"
+    "focusEl": "src"
   },
   {
     "id": "b09",

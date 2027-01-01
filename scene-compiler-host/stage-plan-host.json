@@ -10,7 +10,7 @@
    "zone": "FULL",
    "name": "Cold open: resetting carlos's password with one header",
    "layout": "b01",
-   "context": "PortSwigger · Lab: Basic password reset poisoning · Host: EXPLOIT-SERVER.net",
+   "context": "PortSwigger · Basic password reset poisoning · Host: EXPLOIT-SERVER.net",
    "elements": [
     {
      "id": "lab",
@@ -1978,7 +1978,7 @@
    "zone": "LOWER THIRD",
    "name": "Host is input, not identity",
    "layout": "b04",
-   "context": "HTTP/1.1 · Host: shop.example.com · client-controlled · PortSwigger · CDN cache",
+   "context": "HTTP/1.1 · Host: shop.example.com · client-controlled · PortSwigger",
    "elements": [
     {
      "id": "stack",
@@ -2957,7 +2957,7 @@
    "zone": "L/R SPLIT",
    "name": "Walkthrough: Basic password reset poisoning",
    "layout": "b06",
-   "context": "PortSwigger · APPRENTICE · carlos will carelessly click on any links in emails · Burp Repeater",
+   "context": "Burp Repeater · carlos clicks any reset link · PortSwigger · APPRENTICE",
    "elements": [
     {
      "id": "lab",
@@ -4645,7 +4645,7 @@
    "zone": "L/R SPLIT",
    "name": "Routing-based SSRF into the intranet",
    "layout": "b09",
-   "context": "PortSwigger · PRACTITIONER · Collaborator · Host: 192.168.0.§0§",
+   "context": "PortSwigger · PRACTITIONER · Collaborator · Host: 192.168.0.1",
    "elements": [
     {
      "id": "lab",
@@ -6387,7 +6387,7 @@
    "zone": "L/R SPLIT",
    "name": "Cache poisoning via ambiguous requests",
    "layout": "b12",
-   "context": "PortSwigger · PRACTITIONER · GET /?cb=123 · X-Cache: hit · JavaScript",
+   "context": "JavaScript · X-Cache: hit · /?cb=123 · PortSwigger · PRACTITIONER",
    "elements": [
     {
      "id": "lane",
@@ -7013,7 +7013,7 @@
    "zone": "L/R SPLIT",
    "name": "Kettle's 2018 cache poisoning, three real sites",
    "layout": "b13",
-   "context": "James Kettle·Red Hat·X-Forwarded-Host·Open Graph·JavaScript·Cloudflare·HubSpot",
+   "context": "Kettle·Red Hat·X-Forwarded-Host·Open Graph·JavaScript·Cloudflare·HubSpot",
    "elements": [
     {
      "id": "art",
@@ -8671,7 +8671,7 @@
    "zone": "L/R SPLIT",
    "name": "Fixing the stack, hop by hop",
    "layout": "b16",
-   "context": "ALLOWED_HOSTS · base_url · relative links · 403 invalid Host · Django · validate",
+   "context": "ALLOWED_HOSTS·base_url·relative links·403 invalid Host·Django·validate",
    "elements": [
     {
      "id": "stack",

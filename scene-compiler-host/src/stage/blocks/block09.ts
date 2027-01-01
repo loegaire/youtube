@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 9, part: 3, zone: "L/R SPLIT", name: "Routing-based SSRF into the intranet", layout: "b09", context: "PortSwigger \u00b7 PRACTITIONER \u00b7 Collaborator \u00b7 Host: 192.168.0.\u00a70\u00a7",
+  idx: 9, part: 3, zone: "L/R SPLIT", name: "Routing-based SSRF into the intranet", layout: "b09", context: "PortSwigger \u00b7 PRACTITIONER \u00b7 Collaborator \u00b7 Host: 192.168.0.1",
   elements: [
   {
     "id": "lab",

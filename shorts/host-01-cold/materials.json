@@ -1,0 +1,249 @@
+{
+ "name": "host-01-cold",
+ "lane": "scene-compiler-host",
+ "block_idx": 1,
+ "block_title": "Cold open: resetting carlos's password with one header",
+ "block_context": null,
+ "start": 0.0,
+ "dur": 26.317,
+ "beats": [
+  {
+   "id": "b01",
+   "t0": 0.0,
+   "t1": 3.283,
+   "cap": "A password reset form takes one field, the username.",
+   "el": "mail",
+   "reveal": "url",
+   "focusEl": null,
+   "focus": "url",
+   "kind": "wipe",
+   "shot": "wide",
+   "trans": "sweep"
+  },
+  {
+   "id": "b02",
+   "t0": 3.283,
+   "t1": 6.767,
+   "cap": "Send it for Carlos, but change one header,",
+   "el": "req",
+   "reveal": "line.1",
+   "focusEl": null,
+   "focus": "line.1",
+   "kind": "type",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b03",
+   "t0": 6.767,
+   "t1": 9.867,
+   "cap": "host, to the attacker's domain. The app builds the",
+   "el": "login",
+   "reveal": "line.0",
+   "focusEl": "req",
+   "focus": "edit",
+   "kind": "reveal",
+   "shot": "push-r",
+   "trans": "push"
+  },
+  {
+   "id": "b04",
+   "t0": 9.867,
+   "t1": 12.817,
+   "cap": "reset link from that header and mails it.",
+   "el": "lab",
+   "reveal": "creds",
+   "focusEl": "req",
+   "focus": "line.0",
+   "kind": "wipe",
+   "shot": "top",
+   "trans": "sweep"
+  },
+  {
+   "id": "b05",
+   "t0": 12.817,
+   "t1": 16.45,
+   "cap": "Carlos clicks, the token lands in the attacker's access",
+   "el": "actors",
+   "reveal": "actor.0",
+   "focusEl": "login",
+   "focus": "title",
+   "kind": "snap",
+   "shot": "drift",
+   "trans": "push"
+  },
+  {
+   "id": "b06",
+   "t0": 16.45,
+   "t1": 19.883,
+   "cap": "log, and the attacker sets a new password.",
+   "el": "tok",
+   "reveal": "stop.1",
+   "focusEl": "lab",
+   "focus": "title",
+   "kind": "snap",
+   "shot": "bottom",
+   "trans": "push"
+  },
+  {
+   "id": "b07",
+   "t0": 19.883,
+   "t1": 23.233,
+   "cap": "The server did nothing wrong by its own logic.",
+   "el": "hist",
+   "reveal": "row.2",
+   "focusEl": null,
+   "focus": "row.0",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b08",
+   "t0": 23.233,
+   "t1": 26.317,
+   "cap": "It believed a header the client wrote. The",
+   "el": "log",
+   "reveal": "line.1",
+   "focusEl": "count",
+   "focus": "count.1",
+   "kind": "type",
+   "shot": "wide",
+   "trans": "push"
+  }
+ ],
+ "elements": [
+  {
+   "id": "lab",
+   "type": "LabCard",
+   "frame": {
+    "x": -439.0,
+    "y": -312.5,
+    "w": 862.0,
+    "h": 235
+   }
+  },
+  {
+   "id": "log",
+   "type": "TerminalPanel",
+   "frame": {
+    "x": 439.0,
+    "y": -312.5,
+    "w": 862.0,
+    "h": 235
+   }
+  },
+  {
+   "id": "req",
+   "type": "RequestEditor",
+   "frame": {
+    "x": -658.5,
+    "y": -86.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "mail",
+   "type": "BrowserPage",
+   "frame": {
+    "x": -219.5,
+    "y": -86.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "login",
+   "type": "BrowserPage",
+   "frame": {
+    "x": 219.5,
+    "y": -86.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "hist",
+   "type": "HttpHistory",
+   "frame": {
+    "x": 658.5,
+    "y": -86.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "actors",
+   "type": "ActorGraph",
+   "frame": {
+    "x": -658.5,
+    "y": 113.0,
+    "w": 423.0,
+    "h": 180
+   }
+  },
+  {
+   "id": "tok",
+   "type": "TokenJourney",
+   "frame": {
+    "x": -219.5,
+    "y": 113.0,
+    "w": 423.0,
+    "h": 180
+   }
+  },
+  {
+   "id": "ptl",
+   "type": "ProxyTimeline",
+   "frame": {
+    "x": 219.5,
+    "y": 113.0,
+    "w": 423.0,
+    "h": 180
+   }
+  },
+  {
+   "id": "count",
+   "type": "CounterBoard",
+   "frame": {
+    "x": 658.5,
+    "y": 113.0,
+    "w": 423.0,
+    "h": 180
+   }
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 3.495,
+   "text": "A password reset form takes one field, the username."
+  },
+  {
+   "t0": 3.495,
+   "t1": 8.545,
+   "text": "Send it for carlos, but change one header, Host, to the attacker's domain."
+  },
+  {
+   "t0": 8.545,
+   "t1": 13.205,
+   "text": "The app builds the reset link from that header and mails it."
+  },
+  {
+   "t0": 13.205,
+   "t1": 19.808,
+   "text": "Carlos clicks, the token lands in the attacker's access log, and the attacker sets a new password."
+  },
+  {
+   "t0": 19.808,
+   "t1": 23.303,
+   "text": "The server did nothing wrong by its own logic."
+  },
+  {
+   "t0": 23.303,
+   "t1": 26.022,
+   "text": "It believed a header the client wrote."
+  }
+ ]
+}

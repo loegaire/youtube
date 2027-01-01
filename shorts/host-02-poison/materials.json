@@ -1,0 +1,285 @@
+{
+ "name": "host-02-poison",
+ "lane": "scene-compiler-host",
+ "block_idx": 6,
+ "block_title": "Walkthrough: Basic password reset poisoning",
+ "block_context": null,
+ "start": 153.383,
+ "dur": 33.217,
+ "beats": [
+  {
+   "id": "b01",
+   "t0": 0.0,
+   "t1": 3.317,
+   "cap": "Portswigger's basic password reset poisoning lab walks",
+   "el": "lab",
+   "reveal": "title",
+   "focusEl": null,
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b02",
+   "t0": 3.317,
+   "t1": 6.65,
+   "cap": "it end -to -end. Request a reset for your own",
+   "el": "lab",
+   "reveal": "cta",
+   "focusEl": "steps",
+   "focus": "step.0",
+   "kind": "snap",
+   "shot": "push-l",
+   "trans": "pulse"
+  },
+  {
+   "id": "b03",
+   "t0": 6.65,
+   "t1": 9.967,
+   "cap": "account and read the mail. The link carries temp forgot",
+   "el": "steps",
+   "reveal": "step.2",
+   "focusEl": null,
+   "focus": "step.1",
+   "kind": "slide",
+   "shot": "push-r",
+   "trans": "push"
+  },
+  {
+   "id": "b04",
+   "t0": 9.967,
+   "t1": 12.934,
+   "cap": "password token. In Repeater,",
+   "el": "rep",
+   "reveal": "url",
+   "focusEl": null,
+   "focus": "url",
+   "kind": "wipe",
+   "shot": "top",
+   "trans": "sweep"
+  },
+  {
+   "id": "b05",
+   "t0": 12.934,
+   "t1": 16.617,
+   "cap": "swap host for your exploit server, change username to",
+   "el": "rep",
+   "reveal": "send",
+   "focusEl": null,
+   "focus": "note",
+   "kind": "snap",
+   "shot": "drift",
+   "trans": "pulse"
+  },
+  {
+   "id": "b06",
+   "t0": 16.617,
+   "t1": 19.934,
+   "cap": "to Carlos and send. Carlos clicks your",
+   "el": "hist",
+   "reveal": "row.2",
+   "focusEl": "steps",
+   "focus": "step.3",
+   "kind": "reveal",
+   "shot": "bottom",
+   "trans": "push"
+  },
+  {
+   "id": "b07",
+   "t0": 19.934,
+   "t1": 23.25,
+   "cap": "access log records the token, and you paste it into",
+   "el": "status",
+   "reveal": "row.0",
+   "focusEl": null,
+   "focus": "row.1",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b08",
+   "t0": 23.25,
+   "t1": 26.567,
+   "cap": "the genuine reset URL. The mail was",
+   "el": "ev",
+   "reveal": "row.0",
+   "focusEl": "lab",
+   "focus": "blurb",
+   "kind": "sweep",
+   "shot": "wide",
+   "trans": "sweep"
+  },
+  {
+   "id": "b09",
+   "t0": 26.567,
+   "t1": 30.25,
+   "cap": "never forged. Only the domain inside it moved.",
+   "el": "log",
+   "reveal": "line.0",
+   "focusEl": "ev",
+   "focus": "row.1",
+   "kind": "type",
+   "shot": "wide",
+   "trans": "push"
+  },
+  {
+   "id": "b10",
+   "t0": 30.25,
+   "t1": 33.217,
+   "cap": "One header from account takeover. Quick",
+   "el": "count",
+   "reveal": "count.0",
+   "focusEl": null,
+   "focus": "count.1",
+   "kind": "count",
+   "shot": "push-l",
+   "trans": "push"
+  }
+ ],
+ "elements": [
+  {
+   "id": "lab",
+   "type": "LabCard",
+   "frame": {
+    "x": -439.0,
+    "y": -335.0,
+    "w": 862.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "log",
+   "type": "TerminalPanel",
+   "frame": {
+    "x": 439.0,
+    "y": -335.0,
+    "w": 862.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "hist",
+   "type": "HttpHistory",
+   "frame": {
+    "x": -658.5,
+    "y": -141.0,
+    "w": 423.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "rep",
+   "type": "RepeaterTabs",
+   "frame": {
+    "x": -219.5,
+    "y": -141.0,
+    "w": 423.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "login",
+   "type": "BrowserPage",
+   "frame": {
+    "x": 219.5,
+    "y": -141.0,
+    "w": 423.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "solved",
+   "type": "StampCard",
+   "frame": {
+    "x": 658.5,
+    "y": -141.0,
+    "w": 423.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "status",
+   "type": "StatusTable",
+   "frame": {
+    "x": -658.5,
+    "y": 43.0,
+    "w": 423.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "steps",
+   "type": "StepLadder",
+   "frame": {
+    "x": -219.5,
+    "y": 43.0,
+    "w": 423.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "ev",
+   "type": "EvidenceTable",
+   "frame": {
+    "x": 219.5,
+    "y": 43.0,
+    "w": 423.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "count",
+   "type": "CounterBoard",
+   "frame": {
+    "x": 658.5,
+    "y": 43.0,
+    "w": 423.0,
+    "h": 170
+   }
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 4.765,
+   "text": "PortSwigger's basic password reset poisoning lab walks it end to end."
+  },
+  {
+   "t0": 4.765,
+   "t1": 9.53,
+   "text": "Request a reset for your own account and read the mail."
+  },
+  {
+   "t0": 9.53,
+   "t1": 12.562,
+   "text": "The link carries temp forgot password token."
+  },
+  {
+   "t0": 12.562,
+   "t1": 18.626,
+   "text": "In Repeater, swap Host for your exploit server, change username to carlos, and send."
+  },
+  {
+   "t0": 18.626,
+   "t1": 25.989,
+   "text": "Carlos clicks, your access log records the token, and you paste it into the genuine reset URL."
+  },
+  {
+   "t0": 25.989,
+   "t1": 28.155,
+   "text": "The mail was never forged."
+  },
+  {
+   "t0": 28.155,
+   "t1": 30.754,
+   "text": "Only the domain inside it moved."
+  },
+  {
+   "t0": 30.754,
+   "t1": 32.919,
+   "text": "One header from account takeover."
+  }
+ ]
+}

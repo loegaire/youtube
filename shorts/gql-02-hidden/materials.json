@@ -1,0 +1,357 @@
+{
+ "name": "gql-02-hidden",
+ "lane": "scene-compiler-graphql",
+ "block_idx": 6,
+ "block_title": "Walkthrough: Finding a hidden GraphQL endpoint",
+ "block_context": null,
+ "start": 163.333,
+ "dur": 38.717,
+ "beats": [
+  {
+   "id": "b01",
+   "t0": 0.0,
+   "t1": 2.05,
+   "cap": "Lab three is Finding a",
+   "el": "lab",
+   "reveal": "title",
+   "focusEl": null,
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b02",
+   "t0": 2.05,
+   "t1": 4.2,
+   "cap": "hidden GraphQL endpoint. GET",
+   "el": "lab",
+   "reveal": "blurb",
+   "focusEl": null,
+   "focus": "blurb",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "glide"
+  },
+  {
+   "id": "b03",
+   "t0": 4.2,
+   "t1": 5.934,
+   "cap": "slash api answers Query not",
+   "el": "lab",
+   "reveal": "creds",
+   "focusEl": null,
+   "focus": "creds",
+   "kind": "wipe",
+   "shot": "push-r",
+   "trans": "sweep"
+  },
+  {
+   "id": "b04",
+   "t0": 5.934,
+   "t1": 8.084,
+   "cap": "present, so append question",
+   "el": "lab",
+   "reveal": "cta",
+   "focusEl": null,
+   "focus": "cta",
+   "kind": "snap",
+   "shot": "top",
+   "trans": "pulse"
+  },
+  {
+   "id": "b05",
+   "t0": 8.084,
+   "t1": 10.25,
+   "cap": "mark query equals query open brace",
+   "el": "probe",
+   "reveal": "path.0",
+   "focusEl": null,
+   "focus": "path.0",
+   "kind": "reveal",
+   "shot": "drift",
+   "trans": "push"
+  },
+  {
+   "id": "b06",
+   "t0": 10.25,
+   "t1": 12.4,
+   "cap": "underscore underscore typename close",
+   "el": "probe",
+   "reveal": "path.1",
+   "focusEl": null,
+   "focus": "path.1",
+   "kind": "stamp",
+   "shot": "bottom",
+   "trans": "pulse"
+  },
+  {
+   "id": "b07",
+   "t0": 12.4,
+   "t1": 14.134,
+   "cap": "brace and the reply confirms",
+   "el": "regex",
+   "reveal": "line.0",
+   "focusEl": "probe",
+   "focus": "path.1",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b08",
+   "t0": 14.134,
+   "t1": 16.284,
+   "cap": "a GraphQL endpoint. Introspection",
+   "el": "regex",
+   "reveal": "line.1",
+   "focusEl": "lab",
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b09",
+   "t0": 16.284,
+   "t1": 18.45,
+   "cap": "is blocked by a regex matching",
+   "el": "regex",
+   "reveal": "footer",
+   "focusEl": "lab",
+   "focus": "blurb",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b10",
+   "t0": 18.45,
+   "t1": 20.167,
+   "cap": "underscore underscore schema",
+   "el": "payload",
+   "reveal": "variant.0",
+   "focusEl": "regex",
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b11",
+   "t0": 20.167,
+   "t1": 22.334,
+   "cap": "open brace. Insert a newline after",
+   "el": "payload",
+   "reveal": "variant.1",
+   "focusEl": "regex",
+   "focus": "footer",
+   "kind": "reveal",
+   "shot": "push-r",
+   "trans": "glide"
+  },
+  {
+   "id": "b12",
+   "t0": 22.334,
+   "t1": 24.484,
+   "cap": "the schema keyword, before",
+   "el": "payload",
+   "reveal": "variant.2",
+   "focusEl": null,
+   "focus": "variant.2",
+   "kind": "stamp",
+   "shot": "top",
+   "trans": "pulse"
+  },
+  {
+   "id": "b13",
+   "t0": 24.484,
+   "t1": 26.65,
+   "cap": "the opening brace, and the regex",
+   "el": "resp",
+   "reveal": "status",
+   "focusEl": null,
+   "focus": "status",
+   "kind": "stamp",
+   "shot": "drift",
+   "trans": "push"
+  },
+  {
+   "id": "b14",
+   "t0": 26.65,
+   "t1": 28.384,
+   "cap": "misses while GraphQL ignores",
+   "el": "resp",
+   "reveal": "header.0",
+   "focusEl": "regex",
+   "focus": "footer",
+   "kind": "reveal",
+   "shot": "bottom",
+   "trans": "glide"
+  },
+  {
+   "id": "b15",
+   "t0": 28.384,
+   "t1": 30.534,
+   "cap": "it. With the schema",
+   "el": "resp",
+   "reveal": "line.0",
+   "focusEl": "regex",
+   "focus": "footer",
+   "kind": "type",
+   "shot": "push-l",
+   "trans": "glide"
+  },
+  {
+   "id": "b16",
+   "t0": 30.534,
+   "t1": 32.7,
+   "cap": "recovered, send the deleteOrganizationUser mutation with",
+   "el": "resp",
+   "reveal": "line.1",
+   "focusEl": null,
+   "focus": "line.1",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b17",
+   "t0": 32.7,
+   "t1": 34.85,
+   "cap": "id three, the numeric",
+   "el": "hist",
+   "reveal": "row.0",
+   "focusEl": null,
+   "focus": "row.0",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "push"
+  },
+  {
+   "id": "b18",
+   "t0": 34.85,
+   "t1": 36.584,
+   "cap": "user id straight from that",
+   "el": "hist",
+   "reveal": "row.1",
+   "focusEl": "resp",
+   "focus": "line.0",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "glide"
+  },
+  {
+   "id": "b19",
+   "t0": 36.584,
+   "t1": 38.717,
+   "cap": "dump, to remove carlos.",
+   "el": "stamp",
+   "reveal": "stamp",
+   "focusEl": null,
+   "focus": "stamp",
+   "kind": "stamp",
+   "shot": "push-r",
+   "trans": "push"
+  }
+ ],
+ "elements": [
+  {
+   "id": "lab",
+   "type": "LabCard",
+   "frame": {
+    "x": -439.0,
+    "y": -280.0,
+    "w": 862.0,
+    "h": 300
+   }
+  },
+  {
+   "id": "probe",
+   "type": "EndpointProbe",
+   "frame": {
+    "x": 439.0,
+    "y": -280.0,
+    "w": 862.0,
+    "h": 300
+   }
+  },
+  {
+   "id": "regex",
+   "type": "CodePanel",
+   "frame": {
+    "x": -585.3,
+    "y": -16.0,
+    "w": 569.3,
+    "h": 200
+   }
+  },
+  {
+   "id": "payload",
+   "type": "PayloadEditor",
+   "frame": {
+    "x": 0.0,
+    "y": -16.0,
+    "w": 569.3,
+    "h": 200
+   }
+  },
+  {
+   "id": "resp",
+   "type": "ResponsePanel",
+   "frame": {
+    "x": 585.3,
+    "y": -16.0,
+    "w": 569.3,
+    "h": 200
+   }
+  },
+  {
+   "id": "hist",
+   "type": "HttpHistory",
+   "frame": {
+    "x": -439.0,
+    "y": 183.0,
+    "w": 862.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "stamp",
+   "type": "StampCard",
+   "frame": {
+    "x": 439.0,
+    "y": 183.0,
+    "w": 862.0,
+    "h": 170
+   }
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.1,
+   "t1": 3.554,
+   "text": "Lab three is Finding a hidden GraphQL endpoint."
+  },
+  {
+   "t0": 3.554,
+   "t1": 15.641,
+   "text": "GET slash api answers Query not present, so append question mark query equals query open brace underscore underscore typename close brace and the reply confirms a GraphQL endpoint."
+  },
+  {
+   "t0": 15.641,
+   "t1": 20.822,
+   "text": "Introspection is blocked by a regex matching underscore underscore schema open brace."
+  },
+  {
+   "t0": 20.822,
+   "t1": 29.024,
+   "text": "Insert a newline after the schema keyword, before the opening brace, and the regex misses while GraphQL ignores it."
+  },
+  {
+   "t0": 29.024,
+   "t1": 38.521,
+   "text": "With the schema recovered, send the deleteOrganizationUser mutation with id three, the numeric user id straight from that dump, to remove carlos."
+  }
+ ]
+}

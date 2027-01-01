@@ -181,7 +181,7 @@ export const BLOCK: BlockSpec = {
     "cap": "a GraphQL mutation carrying username",
     "el": "lab",
     "reveal": "creds",
-    "focus": "difficulty",
+    "focus": "title",
     "kind": "wipe",
     "shot": "push-r",
     "trans": "sweep",
@@ -243,10 +243,11 @@ export const BLOCK: BlockSpec = {
     "cap": "and password and takes",
     "el": "map",
     "reveal": "row.1",
-    "focus": "row.1",
+    "focus": "line.0",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "login"
   },
   {
     "id": "b09",
@@ -295,7 +296,8 @@ export const BLOCK: BlockSpec = {
     "focus": "title",
     "kind": "reveal",
     "shot": "top",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "lab"
   },
   {
     "id": "b13",
@@ -304,10 +306,11 @@ export const BLOCK: BlockSpec = {
     "cap": "as the private-post lab. The",
     "el": "page",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "title",
     "kind": "reveal",
     "shot": "drift",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "lab"
   },
   {
     "id": "b14",
@@ -316,11 +319,11 @@ export const BLOCK: BlockSpec = {
     "cap": "response is the administrator's credentials. Log in",
     "el": "page",
     "reveal": "line.1",
-    "focus": "blurb",
+    "focus": "line.0",
     "kind": "reveal",
     "shot": "bottom",
     "trans": "glide",
-    "focusEl": "lab"
+    "focusEl": "page"
   },
   {
     "id": "b15",
@@ -329,11 +332,11 @@ export const BLOCK: BlockSpec = {
     "cap": "and delete carlos. The resolver",
     "el": "sess",
     "reveal": "row.0",
-    "focus": "stamp",
+    "focus": "cta",
     "kind": "reveal",
     "shot": "push-l",
     "trans": "push",
-    "focusEl": "stamp"
+    "focusEl": "lab"
   },
   {
     "id": "b16",
@@ -342,11 +345,11 @@ export const BLOCK: BlockSpec = {
     "cap": "had no field-level authorization.",
     "el": "stamp",
     "reveal": "stamp",
-    "focus": "title",
+    "focus": "stamp",
     "kind": "stamp",
     "shot": "wide",
     "trans": "push",
-    "focusEl": "lab"
+    "focusEl": "stamp"
   }
 ],
 };

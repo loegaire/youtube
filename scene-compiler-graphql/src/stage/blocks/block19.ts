@@ -208,7 +208,7 @@ export const BLOCK: BlockSpec = {
     "cap": "GraphQL hands the client a",
     "el": "path",
     "reveal": "node.0",
-    "focus": "title",
+    "focus": "path",
     "kind": "reveal",
     "shot": "wide",
     "trans": "glide",
@@ -269,10 +269,11 @@ export const BLOCK: BlockSpec = {
     "cap": "CSRF, and resolver arguments reach",
     "el": "anno",
     "reveal": "anchor",
-    "focus": "anchor",
+    "focus": "node.4",
     "kind": "reveal",
     "shot": "bottom",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "path"
   },
   {
     "id": "b07",
@@ -281,10 +282,11 @@ export const BLOCK: BlockSpec = {
     "cap": "the database. Hide the",
     "el": "anno",
     "reveal": "note.0",
-    "focus": "note.0",
+    "focus": "node.4",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "path"
   },
   {
     "id": "b08",
@@ -305,10 +307,11 @@ export const BLOCK: BlockSpec = {
     "cap": "cap operations, and authorize",
     "el": "check",
     "reveal": "row.0",
-    "focus": "row.0",
+    "focus": "node.1",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "path"
   },
   {
     "id": "b10",

@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 6, part: 2, zone: "L/R SPLIT", name: "Walkthrough: Basic password reset poisoning", layout: "b06", context: "PortSwigger \u00b7 APPRENTICE \u00b7 carlos will carelessly click on any links in emails \u00b7 Burp Repeater",
+  idx: 6, part: 2, zone: "L/R SPLIT", name: "Walkthrough: Basic password reset poisoning", layout: "b06", context: "Burp Repeater \u00b7 carlos clicks any reset link \u00b7 PortSwigger \u00b7 APPRENTICE",
   elements: [
   {
     "id": "lab",

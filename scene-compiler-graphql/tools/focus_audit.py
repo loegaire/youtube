@@ -321,8 +321,12 @@ def main():
         for start in range(0, len(need_frames), BATCH):
             part = sorted(need_frames[start:start + BATCH])
             sel = "+".join(f"eq(n\\,{int(round(times[i] * fps_src))})" for i in part)
+            # -fps_mode passthrough is REQUIRED: without it ffmpeg duplicates each
+            # selected frame across the VFR gap to the next one, so the per-beat
+            # frames become runs of identical copies (274 beats -> 7 distinct
+            # frames) and the whole audit measures the wrong picture.
             subprocess.run(["ffmpeg", "-v", "error", "-i", str(master),
-                            "-vf", f"select={sel}", 
+                            "-vf", f"select={sel}", "-fps_mode", "passthrough",
                             "-y", str(frames / "sel_%06d.png")], check=True)
             for k, i in enumerate(part, 1):
                 src = frames / f"sel_{k:06d}.png"

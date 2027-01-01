@@ -1,0 +1,232 @@
+{
+ "name": "host-05-check",
+ "lane": "scene-compiler-host",
+ "block_idx": 15,
+ "block_title": "Host header verification checklist",
+ "block_context": null,
+ "start": 440.833,
+ "dur": 30.717,
+ "beats": [
+  {
+   "id": "b01",
+   "t0": 0.0,
+   "t1": 3.417,
+   "cap": "with 6 probes. Swap host for a collaborator",
+   "el": "count",
+   "reveal": "count.0",
+   "focusEl": "steps",
+   "focus": "step.0",
+   "kind": "count",
+   "shot": "wide",
+   "trans": "pulse"
+  },
+  {
+   "id": "b02",
+   "t0": 3.417,
+   "t1": 6.45,
+   "cap": "domain, and watch for an outbound fetch.",
+   "el": "steps",
+   "reveal": "step.1",
+   "focusEl": "count",
+   "focus": "count.2",
+   "kind": "slide",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b03",
+   "t0": 6.45,
+   "t1": 10.234,
+   "cap": "Send an absolute URI in the request line with a different",
+   "el": "check",
+   "reveal": "row.0",
+   "focusEl": null,
+   "focus": "row.1",
+   "kind": "reveal",
+   "shot": "push-r",
+   "trans": "push"
+  },
+  {
+   "id": "b04",
+   "t0": 10.234,
+   "t1": 13.65,
+   "cap": "host. Duplicate the host header, then add",
+   "el": "check",
+   "reveal": "row.3",
+   "focusEl": null,
+   "focus": "row.2",
+   "kind": "reveal",
+   "shot": "top",
+   "trans": "glide"
+  },
+  {
+   "id": "b05",
+   "t0": 13.65,
+   "t1": 17.067,
+   "cap": "X Forwarded Host, X Host, and X",
+   "el": "hdr",
+   "reveal": "pair.0",
+   "focusEl": "check",
+   "focus": "row.3",
+   "kind": "reveal",
+   "shot": "drift",
+   "trans": "push"
+  },
+  {
+   "id": "b06",
+   "t0": 17.067,
+   "t1": 20.484,
+   "cap": "Original URL fuzz the last octet of 192",
+   "el": "probe",
+   "reveal": "probe.0",
+   "focusEl": "check",
+   "focus": "row.3",
+   "kind": "sweep",
+   "shot": "bottom",
+   "trans": "sweep"
+  },
+  {
+   "id": "b07",
+   "t0": 20.484,
+   "t1": 23.884,
+   "cap": ".168 .0 from",
+   "el": "probe",
+   "reveal": "probe.3",
+   "focusEl": "check",
+   "focus": "row.4",
+   "kind": "sweep",
+   "shot": "push-l",
+   "trans": "sweep"
+  },
+  {
+   "id": "b08",
+   "t0": 23.884,
+   "t1": 27.3,
+   "cap": "0 through 255, and request a password",
+   "el": "sign",
+   "reveal": "row.0",
+   "focusEl": "check",
+   "focus": "row.5",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "push"
+  },
+  {
+   "id": "b09",
+   "t0": 27.3,
+   "t1": 30.717,
+   "cap": "reset with a forged host every time. The",
+   "el": "sign",
+   "reveal": "row.3",
+   "focusEl": "check",
+   "focus": "row.5",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  }
+ ],
+ "elements": [
+  {
+   "id": "check",
+   "type": "Checklist",
+   "frame": {
+    "x": 0.0,
+    "y": -280.0,
+    "w": 1740.0,
+    "h": 300
+   }
+  },
+  {
+   "id": "probe",
+   "type": "ProbeTable",
+   "frame": {
+    "x": -439.0,
+    "y": 4.0,
+    "w": 862.0,
+    "h": 240
+   }
+  },
+  {
+   "id": "sign",
+   "type": "SignoffBoard",
+   "frame": {
+    "x": 439.0,
+    "y": 4.0,
+    "w": 862.0,
+    "h": 240
+   }
+  },
+  {
+   "id": "steps",
+   "type": "StepLadder",
+   "frame": {
+    "x": -658.5,
+    "y": 238.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "hdr",
+   "type": "HeaderInspector",
+   "frame": {
+    "x": -219.5,
+    "y": 238.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "count",
+   "type": "CounterBoard",
+   "frame": {
+    "x": 219.5,
+    "y": 238.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "rule",
+   "type": "RuleBanner",
+   "frame": {
+    "x": 658.5,
+    "y": 238.0,
+    "w": 423.0,
+    "h": 200
+   }
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 1.645,
+   "text": "Audit with six probes."
+  },
+  {
+   "t0": 1.645,
+   "t1": 6.578,
+   "text": "Swap Host for a Collaborator domain and watch for an outbound fetch."
+  },
+  {
+   "t0": 6.578,
+   "t1": 11.512,
+   "text": "Send an absolute URI in the request line with a different Host."
+  },
+  {
+   "t0": 11.512,
+   "t1": 17.678,
+   "text": "Duplicate the Host header, then add X Forwarded Host, X Host, and X Original URL."
+  },
+  {
+   "t0": 17.678,
+   "t1": 25.901,
+   "text": "Fuzz the last octet of one nine two dot one six eight dot zero from zero through two five five."
+  },
+  {
+   "t0": 25.901,
+   "t1": 30.423,
+   "text": "And request a password reset with a forged Host every time."
+  }
+ ]
+}

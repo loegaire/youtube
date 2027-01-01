@@ -1,0 +1,82 @@
+[
+ {
+  "name": "gql-01-cold",
+  "video_id": "5UNtFHv4m8A",
+  "url": "https://youtu.be/5UNtFHv4m8A",
+  "title": "One Request. 100 Passwords. (GraphQL Alias Batching) #Shorts",
+  "state": "public processed PT31S",
+  "uploaded_at": "2027-01-01T08:11:50Z"
+ },
+ {
+  "name": "gql-02-hidden",
+  "video_id": "H1bgZTFHhts",
+  "url": "https://youtu.be/H1bgZTFHhts",
+  "title": "Finding a Hidden GraphQL Endpoint in 38 Seconds #Shorts",
+  "state": "public processed PT39S",
+  "uploaded_at": "2027-01-01T08:37:38Z"
+ },
+ {
+  "name": "gql-03-private",
+  "video_id": "-nd8cR_S18M",
+  "url": "https://youtu.be/-nd8cR_S18M",
+  "title": "Your GraphQL API Leaks Fields Nobody Queries #Shorts",
+  "state": "public processed PT34S",
+  "uploaded_at": "2027-01-01T08:38:06Z"
+ },
+ {
+  "name": "gql-04-csrf",
+  "video_id": "mbEb88f7VqA",
+  "url": "https://youtu.be/mbEb88f7VqA",
+  "title": "GraphQL CSRF: JSON Was Never a Defense #Shorts",
+  "state": "public processed PT38S",
+  "uploaded_at": "2027-01-01T08:38:35Z"
+ },
+ {
+  "name": "gql-05-fix",
+  "video_id": "NThY1IxPpoY",
+  "url": "https://youtu.be/NThY1IxPpoY",
+  "title": "Locking Down a GraphQL API (Checklist) #Shorts",
+  "state": "public processed PT28S",
+  "uploaded_at": "2027-01-01T08:39:30Z"
+ },
+ {
+  "name": "host-01-cold",
+  "video_id": "kS0DhBgSqWg",
+  "url": "https://youtu.be/kS0DhBgSqWg",
+  "title": "One HTTP Header, One Account Takeover #Shorts",
+  "state": "public processed PT27S",
+  "uploaded_at": "2027-01-01T08:39:48Z"
+ },
+ {
+  "name": "host-02-poison",
+  "video_id": "TriO5xZ6h94",
+  "url": "https://youtu.be/TriO5xZ6h94",
+  "title": "Password Reset Poisoning, End to End #Shorts",
+  "state": "public processed PT34S",
+  "uploaded_at": "2027-01-01T08:40:29Z"
+ },
+ {
+  "name": "host-03-bypass",
+  "video_id": "YoAK2b-HCao",
+  "url": "https://youtu.be/YoAK2b-HCao",
+  "title": "/admin Bypassed With One Word: localhost #Shorts",
+  "state": "public processed PT34S",
+  "uploaded_at": "2027-01-01T08:41:47Z"
+ },
+ {
+  "name": "host-05-check",
+  "video_id": "i2lld1iNzK0",
+  "url": "https://youtu.be/i2lld1iNzK0",
+  "title": "Host Header Hardening: The 6-Probe Checklist #Shorts",
+  "state": "public processed PT31S",
+  "uploaded_at": "2027-01-01T08:42:27Z"
+ },
+ {
+  "name": "host-04-ssrf",
+  "video_id": "3XQ23oH_HIs",
+  "url": "https://youtu.be/3XQ23oH_HIs",
+  "title": "SSRF Through the Host Header (Routing-Based) #Shorts",
+  "state": "public processed PT31S",
+  "uploaded_at": "2027-01-01T08:43:51Z"
+ }
+]

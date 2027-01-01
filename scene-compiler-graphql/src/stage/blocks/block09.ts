@@ -226,11 +226,11 @@ export const BLOCK: BlockSpec = {
     "cap": "open brace queryType open brace",
     "el": "full",
     "reveal": "line.0",
-    "focus": "anchor",
+    "focus": "req.0",
     "kind": "type",
     "shot": "top",
     "trans": "push",
-    "focusEl": "anno"
+    "focusEl": "probe"
   },
   {
     "id": "b05",
@@ -314,10 +314,11 @@ export const BLOCK: BlockSpec = {
     "cap": "and often explain business rules",
     "el": "tree",
     "reveal": "type.1",
-    "focus": "type.1",
+    "focus": "status",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "probe"
   },
   {
     "id": "b12",
@@ -338,11 +339,11 @@ export const BLOCK: BlockSpec = {
     "cap": "inserts the query from the",
     "el": "tree",
     "reveal": "field.3",
-    "focus": "title",
+    "focus": "code",
     "kind": "stamp",
     "shot": "drift",
     "trans": "pulse",
-    "focusEl": "menu"
+    "focusEl": "full"
   },
   {
     "id": "b14",
@@ -389,10 +390,11 @@ export const BLOCK: BlockSpec = {
     "cap": "public API that map",
     "el": "note",
     "reveal": "pair.1",
-    "focus": "pair.1",
+    "focus": "line.0",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "menu"
   },
   {
     "id": "b18",

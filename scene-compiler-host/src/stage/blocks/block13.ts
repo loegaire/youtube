@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 13, part: 4, zone: "L/R SPLIT", name: "Kettle's 2018 cache poisoning, three real sites", layout: "b13", context: "James Kettle\u00b7Red Hat\u00b7X-Forwarded-Host\u00b7Open Graph\u00b7JavaScript\u00b7Cloudflare\u00b7HubSpot",
+  idx: 13, part: 4, zone: "L/R SPLIT", name: "Kettle's 2018 cache poisoning, three real sites", layout: "b13", context: "Kettle\u00b7Red Hat\u00b7X-Forwarded-Host\u00b7Open Graph\u00b7JavaScript\u00b7Cloudflare\u00b7HubSpot",
   elements: [
   {
     "id": "art",

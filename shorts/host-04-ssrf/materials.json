@@ -1,0 +1,247 @@
+{
+ "name": "host-04-ssrf",
+ "lane": "scene-compiler-host",
+ "block_idx": 9,
+ "block_title": "Routing-based SSRF into the intranet",
+ "block_context": null,
+ "start": 251.05,
+ "dur": 30.9,
+ "beats": [
+  {
+   "id": "b01",
+   "t0": 0.0,
+   "t1": 3.433,
+   "cap": "the same trick inward. Replace host with a collaborator",
+   "el": "hist",
+   "reveal": "row.0",
+   "focusEl": null,
+   "focus": "row.0",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b02",
+   "t0": 3.433,
+   "t1": 6.867,
+   "cap": "domain and watch the middleware fetch it, which proves",
+   "el": "admin",
+   "reveal": "title",
+   "focusEl": null,
+   "focus": "title",
+   "kind": "slide",
+   "shot": "push-l",
+   "trans": "push"
+  },
+  {
+   "id": "b03",
+   "t0": 6.867,
+   "t1": 10.3,
+   "cap": "the header drives an outbound request. Then fuzz the",
+   "el": "stack",
+   "reveal": "node.0",
+   "focusEl": null,
+   "focus": "node.0",
+   "kind": "reveal",
+   "shot": "push-r",
+   "trans": "push"
+  },
+  {
+   "id": "b04",
+   "t0": 10.3,
+   "t1": 13.733,
+   "cap": "last octet of 192 .168 .0",
+   "el": "stack",
+   "reveal": "node.3",
+   "focusEl": null,
+   "focus": "node.3",
+   "kind": "reveal",
+   "shot": "top",
+   "trans": "glide"
+  },
+  {
+   "id": "b05",
+   "t0": 13.733,
+   "t1": 16.833,
+   "cap": ".0 from 0 through 255.",
+   "el": "lab",
+   "reveal": "title",
+   "focusEl": null,
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "drift",
+   "trans": "push"
+  },
+  {
+   "id": "b06",
+   "t0": 16.833,
+   "t1": 20.6,
+   "cap": "One address answers with a 302 to slash",
+   "el": "count",
+   "reveal": "count.0",
+   "focusEl": null,
+   "focus": "count.0",
+   "kind": "count",
+   "shot": "bottom",
+   "trans": "push"
+  },
+  {
+   "id": "b07",
+   "t0": 20.6,
+   "t1": 24.033,
+   "cap": "admin, an intranet panel that was never meant to",
+   "el": "intr",
+   "reveal": "url",
+   "focusEl": null,
+   "focus": "tab.1",
+   "kind": "wipe",
+   "shot": "push-l",
+   "trans": "sweep"
+  },
+  {
+   "id": "b08",
+   "t0": 24.033,
+   "t1": 27.467,
+   "cap": "face the intranet. That is routing -based SSRF,",
+   "el": "intr",
+   "reveal": "note",
+   "focusEl": "lab",
+   "focus": "blurb",
+   "kind": "wipe",
+   "shot": "wide",
+   "trans": "sweep"
+  },
+  {
+   "id": "b09",
+   "t0": 27.467,
+   "t1": 30.9,
+   "cap": "and the only input was host. Two",
+   "el": "probe",
+   "reveal": "probe.0",
+   "focusEl": null,
+   "focus": "probe.0",
+   "kind": "sweep",
+   "shot": "wide",
+   "trans": "sweep"
+  }
+ ],
+ "elements": [
+  {
+   "id": "lab",
+   "type": "LabCard",
+   "frame": {
+    "x": 0.0,
+    "y": -295.0,
+    "w": 1740.0,
+    "h": 270
+   }
+  },
+  {
+   "id": "stack",
+   "type": "DanceBand",
+   "frame": {
+    "x": -658.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "req",
+   "type": "RequestEditor",
+   "frame": {
+    "x": -219.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "collab",
+   "type": "TerminalPanel",
+   "frame": {
+    "x": 219.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "intr",
+   "type": "RepeaterTabs",
+   "frame": {
+    "x": 658.5,
+    "y": -46.0,
+    "w": 423.0,
+    "h": 200
+   }
+  },
+  {
+   "id": "probe",
+   "type": "ProbeTable",
+   "frame": {
+    "x": -658.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "hist",
+   "type": "HttpHistory",
+   "frame": {
+    "x": -219.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "admin",
+   "type": "BrowserPage",
+   "frame": {
+    "x": 219.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  },
+  {
+   "id": "count",
+   "type": "CounterBoard",
+   "frame": {
+    "x": 658.5,
+    "y": 163.0,
+    "w": 423.0,
+    "h": 190
+   }
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 1.937,
+   "text": "Push the same trick inward."
+  },
+  {
+   "t0": 1.937,
+   "t1": 9.684,
+   "text": "Replace Host with a Collaborator domain and watch the middleware fetch it, which proves the header drives an outbound request."
+  },
+  {
+   "t0": 9.684,
+   "t1": 17.818,
+   "text": "Then fuzz the last octet of one nine two dot one six eight dot zero from zero through two five five."
+  },
+  {
+   "t0": 17.818,
+   "t1": 26.34,
+   "text": "One address answers with a three zero two to slash admin, an intranet panel that was never meant to face the internet."
+  },
+  {
+   "t0": 26.34,
+   "t1": 30.601,
+   "text": "That is routing based SSRF, and the only input was Host."
+  }
+ ]
+}

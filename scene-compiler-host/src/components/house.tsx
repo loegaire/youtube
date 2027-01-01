@@ -157,11 +157,11 @@ export function Backdrop({
         <Txt
           text={context}
           x={-826}
-          y={-454}
+          y={-452}
           offsetX={-1}
           fill={C.amber}
           fontFamily={MONO}
-          fontSize={34}
+          fontSize={40}
           fontWeight={700}
           letterSpacing={0.2}
         />

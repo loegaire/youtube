@@ -222,10 +222,11 @@ export const BLOCK: BlockSpec = {
     "cap": "dash form dash urlencoded,",
     "el": "body",
     "reveal": "line.2",
-    "focus": "line.2",
+    "focus": "line.0",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "html"
   },
   {
     "id": "b08",
@@ -234,10 +235,11 @@ export const BLOCK: BlockSpec = {
     "cap": "which a browser can send cross-site",
     "el": "body",
     "reveal": "edit",
-    "focus": "edit",
+    "focus": "blurb",
     "kind": "stamp",
     "shot": "wide",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "lab"
   },
   {
     "id": "b09",
@@ -259,10 +261,11 @@ export const BLOCK: BlockSpec = {
     "cap": "HTML form posting to",
     "el": "html",
     "reveal": "line.1",
-    "focus": "line.1",
+    "focus": "line.0",
     "kind": "type",
     "shot": "push-l",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "html"
   },
   {
     "id": "b11",
@@ -271,10 +274,11 @@ export const BLOCK: BlockSpec = {
     "cap": "slash graphql with query, operationName",
     "el": "html",
     "reveal": "line.2",
-    "focus": "line.2",
+    "focus": "code",
     "kind": "type",
     "shot": "push-r",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "body"
   },
   {
     "id": "b12",
@@ -283,10 +287,11 @@ export const BLOCK: BlockSpec = {
     "cap": "changeEmail, and variables holding the",
     "el": "html",
     "reveal": "line.3",
-    "focus": "line.3",
+    "focus": "line.1",
     "kind": "type",
     "shot": "top",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "body"
   },
   {
     "id": "b13",
@@ -295,10 +300,11 @@ export const BLOCK: BlockSpec = {
     "cap": "new email, then auto submit",
     "el": "csrf",
     "reveal": "target",
-    "focus": "target",
+    "focus": "line.2",
     "kind": "reveal",
     "shot": "drift",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "body"
   },
   {
     "id": "b14",
@@ -344,10 +350,11 @@ export const BLOCK: BlockSpec = {
     "cap": "the response echoes the",
     "el": "jar",
     "reveal": "cookie.0",
-    "focus": "cookie.0",
+    "focus": "cta",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "lab"
   },
   {
     "id": "b18",
@@ -356,10 +363,11 @@ export const BLOCK: BlockSpec = {
     "cap": "new address inside their session.",
     "el": "stamp",
     "reveal": "stamp",
-    "focus": "stamp",
+    "focus": "state",
     "kind": "stamp",
     "shot": "push-l",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "csrf"
   }
 ],
 };

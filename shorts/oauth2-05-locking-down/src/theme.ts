@@ -39,7 +39,6 @@ export const C = {
   input: "#F0786E",
   payload: "#F0786E",
   code: "#B3D8C2",
-  token: "#D8BE73",
   file: "#B3D8C2",
   danger: "#F0786E",
   safe: "#8CCB9A",

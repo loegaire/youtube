@@ -1,0 +1,339 @@
+{
+ "name": "gql-04-csrf",
+ "lane": "scene-compiler-graphql",
+ "block_idx": 15,
+ "block_title": "Lab five: form encoding reopens CSRF",
+ "block_context": null,
+ "start": 450.5,
+ "dur": 37.167,
+ "beats": [
+  {
+   "id": "b01",
+   "t0": 0.0,
+   "t1": 2.167,
+   "cap": "Lab five is",
+   "el": "lab",
+   "reveal": "title",
+   "focusEl": null,
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "glide"
+  },
+  {
+   "id": "b02",
+   "t0": 2.167,
+   "t1": 4.333,
+   "cap": "Performing CSRF exploits over GraphQL.",
+   "el": "lab",
+   "reveal": "blurb",
+   "focusEl": "lab",
+   "focus": "title",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "glide"
+  },
+  {
+   "id": "b03",
+   "t0": 4.333,
+   "t1": 6.05,
+   "cap": "The email change",
+   "el": "lab",
+   "reveal": "creds",
+   "focusEl": null,
+   "focus": "creds",
+   "kind": "wipe",
+   "shot": "push-r",
+   "trans": "sweep"
+  },
+  {
+   "id": "b04",
+   "t0": 6.05,
+   "t1": 8.217,
+   "cap": "is a mutation, and the",
+   "el": "lab",
+   "reveal": "cta",
+   "focusEl": "body",
+   "focus": "title",
+   "kind": "snap",
+   "shot": "top",
+   "trans": "pulse"
+  },
+  {
+   "id": "b05",
+   "t0": 8.217,
+   "t1": 10.383,
+   "cap": "endpoint also accepts content type x",
+   "el": "body",
+   "reveal": "line.0",
+   "focusEl": "lab",
+   "focus": "blurb",
+   "kind": "type",
+   "shot": "drift",
+   "trans": "push"
+  },
+  {
+   "id": "b06",
+   "t0": 10.383,
+   "t1": 12.533,
+   "cap": "dash w w w",
+   "el": "body",
+   "reveal": "line.1",
+   "focusEl": "lab",
+   "focus": "blurb",
+   "kind": "type",
+   "shot": "bottom",
+   "trans": "glide"
+  },
+  {
+   "id": "b07",
+   "t0": 12.533,
+   "t1": 14.267,
+   "cap": "dash form dash urlencoded,",
+   "el": "body",
+   "reveal": "line.2",
+   "focusEl": "html",
+   "focus": "line.0",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "glide"
+  },
+  {
+   "id": "b08",
+   "t0": 14.267,
+   "t1": 16.433,
+   "cap": "which a browser can send cross-site",
+   "el": "body",
+   "reveal": "edit",
+   "focusEl": "lab",
+   "focus": "blurb",
+   "kind": "stamp",
+   "shot": "wide",
+   "trans": "pulse"
+  },
+  {
+   "id": "b09",
+   "t0": 16.433,
+   "t1": 18.6,
+   "cap": "without a preflight. Build an",
+   "el": "html",
+   "reveal": "line.0",
+   "focusEl": "html",
+   "focus": "title",
+   "kind": "type",
+   "shot": "wide",
+   "trans": "push"
+  },
+  {
+   "id": "b10",
+   "t0": 18.6,
+   "t1": 20.75,
+   "cap": "HTML form posting to",
+   "el": "html",
+   "reveal": "line.1",
+   "focusEl": "html",
+   "focus": "line.0",
+   "kind": "type",
+   "shot": "push-l",
+   "trans": "glide"
+  },
+  {
+   "id": "b11",
+   "t0": 20.75,
+   "t1": 22.917,
+   "cap": "slash graphql with query, operationName",
+   "el": "html",
+   "reveal": "line.2",
+   "focusEl": "body",
+   "focus": "code",
+   "kind": "type",
+   "shot": "push-r",
+   "trans": "glide"
+  },
+  {
+   "id": "b12",
+   "t0": 22.917,
+   "t1": 24.65,
+   "cap": "changeEmail, and variables holding the",
+   "el": "html",
+   "reveal": "line.3",
+   "focusEl": "body",
+   "focus": "line.1",
+   "kind": "type",
+   "shot": "top",
+   "trans": "glide"
+  },
+  {
+   "id": "b13",
+   "t0": 24.65,
+   "t1": 26.817,
+   "cap": "new email, then auto submit",
+   "el": "csrf",
+   "reveal": "target",
+   "focusEl": "body",
+   "focus": "line.2",
+   "kind": "reveal",
+   "shot": "drift",
+   "trans": "push"
+  },
+  {
+   "id": "b14",
+   "t0": 26.817,
+   "t1": 28.967,
+   "cap": "it from the exploit",
+   "el": "csrf",
+   "reveal": "iframe",
+   "focusEl": null,
+   "focus": "iframe",
+   "kind": "reveal",
+   "shot": "bottom",
+   "trans": "glide"
+  },
+  {
+   "id": "b15",
+   "t0": 28.967,
+   "t1": 31.133,
+   "cap": "server. The victim's cookie rides along,",
+   "el": "csrf",
+   "reveal": "state",
+   "focusEl": null,
+   "focus": "state",
+   "kind": "reveal",
+   "shot": "push-l",
+   "trans": "glide"
+  },
+  {
+   "id": "b16",
+   "t0": 31.133,
+   "t1": 32.867,
+   "cap": "their email changes, and",
+   "el": "page",
+   "reveal": "url",
+   "focusEl": "csrf",
+   "focus": "state",
+   "kind": "wipe",
+   "shot": "wide",
+   "trans": "sweep"
+  },
+  {
+   "id": "b17",
+   "t0": 32.867,
+   "t1": 35.017,
+   "cap": "the response echoes the",
+   "el": "jar",
+   "reveal": "cookie.0",
+   "focusEl": "lab",
+   "focus": "cta",
+   "kind": "reveal",
+   "shot": "wide",
+   "trans": "push"
+  },
+  {
+   "id": "b18",
+   "t0": 35.017,
+   "t1": 37.167,
+   "cap": "new address inside their session.",
+   "el": "stamp",
+   "reveal": "stamp",
+   "focusEl": "csrf",
+   "focus": "state",
+   "kind": "stamp",
+   "shot": "push-l",
+   "trans": "push"
+  }
+ ],
+ "elements": [
+  {
+   "id": "lab",
+   "type": "LabCard",
+   "frame": {
+    "x": -439.0,
+    "y": -285.0,
+    "w": 862.0,
+    "h": 290
+   }
+  },
+  {
+   "id": "body",
+   "type": "RequestEditor",
+   "frame": {
+    "x": 439.0,
+    "y": -285.0,
+    "w": 862.0,
+    "h": 290
+   }
+  },
+  {
+   "id": "html",
+   "type": "CodePanel",
+   "frame": {
+    "x": -585.3,
+    "y": -26.0,
+    "w": 569.3,
+    "h": 200
+   }
+  },
+  {
+   "id": "csrf",
+   "type": "CsrfFrame",
+   "frame": {
+    "x": 0.0,
+    "y": -26.0,
+    "w": 569.3,
+    "h": 200
+   }
+  },
+  {
+   "id": "page",
+   "type": "BrowserPage",
+   "frame": {
+    "x": 585.3,
+    "y": -26.0,
+    "w": 569.3,
+    "h": 200
+   }
+  },
+  {
+   "id": "jar",
+   "type": "CookieJar",
+   "frame": {
+    "x": -439.0,
+    "y": 173.0,
+    "w": 862.0,
+    "h": 170
+   }
+  },
+  {
+   "id": "stamp",
+   "type": "StampCard",
+   "frame": {
+    "x": 439.0,
+    "y": 173.0,
+    "w": 862.0,
+    "h": 170
+   }
+  }
+ ],
+ "captions": [
+  {
+   "t0": 1.083,
+   "t1": 4.542,
+   "text": "Lab five is Performing CSRF exploits over GraphQL."
+  },
+  {
+   "t0": 4.542,
+   "t1": 17.945,
+   "text": "The email change is a mutation, and the endpoint also accepts content type x dash w w w dash form dash urlencoded, which a browser can send cross-site without a preflight."
+  },
+  {
+   "t0": 17.945,
+   "t1": 29.187,
+   "text": "Build an HTML form posting to slash graphql with query, operationName changeEmail, and variables holding the new email, then auto submit it from the exploit server."
+  },
+  {
+   "t0": 29.187,
+   "t1": 36.969,
+   "text": "The victim's cookie rides along, their email changes, and the response echoes the new address inside their session."
+  }
+ ]
+}

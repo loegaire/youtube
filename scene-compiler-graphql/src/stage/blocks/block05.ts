@@ -218,11 +218,11 @@ export const BLOCK: BlockSpec = {
     "cap": "one. Send a universal",
     "el": "probe",
     "reveal": "path.1",
-    "focus": "title",
+    "focus": "path.0",
     "kind": "reveal",
     "shot": "push-l",
     "trans": "glide",
-    "focusEl": "console"
+    "focusEl": "probe"
   },
   {
     "id": "b03",
@@ -243,10 +243,11 @@ export const BLOCK: BlockSpec = {
     "cap": "underscore typename close brace, to common",
     "el": "probe",
     "reveal": "path.3",
-    "focus": "path.3",
+    "focus": "url",
     "kind": "stamp",
     "shot": "top",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "exch"
   },
   {
     "id": "b05",
@@ -267,10 +268,11 @@ export const BLOCK: BlockSpec = {
     "cap": "slash graphql slash v",
     "el": "console",
     "reveal": "resp.0",
-    "focus": "resp.0",
+    "focus": "path.3",
     "kind": "reveal",
     "shot": "bottom",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "probe"
   },
   {
     "id": "b07",
@@ -279,10 +281,11 @@ export const BLOCK: BlockSpec = {
     "cap": "one, slash api slash graphql.",
     "el": "console",
     "reveal": "status",
-    "focus": "status",
+    "focus": "path.0",
     "kind": "stamp",
     "shot": "push-l",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "probe"
   },
   {
     "id": "b08",
@@ -291,10 +294,11 @@ export const BLOCK: BlockSpec = {
     "cap": "The universal query asks only for",
     "el": "probes",
     "reveal": "probe.0",
-    "focus": "probe.0",
+    "focus": "path.1",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "probe"
   },
   {
     "id": "b09",
@@ -303,10 +307,11 @@ export const BLOCK: BlockSpec = {
     "cap": "the type name, so it",
     "el": "probes",
     "reveal": "probe.1",
-    "focus": "probe.1",
+    "focus": "path.0",
     "kind": "stamp",
     "shot": "wide",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "probe"
   },
   {
     "id": "b10",
@@ -328,10 +333,11 @@ export const BLOCK: BlockSpec = {
     "cap": "A JSON reply with data",
     "el": "url",
     "reveal": "part.0",
-    "focus": "part.0",
+    "focus": "req.0",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "console"
   },
   {
     "id": "b12",
@@ -388,10 +394,11 @@ export const BLOCK: BlockSpec = {
     "cap": "encoding. A four hundred saying",
     "el": "status",
     "reveal": "row.0",
-    "focus": "row.0",
+    "focus": "pair.0",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "hdr"
   },
   {
     "id": "b17",
@@ -400,10 +407,11 @@ export const BLOCK: BlockSpec = {
     "cap": "Query not present is a hint,",
     "el": "status",
     "reveal": "row.1",
-    "focus": "row.1",
+    "focus": "probe.0",
     "kind": "pulse",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "probes"
   },
   {
     "id": "b18",

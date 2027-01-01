@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 12, part: 4, zone: "L/R SPLIT", name: "Cache poisoning via ambiguous requests", layout: "b12", context: "PortSwigger \u00b7 PRACTITIONER \u00b7 GET /?cb=123 \u00b7 X-Cache: hit \u00b7 JavaScript",
+  idx: 12, part: 4, zone: "L/R SPLIT", name: "Cache poisoning via ambiguous requests", layout: "b12", context: "JavaScript \u00b7 X-Cache: hit \u00b7 /?cb=123 \u00b7 PortSwigger \u00b7 PRACTITIONER",
   elements: [
   {
     "id": "lane",

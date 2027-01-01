@@ -222,11 +222,11 @@ export const BLOCK: BlockSpec = {
     "cap": "One HTTP request opens this",
     "el": "alias",
     "reveal": "alias.0",
-    "focus": "cta",
+    "focus": "stat.0",
     "kind": "reveal",
     "shot": "wide",
     "trans": "glide",
-    "focusEl": "lab"
+    "focusEl": "count"
   },
   {
     "id": "b02",
@@ -284,10 +284,11 @@ export const BLOCK: BlockSpec = {
     "cap": "through ninety-nine, each trying a",
     "el": "console",
     "reveal": "req.0",
-    "focus": "req.0",
+    "focus": "alias.0",
     "kind": "type",
     "shot": "bottom",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "alias"
   },
   {
     "id": "b07",
@@ -333,10 +334,11 @@ export const BLOCK: BlockSpec = {
     "cap": "attempt, and one returns success",
     "el": "count",
     "reveal": "count.0",
-    "focus": "count.0",
+    "focus": "resp.0",
     "kind": "count",
     "shot": "push-l",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "console"
   },
   {
     "id": "b11",
@@ -358,11 +360,11 @@ export const BLOCK: BlockSpec = {
     "cap": "because the limiter counted",
     "el": "status",
     "reveal": "row.0",
-    "focus": "blurb",
+    "focus": "count.0",
     "kind": "reveal",
     "shot": "top",
     "trans": "push",
-    "focusEl": "lab"
+    "focusEl": "count"
   },
   {
     "id": "b13",
@@ -371,7 +373,7 @@ export const BLOCK: BlockSpec = {
     "cap": "requests, not operations.",
     "el": "lab",
     "reveal": "title",
-    "focus": "blurb",
+    "focus": "title",
     "kind": "reveal",
     "shot": "drift",
     "trans": "push",

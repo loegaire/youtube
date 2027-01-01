@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -83,7 +84,7 @@ def main():
             raise SystemExit("build failed")
         frames = [round((t - t0) * 60) for t in sorted(times)]
         r = subprocess.run(
-            ["node", "../oauth/scripts/capture-frames.mjs", "--url", "http://127.0.0.1:9036/",
+            ["node", "scripts/capture-frames.mjs", "--url", os.environ.get("PREVIEW_URL", "http://127.0.0.1:9036/"),
              "--frames", ",".join(str(f) for f in frames), "--out", str(out)],
             cwd=HERE, capture_output=True, text=True, timeout=420,
         )

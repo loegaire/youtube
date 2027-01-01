@@ -245,10 +245,11 @@ export const BLOCK: BlockSpec = {
     "cap": "brace and the reply confirms",
     "el": "regex",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "path.1",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "probe"
   },
   {
     "id": "b08",
@@ -257,10 +258,11 @@ export const BLOCK: BlockSpec = {
     "cap": "a GraphQL endpoint. Introspection",
     "el": "regex",
     "reveal": "line.1",
-    "focus": "line.1",
+    "focus": "title",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "lab"
   },
   {
     "id": "b09",
@@ -382,10 +384,11 @@ export const BLOCK: BlockSpec = {
     "cap": "user id straight from that",
     "el": "hist",
     "reveal": "row.1",
-    "focus": "row.1",
+    "focus": "line.0",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "resp"
   },
   {
     "id": "b19",

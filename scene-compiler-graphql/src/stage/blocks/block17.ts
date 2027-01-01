@@ -155,10 +155,11 @@ export const BLOCK: BlockSpec = {
     "cap": "The real fix is an allowlist",
     "el": "rule",
     "reveal": "text",
-    "focus": "text",
+    "focus": "footer",
     "kind": "type",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "code"
   },
   {
     "id": "b02",
@@ -229,10 +230,11 @@ export const BLOCK: BlockSpec = {
     "cap": "access control, batching, and CSRF, not",
     "el": "labs",
     "reveal": "row.0",
-    "focus": "row.0",
+    "focus": "text",
     "kind": "reveal",
     "shot": "push-l",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "rule"
   },
   {
     "id": "b08",
@@ -241,10 +243,11 @@ export const BLOCK: BlockSpec = {
     "cap": "injection, but the lesson transfers.",
     "el": "ladder",
     "reveal": "step.0",
-    "focus": "step.0",
+    "focus": "l.0",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "diff"
   }
 ],
 };

@@ -221,11 +221,11 @@ export const BLOCK: BlockSpec = {
     "cap": "Option",
     "el": "hdr",
     "reveal": "pair.0",
-    "focus": "reason",
+    "focus": "option.1",
     "kind": "reveal",
     "shot": "wide",
     "trans": "push",
-    "focusEl": "verdict"
+    "focusEl": "quiz"
   },
   {
     "id": "b09",
@@ -234,11 +234,11 @@ export const BLOCK: BlockSpec = {
     "cap": "two.",
     "el": "status",
     "reveal": "row.0",
-    "focus": "text",
+    "focus": "pair.0",
     "kind": "reveal",
     "shot": "wide",
     "trans": "push",
-    "focusEl": "rule"
+    "focusEl": "hdr"
   },
   {
     "id": "b10",
@@ -247,10 +247,11 @@ export const BLOCK: BlockSpec = {
     "cap": "two.",
     "el": "verdict",
     "reveal": "verdict",
-    "focus": "verdict",
+    "focus": "option.1",
     "kind": "stamp",
     "shot": "push-l",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "quiz"
   },
   {
     "id": "b11",

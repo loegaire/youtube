@@ -238,10 +238,11 @@ export const BLOCK: BlockSpec = {
     "cap": "seventeen, HackerOne published report",
     "el": "a291",
     "reveal": "headline",
-    "focus": "headline",
+    "focus": "masthead",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "a291"
   },
   {
     "id": "b04",
@@ -274,10 +275,11 @@ export const BLOCK: BlockSpec = {
     "cap": "dot com slash graphql",
     "el": "a435",
     "reveal": "masthead",
-    "focus": "masthead",
+    "focus": "headline",
     "kind": "stamp",
     "shot": "bottom",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "a291"
   },
   {
     "id": "b07",
@@ -286,10 +288,11 @@ export const BLOCK: BlockSpec = {
     "cap": "exposed fields like first underscore",
     "el": "a435",
     "reveal": "date",
-    "focus": "date",
+    "focus": "line.0",
     "kind": "wipe",
     "shot": "push-l",
-    "trans": "sweep"
+    "trans": "sweep",
+    "focusEl": "cve"
   },
   {
     "id": "b08",
@@ -310,10 +313,11 @@ export const BLOCK: BlockSpec = {
     "cap": "queries never returned. In November",
     "el": "a435",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "line.1",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "a291"
   },
   {
     "id": "b10",
@@ -335,10 +339,11 @@ export const BLOCK: BlockSpec = {
     "cap": "four three five zero six",
     "el": "cve",
     "reveal": "title",
-    "focus": "title",
+    "focus": "masthead",
     "kind": "reveal",
     "shot": "push-r",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "a291"
   },
   {
     "id": "b12",
@@ -347,10 +352,11 @@ export const BLOCK: BlockSpec = {
     "cap": "six hit HackerOne's own endpoint:",
     "el": "cve",
     "reveal": "date",
-    "focus": "date",
+    "focus": "masthead",
     "kind": "wipe",
     "shot": "top",
-    "trans": "sweep"
+    "trans": "sweep",
+    "focusEl": "a291"
   },
   {
     "id": "b13",
@@ -371,10 +377,11 @@ export const BLOCK: BlockSpec = {
     "cap": "a PostgreSQL SET SESSION statement,",
     "el": "cve",
     "reveal": "line.1",
-    "focus": "line.1",
+    "focus": "line.0",
     "kind": "stamp",
     "shot": "bottom",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "a435"
   },
   {
     "id": "b15",
@@ -395,10 +402,11 @@ export const BLOCK: BlockSpec = {
     "cap": "proved injection in production. HackerOne",
     "el": "tl",
     "reveal": "card.0",
-    "focus": "card.0",
+    "focus": "headline",
     "kind": "reveal",
     "shot": "wide",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "a435"
   },
   {
     "id": "b17",
@@ -444,11 +452,11 @@ export const BLOCK: BlockSpec = {
     "cap": "July two thousand twenty-four,",
     "el": "claim",
     "reveal": "row.1",
-    "focus": "date",
+    "focus": "card.2",
     "kind": "reveal",
     "shot": "top",
     "trans": "glide",
-    "focusEl": "cve"
+    "focusEl": "tl"
   },
   {
     "id": "b21",
@@ -457,10 +465,11 @@ export const BLOCK: BlockSpec = {
     "cap": "CVE two thousand twenty-four, four",
     "el": "claim",
     "reveal": "claims",
-    "focus": "claims",
+    "focus": "card.2",
     "kind": "sweep",
     "shot": "drift",
-    "trans": "sweep"
+    "trans": "sweep",
+    "focusEl": "tl"
   },
   {
     "id": "b22",
@@ -469,10 +478,11 @@ export const BLOCK: BlockSpec = {
     "cap": "zero zero nine four showed",
     "el": "meter",
     "reveal": "bar.0",
-    "focus": "bar.0",
+    "focus": "card.2",
     "kind": "reveal",
     "shot": "bottom",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "tl"
   },
   {
     "id": "b23",
@@ -481,10 +491,11 @@ export const BLOCK: BlockSpec = {
     "cap": "graphql-java before twenty-one point five",
     "el": "meter",
     "reveal": "bar.1",
-    "focus": "bar.1",
+    "focus": "line.0",
     "kind": "count",
     "shot": "push-l",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "cve"
   },
   {
     "id": "b24",

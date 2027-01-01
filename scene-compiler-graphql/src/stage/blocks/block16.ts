@@ -164,10 +164,11 @@ export const BLOCK: BlockSpec = {
     "cap": "arguments, because any argument",
     "el": "code",
     "reveal": "line.0",
-    "focus": "line.0",
+    "focus": "line.1",
     "kind": "type",
     "shot": "top",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "code"
   },
   {
     "id": "b05",
@@ -200,10 +201,11 @@ export const BLOCK: BlockSpec = {
     "cap": "report four three five zero",
     "el": "code",
     "reveal": "box",
-    "focus": "box",
+    "focus": "element",
     "kind": "stamp",
     "shot": "push-l",
-    "trans": "pulse"
+    "trans": "pulse",
+    "focusEl": "art"
   },
   {
     "id": "b08",
@@ -224,10 +226,11 @@ export const BLOCK: BlockSpec = {
     "cap": "the embedded underscore submission underscore",
     "el": "art",
     "reveal": "date",
-    "focus": "date",
+    "focus": "line.1",
     "kind": "wipe",
     "shot": "wide",
-    "trans": "sweep"
+    "trans": "sweep",
+    "focusEl": "art"
   },
   {
     "id": "b10",
@@ -285,10 +288,11 @@ export const BLOCK: BlockSpec = {
     "cap": "pg underscore sleep five delayed the",
     "el": "diff",
     "reveal": "l.0",
-    "focus": "l.0",
+    "focus": "line.0",
     "kind": "reveal",
     "shot": "bottom",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "term"
   },
   {
     "id": "b15",

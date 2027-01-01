@@ -2,7 +2,7 @@
 import type { BlockSpec } from "../../components";
 
 export const BLOCK: BlockSpec = {
-  idx: 16, part: 5, zone: "L/R SPLIT", name: "Fixing the stack, hop by hop", layout: "b16", context: "ALLOWED_HOSTS \u00b7 base_url \u00b7 relative links \u00b7 403 invalid Host \u00b7 Django \u00b7 validate",
+  idx: 16, part: 5, zone: "L/R SPLIT", name: "Fixing the stack, hop by hop", layout: "b16", context: "ALLOWED_HOSTS\u00b7base_url\u00b7relative links\u00b7403 invalid Host\u00b7Django\u00b7validate",
   elements: [
   {
     "id": "stack",

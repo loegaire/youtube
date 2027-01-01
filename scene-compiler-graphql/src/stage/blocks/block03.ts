@@ -253,10 +253,11 @@ export const BLOCK: BlockSpec = {
     "cap": "carries a query string, optional",
     "el": "path",
     "reveal": "node.3",
-    "focus": "node.3",
+    "focus": "lanes",
     "kind": "reveal",
     "shot": "top",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "lanes"
   },
   {
     "id": "b05",
@@ -313,11 +314,11 @@ export const BLOCK: BlockSpec = {
     "cap": "against the schema, then calls resolvers",
     "el": "menu",
     "reveal": "item.1",
-    "focus": "order",
+    "focus": "node.2",
     "kind": "reveal",
     "shot": "wide",
     "trans": "glide",
-    "focusEl": "menu"
+    "focusEl": "path"
   },
   {
     "id": "b10",
@@ -326,10 +327,11 @@ export const BLOCK: BlockSpec = {
     "cap": "that fetch data. Picture a",
     "el": "menu",
     "reveal": "item.2",
-    "focus": "item.2",
+    "focus": "node.3",
     "kind": "pulse",
     "shot": "push-l",
-    "trans": "glide"
+    "trans": "glide",
+    "focusEl": "path"
   },
   {
     "id": "b11",
@@ -338,10 +340,11 @@ export const BLOCK: BlockSpec = {
     "cap": "restaurant with no fixed menu:",
     "el": "console",
     "reveal": "req.0",
-    "focus": "req.0",
+    "focus": "node.4",
     "kind": "type",
     "shot": "push-r",
-    "trans": "push"
+    "trans": "push",
+    "focusEl": "path"
   },
   {
     "id": "b12",
